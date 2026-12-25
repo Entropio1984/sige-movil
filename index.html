@@ -2,8 +2,9 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<title>SIGE: asistencia, notas y observador</title>
-<meta name="sige-version" content="0.5">
+<title>SIGE: asistencia</title>
+<meta name="description" content="Tomar lista desde el celular, también sin internet.">
+<meta name="sige-version" content="0.5.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d4237">
 <meta name="robots" content="noindex">
@@ -12,7 +13,7 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-title" content="SIGE">
 <!-- Esta regla le impide a la página conectarse a internet. El programa solo escribe en este navegador y en la carpeta que la persona elige. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HH4Lb9aGYvoGIWAO20jVJA75oABLpw9JrhcUfXR41js='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WrDz7Awb8rn0OzwQU0JuRZIcZhP3r2jTJjgSCFl2hOc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light;--tablero:#1d4237;--tablero2:#2b5a4c;--tinta:#17211d;--gris:#5a6862;--linea:#d3dbd6;--suave:#f1f5f2;--foco:#0b6e54;--rojo:#b3261e;--rojof:#fdeceb;--ambar:#7a5200;--ambarf:#fff3d1;--azul:#1f4e8c;--azulf:#e8effa}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -185,7 +186,7 @@ label>small.nota,.de-simat{display:block;font-weight:400;font-size:13px;margin-t
 </style><style id="papel"></style>
 </head>
 <body>
-<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.5</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
+<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.5.1</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
 <div id="cinta" hidden></div>
 <main id="vista" tabindex="-1"></main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -1720,12 +1721,14 @@ const Hojas = (() => {
 {
 
 /* Estado del programa: S es lo que se está viendo, D es lo que se guarda en este navegador. */
-const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.5';
+const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.5.1';
 // En un celular el SIGE solo toma lista: no hay carpeta que conectar.
 // MUESTRA es la página de ensayo: siempre con el colegio inventado, empieza en el celular y del computador deja ver solo la asistencia.
-const MUESTRA = !!document.documentElement.dataset.modo;
+// PUBLICADA es la de web/, en su dirección https: siempre la página del celular, aunque se abra en un computador. Allá se usa SIGE.html.
+const MUESTRA = !!document.documentElement.dataset.modo, PUBLICADA = !!$('link[rel=manifest]');
 const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-let CEL = MUESTRA || IPHONE || /Android/.test(navigator.userAgent);
+const MOVIL = IPHONE || /Android/.test(navigator.userAgent);
+let CEL = MUESTRA || PUBLICADA || MOVIL;
 const VISTAS = {
   docente: { inicio: 'Inicio', lista: 'Tomar lista', curso: 'Asistencia', observador: 'Observador', planilla: 'Notas', apoyo: 'Apoyo Escolar', consolidado: 'Consolidado', formatos: 'Formatos', ajustes: 'Ajustes' },
   celular: { lista: 'Tomar lista', ajustes: 'Ajustes' },
@@ -2639,9 +2642,11 @@ const enInicio = () => navigator.standalone === true || matchMedia('(display-mod
 const abrirColegio = (titulo, clase) => html`<label class="boton ${clase}" for="archivos">${titulo}<input type="file" id="archivos" data-c="archivos"></label>`;
 const dondeColegio = () => html`<p class="nota">Escoge OneDrive, la carpeta SIGE y el archivo <b>colegio.json</b>.</p>
   <details><summary>No me sale OneDrive</summary><p>Abre la aplicación de OneDrive, busca colegio.json en la carpeta SIGE y descárgalo. Después vuelve aquí y escógelo en Descargas.</p></details>`;
-const listaCel = () => !D.tc ? entradaCel() : !D.yo ? V.quien() : !clases().length ? clasesCel() : S.abierta && D.borrador ? abiertaCel(D.borrador) : diaCel();
+const listaCel = () => !D.tc ? entradaCel() : !D.yo || D.yo.id === 'coordinacion' ? V.quien() : !clases().length ? clasesCel() : S.abierta && D.borrador ? abiertaCel(D.borrador) : diaCel();
 
+const estaDireccion = () => location.host + location.pathname.replace(/\/(index\.html)?$/, '');
 const entradaCel = () => html`<div class="portada"><h1>Toma lista desde el celular</h1><p>Abre una vez la lista del colegio. Después funciona sin internet.</p></div>
+  ${PUBLICADA && !MOVIL ? html`<p class="alerta">Estás en un computador y esta página es para el celular. Ábrela allá: <b>${estaDireccion()}</b>. En el computador se usa <b>SIGE.html</b>, desde la carpeta del colegio.</p>` : ''}
   ${IPHONE && !enInicio() ? html`<p class="alerta">Primero toca Compartir y «Agregar a pantalla de inicio», y abre SIGE desde ese ícono. Así el iPhone no borra tus listas.</p>` : ''}
   <p class="botones">${abrirColegio('Abrir la lista del colegio', 'fuerte grande')}</p>${dondeColegio()}
   <p class="botones aparte">${S.instalar ? html`<button data-h="instalar">Poner SIGE en la pantalla de inicio</button>` : ''}<button data-h="demo">Ver con un colegio inventado</button></p>`;
@@ -2710,7 +2715,7 @@ document.addEventListener('toggle', e => { if (e.target.matches('.cambiar')) S.c
 
 /* ---------- La página publicada: funciona sin internet y se puede poner en la pantalla de inicio ---------- */
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.instalar = e; if (CEL && !S.abierta) pintarSiSePuede(); });
-if ($('link[rel=manifest]') && navigator.serviceWorker) {
+if (PUBLICADA && navigator.serviceWorker) {
   let recargar = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (recargar) location.reload(); });
   S.actualizar = () => { recargar = true; S.espera.postMessage('ya'); };
   navigator.serviceWorker.register('sw.js').then(r => {
@@ -2871,7 +2876,7 @@ async function recibir(archivos) {
 async function entrarDemo() {
   const x = Demo.crear(), alm = Carpeta.deMemoria('SIGE, carpeta de ejemplo'), t = Date.parse(Demo.HOY + 'T06:00:00'), coord = await Cifra.crearCoordinacion(Demo.CLAVE, 1000), huella = await Cifra.huella(coord), llavero = V.observador ? await Cifra.crearLlavero(Demo.CLAVE_OBS, coord, [], 1000) : null;
   const suyo = async (yo, letra, personal) => { const o = x.observador[letra]; if (!llavero || !o) return {}; await alm.escribir('observador', yo.id + '.json', JSON.stringify({ sige: 'observador', v: 1, docente: yo, partes: { demo: await Cifra.sellarParte({ t: Obs.hora(o), datos: o, llavero, personal }) } })); return { obs: { ...vacio().obs, ...o, eq: 'demo' } }; };
-  await Z.ocupado; demo = { antes: { D, plantillas, alm: Z.alm, estado: Z.estado, simat: S.simat }, personas: new Map(), celulares: new Map(), enCelular: false, gente: [], quien: '', alm };
+  await Z.ocupado; demo = { antes: { D, plantillas, alm: Z.alm, estado: Z.estado, simat: S.simat, cel: CEL }, personas: new Map(), celulares: new Map(), enCelular: false, gente: [], quien: '', alm };
   const lista = x.lista.slice().sort(N.porNombre), aj = { ...N.AJUSTES }, col = { sige: 'colegio', v: 1, t, colegio: 'COLEGIO MACONDO', anio: '2026', lista: N.reducir(lista), directores: x.directores, ajustes: aj, semana1: '', periodos: x.periodos, coord, llavero };
   await alm.escribir('', 'colegio.json', JSON.stringify(col));
   const base = { ...vacio(), colegio: col.colegio, anio: '2026', directores: x.directores, periodos: x.periodos, coord, llavero, tc: t, carga: { archivo: 'lista publicada por coordinación', fecha: Demo.HOY, contra: '' } };
@@ -2902,7 +2907,7 @@ async function verComo(id) {
   pintar(); scrollTo(0, 0);
 }
 async function salirDemo() {
-  const a = demo.antes; await Z.ocupado; demo = null; D = a.D; plantillas = a.plantillas; Z.personal = null; Object.assign(S, { ap: 0, clase: 0, con: '', curso: '', cur: '', resultado: '', privada: null, compartidas: [], dia: hoy(), diaCurso: '', lunes: N.lunes(hoy()), fecha: hoy(), vista: 'inicio', simat: a.simat, obs: OBS_VACIO(), ob: OB_VACIO() }); S.quitados.clear(); idx = null; otros = new Map();
+  const a = demo.antes; await Z.ocupado; demo = null; CEL = a.cel; D = a.D; plantillas = a.plantillas; Z.personal = null; Object.assign(S, { ap: 0, clase: 0, con: '', curso: '', cur: '', resultado: '', privada: null, compartidas: [], dia: hoy(), diaCurso: '', lunes: N.lunes(hoy()), fecha: hoy(), vista: 'inicio', simat: a.simat, obs: OBS_VACIO(), ob: OB_VACIO() }); S.quitados.clear(); idx = null; otros = new Map();
   cerrarObservador(); if (!a.alm) { Z.alm = null; Z.estado = 'no'; } else if (a.estado === 'falta') { Z.alm = a.alm; Z.estado = 'falta'; } else await usarAlmacen(a.alm);
 }
 
