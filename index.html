@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>SIGE: asistencia</title>
 <meta name="description" content="Tomar lista desde el celular, también sin internet.">
-<meta name="sige-version" content="0.6.2">
+<meta name="sige-version" content="0.7">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d4237">
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-title" content="SIGE">
 <!-- Esta regla le impide a la página conectarse a internet. El programa solo escribe en este navegador y en la carpeta que la persona elige. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EA1p5eQgVjHVwSLMyLgZMDIzvsYBFLJWJR2PgZzlaQ0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2M/c85SD8rNctvWEhRSrvdHbf/igk8EkpdyKrcCvOzM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light;--tablero:#1d4237;--tablero2:#2b5a4c;--tinta:#17211d;--gris:#5a6862;--linea:#d3dbd6;--suave:#f1f5f2;--foco:#0b6e54;--rojo:#b3261e;--rojof:#fdeceb;--ambar:#7a5200;--ambarf:#fff3d1;--azul:#1f4e8c;--azulf:#e8effa}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -161,6 +161,10 @@ label>small.nota,.de-simat{display:block;font-weight:400;font-size:13px;margin-t
 .ob-datos{max-width:980px;margin:0}.ob-datos>fieldset{border-top:1px solid var(--linea);padding-top:12px;margin-bottom:10px}.ob-datos legend{float:left;width:100%;font-size:17px;margin-bottom:8px}.ob-datos legend+*{clear:both}.ob-datos input,.ob-datos select{width:100%;font-weight:400}.ob-datos .marca input{width:18px}.ob-datos label{margin-bottom:0}.ob-datos>fieldset>:is(label,div,table):is(label,label+*,div+*){margin-top:12px}.ob-vive{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 16px}.ob-datos .enlace{font-size:13px}
 .ob-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px 16px;align-items:start}.ob-campos.cortos{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}.ob-mini{margin-top:10px}.ob-mini th{background:none;border-bottom:1px solid var(--linea)}.ob-mini th,.ob-mini td{padding:4px 8px 4px 0;border-bottom:0}.ob-mini :is(td,th):first-child{width:76px}.ob-mini.her :is(td,th):nth-child(3){width:76px}
 @media(max-width:860px){.libro{grid-template-columns:minmax(0,1fr)}.libro.con .ob-lista{display:none}.ob-lista{position:static;max-height:none}.ob-volver{display:inline-block}.ob-nota header b{margin-left:0}.ob-nota dl{display:block}.ob-nota dt{padding-bottom:0}.ob-nota dd{border:0;padding-top:0}}
+/* ---------- Indicadores de logro ---------- */
+.lg-tres{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 10px}.lg-tres label{white-space:nowrap}.logros{list-style:none;margin:0 0 20px;padding:0;max-width:980px}.lg-per{margin:14px 0 6px;font-size:15px;color:var(--gris)}.lg-cab{max-width:980px;margin:22px 0 0}.lg-cab h2{margin:0}.lg-nada{margin-top:18px}main[data-v=logros] section>.soltar{min-height:0;padding:18px 20px}main[data-v=logros] section>.soltar strong{font-size:18px}main[data-v=logros] section>details{margin:10px 0 14px}main[data-v=logros] details .enlinea{margin-top:12px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:12px 0 8px;border-top:1px solid var(--linea)}.lg>input{width:20px;height:20px;margin:10px 0 0;accent-color:var(--foco)}.lg textarea{margin:0;field-sizing:content;min-height:44px}.lg-pie .rojo{font-weight:600}.lg p{margin:6px 0 0}.lg.ya textarea{background:var(--suave)}
+.lg-pie{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px}.lg-pie label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:400;font-size:14px;color:var(--gris)}.lg-pie label>:is(select,input){display:inline-block;width:auto;min-height:34px;margin:0!important;padding:3px 8px;color:var(--tinta)}.lg-pie label>input{width:118px!important}.lg-pie label>input.corta{width:46px!important;text-align:center}.cuenta{margin-left:auto;color:var(--gris);font-size:13px}.lg-desc{margin:8px 0 0;font-size:14px;font-weight:400;color:var(--gris)}.lg-desc textarea{color:var(--tinta);margin-top:3px}.lg-mas{display:flex;flex-wrap:wrap;gap:2px 18px;max-width:none;font-size:14px;color:var(--gris)}.lg-mas span{flex:1 1 260px}.lg-mas b{font-weight:600;color:var(--ambar)}
 /* ---------- Hojas para imprimir (tamaño carta) ---------- */
 #hojas{display:none}
 .hoja{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:8pt;line-height:1.15;color:#000;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -187,7 +191,7 @@ label>small.nota,.de-simat{display:block;font-weight:400;font-size:13px;margin-t
 </style><style id="papel"></style>
 </head>
 <body>
-<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.6.2</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
+<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.7</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
 <div id="cinta" hidden></div>
 <main id="vista" tabindex="-1"></main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -201,8 +205,9 @@ const XLS = (() => {
   const LIBRE = 0xFFFFFFFF, FIN = 0xFFFFFFFE, SECTOR_FAT = 0xFFFFFFFD;
   const T = { BOF: 0x809, EOF: 0x0A, FILEPASS: 0x2F, BOUNDSHEET: 0x85, SST: 0xFC, EXTSST: 0xFF, CONTINUE: 0x3C,
     INDEX: 0x20B, DBCELL: 0xD7, ROW: 0x208, DIMENSIONS: 0x200, LABELSST: 0xFD, LABEL: 0x204, RSTRING: 0xD6,
-    BLANK: 0x201, MULBLANK: 0xBE, NUMBER: 0x203, RK: 0x27E, MULRK: 0xBD, BOOLERR: 0x205, FORMULA: 0x06, STRING: 0x207 };
+    BLANK: 0x201, MULBLANK: 0xBE, NUMBER: 0x203, RK: 0x27E, MULRK: 0xBD, BOOLERR: 0x205, FORMULA: 0x06, STRING: 0x207, DEFAULTROWHEIGHT: 0x225 };
   const CELDAS = new Set([T.LABELSST, T.LABEL, T.RSTRING, T.BLANK, T.MULBLANK, T.NUMBER, T.RK, T.MULRK, T.BOOLERR, T.FORMULA]);
+  const TRAS_FORMULA = new Set([T.STRING, 0x221, 0x4BC, 0x236]); // el texto que da y las compartidas, de matriz o de tabla
   const MAX_REGISTRO = 8224;
 
   const vista = u8 => new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -415,9 +420,11 @@ const XLS = (() => {
     return { hojas, contenedor, entrada, recs, sst };
   }
 
-  /* cambios: [{ hoja: índice, fila, col, valor: texto | número | null }]. Fila y columna cuentan desde 0; el tipo del valor es el tipo de la celda. */
+  /* cambios: [{ hoja: índice, fila, col, valor: texto | número | null }]. Fila y columna cuentan desde 0; el tipo del valor es el tipo de la celda.
+     Si una fila no existe en la plantilla es un error, salvo con «desde» ({ hoja, fila }): de esa fila en adelante la hoja se hace de nuevo, así que las que hubiera
+     se van y se crean las que pidan los cambios, y un cambio sin valor quita la celda en vez de dejarla vacía. Queda igual que si se llenara la plantilla recién descargada. */
   const tiene = v => v !== null && v !== undefined && v !== '';
-  function editar(libro, cambios) {
+  function editar(libro, cambios, { desde = null } = {}) {
     const recs = libro.recs.map(r => ({ ...r }));
     const textos = libro.sst.textos.slice(), indice = new Map();
     textos.forEach((s, i) => { if (libro.sst.simples[i] && !indice.has(s)) indice.set(s, i); });
@@ -438,12 +445,14 @@ const XLS = (() => {
 
     let salida = [], hoja = -1, prof = 0;
     const inicios = libro.hojas.map(h => h.inicio);
-    let filaXf = null;
+    let cortada = false; const conMenos = new Set(); // va por una fórmula que se quitó; filas del título a las que se les quitó una celda
     for (let i = 0; i < recs.length; i++) {
       const r = recs[i];
       if (r.tipo === T.BOF) { if (!prof++) hoja = inicios.indexOf(r.pos); salida.push(r); continue; }
       if (r.tipo === T.EOF) { if (!--prof) hoja = -1; salida.push(r); continue; }
       if (r.tipo === T.INDEX || r.tipo === T.DBCELL) continue; // índices de posición: opcionales y dejarían de ser ciertos
+      if (desde && prof === 1 && hoja === desde.hoja && (r.tipo === T.ROW || CELDAS.has(r.tipo)) && vista(r.datos).getUint16(0, true) >= desde.fila) { cortada = r.tipo === T.FORMULA; continue; }
+      if (cortada && (r.tipo === T.CONTINUE || TRAS_FORMULA.has(r.tipo))) continue; cortada = false;
       const pend = prof === 1 && porHoja.get(hoja);
       if (!pend || !CELDAS.has(r.tipo)) { salida.push(r); continue; }
       const d = r.datos, v = vista(d), f = v.getUint16(0, true), c = v.getUint16(2, true);
@@ -455,11 +464,12 @@ const XLS = (() => {
       if (r.tipo === T.FORMULA) throw new Error('La celda que se quiere cambiar tiene una fórmula.');
       for (let k = c; k <= cFin; k++) {
         const xf = v.getUint16(multiple ? 4 + (k - c) * paso : 4, true), x = pend.get(f * 256 + k);
-        if (x) { salida.push(celda(f, k, xf, x.valor)); x.hecho = true; }
+        if (x) { if (desde && !tiene(x.valor)) conMenos.add(f); else salida.push(celda(f, k, xf, x.valor)); x.hecho = true; }
         else if (r.tipo === T.MULBLANK) salida.push(celda(f, k, xf, null));
         else { const n = new Uint8Array(10), w = vista(n); w.setUint16(0, f, true); w.setUint16(2, k, true); w.setUint16(4, xf, true); n.set(d.subarray(4 + (k - c) * 6 + 2, 4 + (k - c) * 6 + 6), 6); salida.push({ tipo: T.RK, datos: n, pos: -1 }); }
       }
     }
+    if (desde && porHoja.has(desde.hoja)) agregarFilas(salida, inicios, desde.hoja, porHoja.get(desde.hoja), celda);
     // Celdas que no existían en la fila: se insertan en su lugar con el formato de la celda vecina
     for (const [h, mapa] of porHoja) for (const x of mapa.values()) {
       if (x.hecho) { delete x.hecho; continue; }
@@ -479,7 +489,8 @@ const XLS = (() => {
       salida.splice(lugar, 0, celda(x.fila, x.col, xf, x.valor));
     }
     // Límites de filas y de la hoja
-    let hj = -1, p = 0;
+    let hj = -1, p = 0; const hasta = new Map(); // en la hoja que se hizo de nuevo, la última celda de cada fila
+    if (desde) for (const r of salida) { if (r.tipo === T.BOF) { if (!p++) hj = inicios.indexOf(r.pos); } else if (r.tipo === T.EOF) { if (!--p) hj = -1; } else if (hj === desde.hoja && p === 1 && (r.tipo === T.ROW || CELDAS.has(r.tipo))) { const d = r.datos, v = vista(d), f = v.getUint16(0, true); hasta.set(f, Math.max(hasta.get(f) || 0, r.tipo === T.ROW ? 0 : (r.tipo === T.MULBLANK || r.tipo === T.MULRK ? v.getUint16(d.length - 2, true) : v.getUint16(2, true)) + 1)); } }
     for (const r of salida) {
       if (r.tipo === T.BOF) { if (!p++) hj = inicios.indexOf(r.pos); continue; }
       if (r.tipo === T.EOF) { if (!--p) hj = -1; continue; }
@@ -487,10 +498,11 @@ const XLS = (() => {
       if (r.tipo === T.ROW) {
         const f = vista(r.datos).getUint16(0, true); let ult = 0;
         for (const x of mapa.values()) if (x.fila === f && tiene(x.valor)) ult = Math.max(ult, x.col + 1);
-        if (ult > vista(r.datos).getUint16(4, true)) { r.datos = r.datos.slice(); vista(r.datos).setUint16(4, ult, true); }
+        if (desde && hj === desde.hoja && conMenos.has(f)) ult = hasta.get(f); if (ult > vista(r.datos).getUint16(4, true) || (conMenos.has(f) && hj === desde.hoja)) { r.datos = r.datos.slice(); vista(r.datos).setUint16(4, ult, true); }
       } else if (r.tipo === T.DIMENSIONS) {
-        let ult = 0; for (const x of mapa.values()) if (tiene(x.valor)) ult = Math.max(ult, x.col + 1);
-        if (ult > vista(r.datos).getUint16(10, true)) { r.datos = r.datos.slice(); vista(r.datos).setUint16(10, ult, true); }
+        let ult = 0, filas = 0; for (const x of mapa.values()) if (tiene(x.valor)) { ult = Math.max(ult, x.col + 1); filas = Math.max(filas, x.fila + 1); }
+        r.datos = r.datos.slice(); const v = vista(r.datos);
+        if (ult > v.getUint16(10, true)) v.setUint16(10, ult, true); if (desde && hj === desde.hoja) v.setUint32(4, Math.max(0, ...hasta.keys()) + 1, true); else if (filas > v.getUint32(4, true)) v.setUint32(4, filas, true);
       }
     }
     // Tabla de textos compartidos
@@ -534,6 +546,35 @@ const XLS = (() => {
     const flujo = new Uint8Array(pos), dvs = vista(flujo); pos = 0;
     for (const r of salida) { dvs.setUint16(pos, r.tipo, true); dvs.setUint16(pos + 2, r.datos.length, true); flujo.set(r.datos, pos + 4); pos += 4 + r.datos.length; }
     return cerrarContenedor({ ...libro.contenedor, entradas: libro.contenedor.entradas.map(e => e === libro.entrada ? { ...e, datos: flujo } : e) });
+  }
+
+  /* Filas que la plantilla no trae, como las de la plantilla de logros, que llega sin ninguna después del título.
+     Cada una lleva su registro y el formato general, como si se escribiera a mano en Excel. La tabla se arma de nuevo en bloques de 32 filas, que es como la guarda Excel. */
+  function agregarFilas(salida, inicios, h, mapa, celda) {
+    let hj = -1, p = 0, base = -1, ini = -1, fin = -1, alto = 255;
+    for (let i = 0; i < salida.length; i++) {
+      const r = salida[i];
+      if (r.tipo === T.BOF) { if (!p++) hj = inicios.indexOf(r.pos); continue; }
+      if (r.tipo === T.EOF) { if (!--p) hj = -1; continue; }
+      if (hj !== h || p !== 1) continue;
+      if (r.tipo === T.DIMENSIONS) base = i + 1; else if (r.tipo === T.DEFAULTROWHEIGHT) alto = vista(r.datos).getUint16(2, true);
+      else if (r.tipo === T.ROW || CELDAS.has(r.tipo)) { if (ini < 0) ini = i; fin = i + 1; } else if (r.tipo === T.STRING && fin === i) fin = i + 1;
+    }
+    if (ini < 0) ini = fin = base; if (ini < 0) throw new Error('La hoja de la plantilla está dañada.');
+    const filas = new Map(), de = f => filas.get(f) || filas.set(f, { registro: null, celdas: [] }).get(f); let ultima = null;
+    for (const r of salida.slice(ini, fin)) {
+      if (r.tipo === T.ROW) de(vista(r.datos).getUint16(0, true)).registro = r;
+      else { if (CELDAS.has(r.tipo)) ultima = de(vista(r.datos).getUint16(0, true)); ultima.celdas.push(r); } // lo que sigue a una fórmula va con ella
+    }
+    const nuevas = new Map(); for (const x of mapa.values()) if (!x.hecho && tiene(x.valor) && !filas.has(x.fila)) (nuevas.get(x.fila) || nuevas.set(x.fila, []).get(x.fila)).push(x);
+    if (!nuevas.size) return;
+    for (const [f, l] of nuevas) {
+      l.sort((a, b) => a.col - b.col); const d = new Uint8Array(16), v = vista(d);
+      v.setUint16(0, f, true); v.setUint16(2, l[0].col, true); v.setUint16(4, l[l.length - 1].col + 1, true); v.setUint16(6, alto, true); v.setUint16(12, 0x100, true); v.setUint16(14, 15, true);
+      filas.set(f, { registro: { tipo: T.ROW, datos: d, pos: -1 }, celdas: l.map(x => { x.hecho = true; return celda(f, x.col, 15, x.valor); }) });
+    }
+    const orden = [...filas.keys()].sort((a, b) => a - b), bloques = new Map(); for (const f of orden) { const b = f >> 5; (bloques.get(b) || bloques.set(b, []).get(b)).push(filas.get(f)); }
+    salida.splice(ini, fin - ini, ...[...bloques.values()].flatMap(b => [...b.filter(x => x.registro).map(x => x.registro), ...b.flatMap(x => x.celdas)]));
   }
 
   /* Compara dos libros celda por celda. Devuelve las celdas distintas. */
@@ -797,8 +838,8 @@ const Nucleo = (() => {
   }
 
   /* ---------- Planilla de notas ---------- */
-  const AJUSTES = { saber: 20, quiz: 20, pro: 30, act: 30, minimo: 3, alto: 4, alerta: 3, recuperacion: 'reemplaza', tope: 3, faltasPct: 20, diasAlerta: 3, intermedio: 'TX', ausencias: 'no', tipo: 'texto', enlace: '' };
-  // Las reglas del colegio las publica coordinación. Las tres últimas son de cada docente, para llenar su plantilla.
+  const AJUSTES = { saber: 20, quiz: 20, pro: 30, act: 30, minimo: 3, alto: 4, alerta: 3, recuperacion: 'reemplaza', tope: 3, faltasPct: 20, diasAlerta: 3, intermedio: 'TX', ausencias: 'no', tipo: 'texto', periodoLogro: 'numero', enlace: '' };
+  // Las reglas del colegio las publica coordinación. Las que no están aquí son de cada docente, para llenar sus plantillas.
   const DEL_COLEGIO = ['saber', 'quiz', 'pro', 'act', 'minimo', 'alto', 'alerta', 'recuperacion', 'tope', 'faltasPct', 'diasAlerta', 'enlace'];
   const COMPONENTES = [
     { k: 'saber', titulo: 'Prueba Saber', grupo: 'Cognitiva', inicial: ['Prueba Saber'] },
@@ -919,13 +960,12 @@ const Nucleo = (() => {
   }
 
   // CN1CO19 -> cognitivo, CN1PR9 -> procedimental, CN1AC19 -> actitudinal
-  function sugerirLogros(plantilla) {
+  const notaDeLogro = codigo => { const m = /\d(CO|PR|AC|P)\d/i.exec(codigo); return m ? { CO: 'cog', PR: 'pro', P: 'pro', AC: 'act' }[m[1].toUpperCase()] : ''; };
+  // «sabe» dice la nota de los que el docente escribió en SIGE, aunque su abreviatura sea otra
+  function sugerirLogros(plantilla, sabe = () => '') {
     const usados = plantilla.logros.filter(l => plantilla.alumnos.some(a => a.logros[l.col]));
     const r = {};
-    for (const l of plantilla.logros) {
-      const m = /\d(CO|PR|AC|P)\d/i.exec(l.codigo), k = m ? { CO: 'cog', PR: 'pro', P: 'pro', AC: 'act' }[m[1].toUpperCase()] : '';
-      r[l.col] = usados.length && !usados.includes(l) ? '' : k;
-    }
+    for (const l of plantilla.logros) r[l.col] = usados.length && !usados.includes(l) ? '' : sabe(l) || notaDeLogro(l.codigo);
     return r;
   }
 
@@ -988,7 +1028,7 @@ const Nucleo = (() => {
   }
 
   return { texto, norma, curso, porNombre, porCurso, iso, aFecha, sumar, lunes, edad, extraedad, semanaUno, semana, leerSimat, leerDirectores, activos, cursos, novedades, NOVEDADES, MAYORES,
-    reducir, ampliar, AJUSTES, DEL_COLEGIO, COMPONENTES, nuevaPlanilla, llavePlanilla, ponerNota, horaPlanilla, unirPlanillas, unirListaPlanillas, unirConHora, conRecuperacion, comoPlantilla, leerNota, calcular, leerPlantilla, emparejar, sugerirLogros, mismaAsignatura, prepararEnvio, consolidar, redondear };
+    reducir, ampliar, AJUSTES, DEL_COLEGIO, COMPONENTES, nuevaPlanilla, llavePlanilla, ponerNota, horaPlanilla, unirPlanillas, unirListaPlanillas, unirConHora, conRecuperacion, comoPlantilla, leerNota, calcular, leerPlantilla, emparejar, notaDeLogro, sugerirLogros, mismaAsignatura, prepararEnvio, consolidar, redondear };
 })();
 
 /* Asistencia del colegio: lo que anota cada docente y cómo se junta para el director de curso y coordinación.
@@ -1478,6 +1518,7 @@ const Cifra = (() => {
      colegio.json                 lista de estudiantes, reglas y el número de la carpeta; la escribe coordinación
      asistencia/<docente>.json    lo que anota cada docente; lo leen todos
      asistencia/<docente> celular <fecha>.txt   lo mismo, enviado desde el celular (el menú Compartir no admite .json)
+     logros/<docente>.json        sus indicadores de logro, sin datos de estudiantes; los leen todos
      notas/<docente>.json         las notas de cada docente, cerradas con llave
      observador/<docente>.json    datos de estudiantes y anotaciones, cerrados con la llave de cada curso
      observador/simat.json        lo que SIMAT trae para ese formato, cerrado igual; lo deja coordinación
@@ -1564,6 +1605,15 @@ const Demo = (() => {
     F: ['Magnífico Visbal', 'EDUCACION FISICA', '', false, false, ['Resistencia', 'Voleibol', 'Coordinación', 'Prueba física']],
     E: ['Nicanor Reyna', 'EDUCACION ETICA', '', true, true, ['Proyecto de vida', 'Dilemas', 'Manual de convivencia', 'Cuidado del otro']]
   };
+  /* Indicadores de logro: los del periodo 1 son los que traen las plantillas de evaluación, y ya salieron en una plantilla. Los del 2, de ciencias naturales, están por subir.
+     Las letras son las de cada asignatura en esas plantillas */
+  const SIGLAS = { N: 'CN', M: 'MA', L: 'LC', I: 'IN', S: 'CS', T: 'TI', F: 'EF', E: 'EE' }, PRIMEROS = [['cog', 'CO1', 'Explica con sus palabras los conceptos centrales del periodo.'], ['pro', 'PR1', 'Aplica los procedimientos trabajados en clase para resolver situaciones.'], ['act', 'AC1', 'Participa con responsabilidad y respeta los acuerdos del curso.'], ['cog', 'CO2', 'Relaciona los conceptos del periodo con situaciones de su entorno.']];
+  const SEGUNDOS = [['cog', 'CO1', 'Explica cómo pasan las características de una generación a la siguiente, con ejemplos de plantas y animales.'], ['pro', 'PR1', 'Resuelve cruces sencillos con cuadros de Punnett y dice qué significan los resultados.'], ['act', 'AC1', 'Escucha las ideas de los demás y las discute con argumentos y con respeto.']];
+  function indicadores(letra, clases) {
+    const r = {}, poner = (g, p, l, o, mas) => l.forEach(([c, cod, n], i) => { r['demo-' + g + '-' + p + '-' + i] = { y: '2026', a: DOCENTES[letra][1], g, c, d: String(p), h: String(p), n, s: SIGLAS[letra] + p + cod + g, e: '', o: o + i, ...mas }; });
+    for (const g of new Set(clases.map(k => k.grupo[0]))) { const t = Date.parse('2026-02-05T15:00:00'); poner(g, 1, PRIMEROS, 1, { t, env: '2026-02-06', te: t + 86400000 }); if (letra === 'N' && g === '9') poner(g, 2, SEGUNDOS, 5, { t: Date.parse('2026-04-21T15:00:00'), env: '', te: 0 }); }
+    return Logros.revisar(r);
+  }
   // Lunes a viernes, seis bloques por día, sin cruces entre cursos
   const HORARIO = { '901': 'MLSSFT IIMMLL NNEETT MMNNFF SSLLII', '902': 'IILLMF MMSSTT LLIISS FFEENN LTMMNN', '702': 'SSIITL NNEESS IIFFMM LLMMTT FMNNLL' };
   const SIN_CLASE = f => f === '2026-03-23' || (f >= '2026-03-30' && f <= '2026-04-03');
@@ -1637,7 +1687,7 @@ const Demo = (() => {
       const yo = { id: Asis.idDe(nombre), nombre }, abr = Asis.abreviar(asignatura);
       const clases = Object.keys(HORARIO).filter(g => HORARIO[g].includes(letra)).sort(Nucleo.porCurso).map(grupo => ({ sede: SEDE, grupo, asignatura, abr }));
       const asis = Asis.nuevo(yo); asis.perfil = { t: 1, clases, dirige: null };
-      return { letra, id: yo.id, nombre, materia: asignatura === 'C. NATURALES' ? 'ciencias naturales' : asignatura.toLowerCase().replace('c. ', 'ciencias ').replace('matematicas', 'matemáticas').replace('ingles', 'inglés').replace('tecnologia e informatica', 'tecnología').replace('fisica', 'física').replace('educacion', 'educación').replace('etica', 'ética'), dirige, guarda, comparte, temas, asis, planillas: [] };
+      return { letra, id: yo.id, nombre, materia: asignatura === 'C. NATURALES' ? 'ciencias naturales' : asignatura.toLowerCase().replace('c. ', 'ciencias ').replace('matematicas', 'matemáticas').replace('ingles', 'inglés').replace('tecnologia e informatica', 'tecnología').replace('fisica', 'física').replace('educacion', 'educación').replace('etica', 'ética'), dirige, guarda, comparte, temas, asis, planillas: [], ...(typeof Logros !== 'undefined' && { logros: indicadores(letra, clases) }) };
     }), porLetra = Object.fromEntries(docentes.map(d => [d.letra, d]));
     for (let f = '2026-01-26', semana = 0; f <= HOY; f = Nucleo.sumar(f, 1)) {
       const dia = (Nucleo.aFecha(f).getDay() + 6) % 7; if (dia === 0) semana++; if (dia > 4 || SIN_CLASE(f)) continue;
@@ -1678,10 +1728,15 @@ const Demo = (() => {
       return { nombre: 'EvaluacionAsignatura_Sed_1_Jor_2_Met_1_Gra_Noveno_Gru_0901_Asi_' + asignatura.replace(/[^A-Z]/g, '_') + '_Per_1_2026-05-04.xls', datos: XLS.editar(libro, c) };
     };
     const plantillas = [variante('C. NATURALES', 'CN', 205, null, []), variante('MATEMATICAS', 'MA', 210, -5, []), variante('LENGUA CASTELLANA', 'LC', 211, 2, []), variante('INGLES', 'IN', 212, -2, [2, 5, 9]), variante('C. SOCIALES', 'CS', 213, 3, []), variante('TECNOLOGIA E INFORMATICA', 'TI', 214, 5, [])];
+    /* Plantillas de logros de noveno, vacías, como las entrega la plataforma */
+    const deLogros = typeof Logros === 'undefined' ? [] : docentes.map(d => {
+      const libro = XLS.leer(Uint8Array.from(atob(PLANTILLA_LOGROS), c => c.charCodeAt(0))), a = DOCENTES[d.letra][1], quien = Nucleo.norma(d.nombre);
+      return { nombre: 'PlantillaLogro_Met_1_Gra_9_' + a.replace(/[^A-Z]/g, '_') + '_2026-04-20_10-15-30123.xls', datos: XLS.editar(libro, [1, 2].flatMap(hoja => [{ hoja, fila: 4, col: 1, valor: a }, { hoja, fila: 4, col: 4, valor: quien }])) };
+    });
     // Lo que el observador toma de SIMAT, también inventado
     const z = azar(77), uno = l => l[Math.floor(z() * l.length)], MUJERES = new Set('AMARANTA URSULA PETRA FERMINA FERNANDA REMEDIOS PILAR ANGELA CLOTILDE ESCOLASTICA LEONA LUCRECIA VICTORIA PLACIDA REBECA RITA HILDEBRANDA DIVINA AUSENCIA AMERICA MARIA LUISA ANA CANDELARIA'.split(' '));
     const fichas = new Map(lista.map(a => { const p = a.nombre.split(' '); return [a.id, { nombres: p[p.length - 1], apellidos: p.slice(0, -1).join(' '), tipo: a.tipo, doc: a.doc, nac: a.nac, tel: '300555' + (1000 + Math.floor(z() * 9000)) + '/310555' + (1000 + Math.floor(z() * 9000)), genero: MUJERES.has(p[p.length - 1]) ? 'FEMENINO' : 'MASCULINO', estrato: 'ESTRATO ' + uno([1, 2, 2, 3]), eps: uno(['EPS MACONDO', 'SALUD LA CIENAGA S.A.', 'ALMENDROS E.P.S.']), sangre: uno(['O +', 'O +', 'A +', 'B +', 'O -']), barrio: uno(['CALLE DE LOS TURCOS', 'LA CIENAGA', 'EL CASTAÑO', 'LOS ALMENDROS']), pais: 'COLOMBIA', discapacidad: 'NO APLICA', trastorno: 'NO APLICA' }]; }));
-    return { lista, previa, plantillas, docentes, fichas, observador: observador(lista), directores: Object.fromEntries(docentes.filter(d => d.dirige).map(d => [d.dirige, d.nombre])), periodos: [{ desde: '2026-01-26', hasta: '2026-05-01' }, { desde: '2026-05-04', hasta: '2026-08-28' }, { desde: '2026-08-31', hasta: '2026-11-27' }] };
+    return { lista, previa, plantillas, plantillasLogros: deLogros, docentes, fichas, observador: observador(lista), directores: Object.fromEntries(docentes.filter(d => d.dirige).map(d => [d.dirige, d.nombre])), periodos: [{ desde: '2026-01-26', hasta: '2026-05-01' }, { desde: '2026-05-04', hasta: '2026-08-28' }, { desde: '2026-08-31', hasta: '2026-11-27' }] };
   }
   return { crear, HOY, CLAVE, CLAVE_OBS };
 })();
@@ -1779,9 +1834,9 @@ const Hojas = (() => {
       ${lista.slice().sort((a, b) => porCurso(a.grupo, b.grupo)).map(n => html`<tr><td class="cen">${n.grupo}</td><td>${n.nombre}</td><td>${NOVEDADES[n.tipo].titulo}</td><td>${n.detalle}</td><td>${NOVEDADES[n.tipo].accion}</td></tr>`)}</table></section>`;
   }
 
-  function tabla({ titulo, sub, cabeza, filas, datos, pie, ancha = true }) {
+  function tabla({ titulo, sub, cabeza, filas, datos, pie, ancha = true, largas = [] }) {
     return html`<section class="hoja ${ancha ? 'ancha' : 'alta'} informe">${encabezado(titulo, datos)}<p class="datos"><span>${sub}</span></p>
-      <table><thead><tr class="gris">${cabeza.map(c => html`<th>${c}</th>`)}</tr></thead>${filas.map(f => html`<tr>${f.map((c, i) => c && c.rojo !== undefined ? html`<td class="cen ${c.rojo ? 'rojo' : ''}">${c.v}</td>` : html`<td class="${i === 1 ? 'una' : 'cen'}">${c}</td>`)}</tr>`)}</table>${pie ? html`<p class="piet">${pie}</p>` : ''}</section>`;
+      <table><thead><tr class="gris">${cabeza.map(c => html`<th>${c}</th>`)}</tr></thead>${filas.map(f => html`<tr>${f.map((c, i) => c && c.rojo !== undefined ? html`<td class="cen ${c.rojo ? 'rojo' : ''}">${c.v}</td>` : html`<td class="${i === 1 ? 'una' : largas.includes(i) ? '' : 'cen'}">${c}</td>`)}</tr>`)}</table>${pie ? html`<p class="piet">${pie}</p>` : ''}</section>`;
   }
 
   // Tirillas para recortar: a cada director, la clave de su curso. Llevan la sede y la jornada, porque el mismo número puede estar en dos
@@ -1796,7 +1851,7 @@ const Hojas = (() => {
 {
 
 /* Estado del programa: S es lo que se está viendo, D es lo que se guarda en este navegador. */
-const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.6.2';
+const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.7';
 // En un celular el SIGE solo toma lista: no hay carpeta que conectar.
 // MUESTRA es la página de ensayo: siempre con el colegio inventado, empieza en el celular y del computador deja ver solo la asistencia.
 // PUBLICADA es la de web/, en su dirección https: siempre la página del celular, aunque se abra en un computador. Allá se usa SIGE.html.
@@ -1805,11 +1860,12 @@ const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test
 const MOVIL = IPHONE || /Android/.test(navigator.userAgent);
 let CEL = MUESTRA || PUBLICADA || MOVIL;
 const VISTAS = {
-  docente: { inicio: 'Inicio', lista: 'Tomar lista', curso: 'Asistencia', observador: 'Observador', planilla: 'Notas', apoyo: 'Apoyo Escolar', consolidado: 'Consolidado', formatos: 'Formatos', ajustes: 'Ajustes' },
+  docente: { inicio: 'Inicio', lista: 'Tomar lista', curso: 'Asistencia', observador: 'Observador', logros: 'Logros', planilla: 'Notas', apoyo: 'Apoyo Escolar', consolidado: 'Consolidado', formatos: 'Formatos', ajustes: 'Ajustes' },
   celular: { lista: 'Tomar lista', ajustes: 'Ajustes' },
   coordinacion: { inicio: 'Inicio', dia: 'Hoy', curso: 'Asistencia', observador: 'Observador', consolidado: 'Notas', estudiantes: 'Estudiantes', formatos: 'Formatos', ajustes: 'Ajustes' }
 };
-if (typeof Observador === 'undefined') { delete VISTAS.docente.observador; delete VISTAS.coordinacion.observador; } // la página del celular no lo lleva
+if (typeof Observador === 'undefined') { delete VISTAS.docente.observador; delete VISTAS.coordinacion.observador; } // la página del celular no lo lleva, ni los logros
+if (typeof Logros === 'undefined') delete VISTAS.docente.logros;
 if (MUESTRA) Object.assign(VISTAS, { docente: { curso: 'Asistencia', lista: 'Tomar lista' }, coordinacion: { dia: 'Hoy', curso: 'Asistencia' } });
 const ROLES = { docente: 'Docente', coordinacion: 'Coordinación' };
 const VACIO_PERIODOS = () => [1, 2, 3].map(() => ({ desde: '', hasta: '' }));
@@ -1820,6 +1876,7 @@ const vacio = () => ({
   colegio: '', anio: '', sede: '', lista: [], carga: null, previa: [], directores: {}, ajustes: { ...N.AJUSTES }, semana1: '', periodos: VACIO_PERIODOS(), coord: null, llavero: null, tc: 0, sinPublicar: false, carpeta: '', // «carpeta»: el número de la que se usa
   // Lo del docente
   asis: Asis.nuevo({ id: 'yo', nombre: '' }), enviado: 0, borrador: null, planillas: [], codigos: {}, hc: {}, logros: {}, hl: {}, notas: { carpeta: false, coord: false, huella: '', t: 0 }, // hc y hl: hora de cada cambio
+  indicadores: {}, // los indicadores de logro, por asignatura y grado: ver logros.js
   // El observador: solo lo que se escribió en este navegador. «eq» distingue este equipo de los demás del mismo docente
   // «puesto»: resumen de lo que ya quedó cerrado en la carpeta, por llave. «papel»: el último que se usó para imprimirlo
   obs: { ...Obs.nuevo(), eq: '', borrador: null, firma: '', puesto: {} }, papel: 'corto',
@@ -1835,6 +1892,7 @@ function completar(g) {
   d.asis = Asis.revisar(g.asis && { ...g.asis, docente: { id: 'yo', ...g.yo } }) || Asis.nuevo({ id: g.yo ? g.yo.id : 'yo', nombre: g.yo ? g.yo.nombre : '' });
   d.planillas = (g.planillas || []).map(p => ({ sede: '', ta: 0, tn: {}, ...p }));
   if (!d.asis.perfil.clases.length && d.planillas.length) d.asis.perfil.clases = clasesDe(d.planillas);
+  d.indicadores = typeof Logros === 'undefined' ? {} : Logros.revisar(g.indicadores);
   d.obs = { ...Obs.revisar(g.obs), eq: '', borrador: null, firma: '', puesto: {}, ...(g.obs && { eq: g.obs.eq || '', borrador: g.obs.borrador || null, firma: g.obs.firma || '', puesto: g.obs.puesto || {} }) };
   if (!Array.isArray(d.periodos) || d.periodos.length !== 3) d.periodos = VACIO_PERIODOS();
   return d;
@@ -1852,12 +1910,14 @@ const ahora = () => new Date().toLocaleTimeString('es-CO', { hour: 'numeric', mi
 // «simat» es el Excel abierto para el observador: { archivo, fichas }. Trae datos de salud, así que vive solo en memoria.
 const OBS_VACIO = () => ({ curso: '', id: '', que: 'completo', seguimiento: 1, caras: false, papel: D.papel, anio: '', necesidades: false, notas: 'todas', desde: '' });
 const OB_VACIO = () => ({ curso: '', id: '', modo: 'notas' });
+// Logros: la asignatura y el grado que se ven (m), lo que se va a agregar, cuáles van en la plantilla (va) y qué dijo la plataforma de los que no recibió (motivos)
+const LG_VACIO = () => ({ m: '', d: '', h: '', c: 'cog', texto: '', copia: '', va: {}, motivos: {}, desc: new Set(), hecho: '' });
 const S = {
   vista: 'inicio', est: 'novedades', menores: false, curso: '', formato: 'semana', llena: false, simat: null, obs: OBS_VACIO(), quitados: new Set(), lunes: N.lunes(N.iso(new Date())), fecha: N.iso(new Date()), titulo: 'ASISTENCIA - REUNIÓN DE PADRES N° 1',
   clase: 0, periodo: 1, ap: 0, resultado: '', con: '', fuente: '',                                   // notas
   dia: N.iso(new Date()), cur: '', modoCurso: 'semana', diaCurso: '', diaSolo: '', per: 0, orden: 'lista',        // asistencia
   // Observador: lo que se mira y, solo en memoria, lo que abrió la clave: { todo, cursos: ['sede|curso'], llaves, claves }. Con la general, «todo»
-  ob: OB_VACIO(), llavero: null, verClaves: false,
+  ob: OB_VACIO(), llavero: null, verClaves: false, lg: LG_VACIO(),
   abierta: false, cambiar: false, completa: null,                                                      // celular: lista abierta y la lista entera del colegio, solo en memoria
   privada: null, compartidas: [], filtro: ''                                                          // coordinación con su clave puesta
 };
@@ -1962,6 +2022,7 @@ const fallasDe = p => { const r = rango(p.periodo), i = asis(); return id => Asi
    Antes de escribir se lee y se junta lo que haya, por si el docente trabajó en otro computador. */
 const Z = {
   alm: null, estado: 'no',          // no | falta (recordada, sin permiso) | bien | error
+  logros: '',                       // mis indicadores, como quedaron en la carpeta
   obs: 0,                           // hora de lo último mío que ya está en la carpeta observador/
   hora: '', mensaje: '', vistos: new Map(), malos: new Set(), ocupado: null, otra: false, reloj: 0, repintar: false,
   colegio: null,                    // lo publicado por coordinación
@@ -1997,7 +2058,7 @@ async function unaVuelta(alm) {
   if (Z.alm !== alm) return;
   // Sin la lista del colegio puede ser la carpeta equivocada: no se escribe nada en ella
   if (D.yo && Z.colegio) { cambio = await llevarAsistencia(alm) || cambio; await recoger(alm); await anotarDocentes(alm); cambio = await moverNotas(alm) || cambio; }
-  if (D.yo && Z.colegio) cambio = await moverObservador(alm) || cambio;
+  if (D.yo && Z.colegio) { cambio = await moverLogros(alm) || cambio; cambio = await moverObservador(alm) || cambio; }
   if (S.privada) cambio = await abrirCompartidas(alm) || cambio;
   if (D.copia.cambios && D.yo && Z.colegio && !D.sinPublicar && !notasSolas() && !obsSolo()) { D.copia.cambios = 0; if (!demo) guardarYa(); } // todo quedó en la carpeta
   if (Z.alm === alm && cambio) { if (!demo) guardarYa(); pintarSiSePuede(); }
@@ -2053,7 +2114,7 @@ async function publicar() {
   const t = Math.max(Date.now(), (Z.colegio ? Z.colegio.t : 0) + 1), a = {}; for (const k of N.DEL_COLEGIO) a[k] = D.ajustes[k];
   const c = { sige: 'colegio', v: 1, t, carpeta: (Z.colegio && Z.colegio.carpeta) || (otros.size && D.carpeta) || idAzar(), colegio: D.colegio, anio: D.anio, lista: N.reducir(D.lista), directores: D.directores, ajustes: a, semana1: D.semana1, periodos: D.periodos, coord: D.coord, llavero: D.llavero, docentes: docentesVistos() }, texto = JSON.stringify(c);
   const marca = await Z.alm.escribir('', 'colegio.json', texto); Z.vistos.set('/colegio.json', { marca, dato: c, texto });
-  for (const s of ['asistencia', 'notas', 'observador']) await Z.alm.crear(s); // así existen desde el primer día: el celular necesita la de asistencia, y el colegio puede ponerles permisos
+  for (const s of ['asistencia', 'logros', 'notas', 'observador']) await Z.alm.crear(s); // así existen desde el primer día: el celular necesita la de asistencia, y el colegio puede ponerles permisos
   Z.colegio = c; ponerCarpeta(c); D.tc = t; D.sinPublicar = false; guardarYa(); pedirSincronia(50); return { conClave }; // con la lista publicada ya se puede llevar lo demás
 }
 // Cada curso tiene su llave en el observador. A los cursos nuevos se les hace al publicar. Devuelve cuáles eran
@@ -2115,6 +2176,25 @@ const ultimaHora = o => Math.max(0, ...Object.values(o.listas).map(l => l.t), ..
 // Hora de un cambio nuevo: siempre después de todo lo conocido, aunque el reloj de este equipo esté atrasado frente al del celular o al de otro computador
 const nuevaHora = () => Math.max(Date.now(), ultimaHora(D.asis) + 1, D.enviado + 1);
 const sinEnviar = () => (demo && !CEL) || !D.yo ? 0 : new Set(Object.values(D.asis.listas).filter(l => l.t > D.enviado).map(l => l.t)).size; // una lista que vale para dos bloques cuenta una vez
+
+/* ---------- logros/: los indicadores de cada docente ----------
+   Van sin llave porque no traen datos de estudiantes: así otro docente de la misma asignatura los puede copiar. */
+const rutaLogros = () => 'logros/' + D.yo.id + '.json', misLogros = () => Logros.aTexto({ ...D.yo }, D.indicadores);
+const logrosSolos = () => !!V.logros && hayLogros() > 0 && !(conectada() && Z.colegio && D.yo && Z.logros === misLogros()); // lo escrito está solo en este navegador
+async function moverLogros(alm) {
+  if (!V.logros) return false; let cambio = false;
+  if ((await nuevos(alm, 'logros')).length) {
+    const antes = JSON.stringify([...ajenos]), mios = misLogros(); ajenos = new Map(); // si OneDrive dejó una copia en conflicto, se junta con la original
+    for (const { dato: d } of vistosDe('logros')) {
+      if (d.sige !== 'logros' || d.v !== 1 || !d.docente || !N.texto(d.docente.id)) continue; const id = N.texto(d.docente.id), m = Logros.revisar(d.logros);
+      if (id === D.yo.id) D.indicadores = Logros.unir(D.indicadores, m); else ajenos.set(id, { docente: { id, nombre: N.texto(d.docente.nombre) }, m: ajenos.has(id) ? Logros.unir(ajenos.get(id).m, m) : m });
+    }
+    cambio = misLogros() !== mios || (S.vista === 'logros' && JSON.stringify([...ajenos]) !== antes);
+  }
+  const texto = misLogros(), v = Z.vistos.get(rutaLogros()); if ((v && v.texto === texto) || (!v && !Object.keys(D.indicadores).length)) { Z.logros = texto; return cambio; }
+  const marca = await alm.escribir('logros', D.yo.id + '.json', texto); if (Z.alm !== alm) return cambio;
+  Z.vistos.set(rutaLogros(), { marca, dato: JSON.parse(texto), texto }); Z.logros = texto; return cambio;
+}
 
 /* ---------- notas/: cerradas con llave ---------- */
 const hayNotas = () => D.planillas.some(p => Object.keys(p.notas).length);
@@ -2263,17 +2343,17 @@ function cerrarObservador() { S.llavero = null; S.verClaves = false; olvidarAbie
    sin preguntar, lo escrito en la de ensayo pasaría a la del colegio, y ahí las anotaciones ya no se borran. */
 const ponerCarpeta = c => { if (c && c.carpeta) D.carpeta = N.texto(c.carpeta); }, deOtra = c => !!c && !!c.carpeta && !!D.carpeta && N.texto(c.carpeta) !== D.carpeta;
 function loEscrito() {
-  const listas = new Set(Object.values(D.asis.listas).filter(l => !l.x).map(l => l.t)).size, excusas = Object.values(D.asis.excusas).filter(e => !e.x).length, planillas = D.planillas.filter(p => Object.keys(p.notas).length).length;
-  return [listas && plural(listas, 'lista', 'listas'), excusas && plural(excusas, 'excusa', 'excusas'), planillas && plural(planillas, 'planilla de notas', 'planillas de notas'), Obs.hay(D.obs) && 'lo del observador'].filter(Boolean);
+  const listas = new Set(Object.values(D.asis.listas).filter(l => !l.x).map(l => l.t)).size, excusas = Object.values(D.asis.excusas).filter(e => !e.x).length, planillas = D.planillas.filter(p => Object.keys(p.notas).length).length, logros = V.logros ? hayLogros() : 0;
+  return [listas && plural(listas, 'lista', 'listas'), excusas && plural(excusas, 'excusa', 'excusas'), logros && plural(logros, 'indicador de logro', 'indicadores de logro'), planillas && plural(planillas, 'planilla de notas', 'planillas de notas'), Obs.hay(D.obs) && 'lo del observador'].filter(Boolean);
 }
 // Lo que escribió la persona. Lo del colegio queda
-function borrarLoMio() { const c = vacio(); for (const k of ['asis', 'borrador', 'planillas', 'codigos', 'hc', 'logros', 'hl', 'notas', 'obs', 'copia', 'enviado', 'compartida']) D[k] = c[k]; Z.personal = null; Z.obs = 0; cerrarObservador(); idx = null; }
+function borrarLoMio() { const c = vacio(); for (const k of ['asis', 'borrador', 'planillas', 'codigos', 'hc', 'logros', 'hl', 'notas', 'indicadores', 'obs', 'copia', 'enviado', 'compartida']) D[k] = c[k]; Z.personal = null; Z.obs = 0; Z.logros = ''; S.lg = LG_VACIO(); cerrarObservador(); idx = null; }
 // «c» es la lista de la carpeta a la que se va; null si todavía no tiene. «misma»: si está en el mismo lugar que la de antes, cuando se sabe.
 // Manda el número; el lugar solo cuenta si a una le falta, porque la publicó una versión que no lo ponía. Devuelve falso si la persona prefiere no cambiar
 async function dejarLaOtra(c, nombre, misma) {
   const hay = loEscrito(); if (D.carpeta && (!c || c.carpeta) ? c && !deOtra(c) : misma !== false) return true; if (!hay.length) { D.carpeta = ''; return true; }
   if (c === undefined) throw new Error('No pude leer la lista de esa carpeta. Espera a que OneDrive termine de sincronizar y conéctala otra vez.');
-  const solo = [sinEnviar() && plural(sinEnviar(), 'lista', 'listas'), hayNotas() && !D.notas.carpeta && 'las notas', Obs.hay(D.obs) && !Object.keys(D.obs.puesto).length && 'lo del observador'].filter(Boolean);
+  const solo = [sinEnviar() && plural(sinEnviar(), 'lista', 'listas'), logrosSolos() && 'los logros', hayNotas() && !D.notas.carpeta && 'las notas', Obs.hay(D.obs) && !Object.keys(D.obs.puesto).length && 'lo del observador'].filter(Boolean);
   const f = misma ? await preguntar('La carpeta empezó de nuevo', html`<p>En «${nombre}» ya no está lo de antes, y en este navegador todavía está lo que hiciste con ella: ${enLista(hay)}.</p><p>Si era un ensayo, empieza de cero: se borra también de aquí. Si no, pásalo y se guarda otra vez en ella.</p>`, 'Empezar de cero', ['Pasarlo a esta carpeta', '']) : await preguntar('Vienes de otra carpeta', html`<p>En este ${CEL ? 'celular' : 'navegador'} todavía está lo que hiciste con la otra: ${enLista(hay)}.</p><p>Si era un ensayo, empieza de cero: se borra de aquí y en la otra carpeta sigue igual. Si el colegio cambió de carpeta, pásalo a ${nombre ? '«' + nombre + '»' : 'la nueva'}.</p>${solo.length ? html`<p class="alerta">Mira antes si esto quedó en la otra carpeta: ${enLista(solo)}. Si no está allá, al empezar de cero se pierde.</p>` : ''}`, 'Empezar de cero', ['Pasarlo a esta carpeta', '']);
   if (!f) return false;
   if (f !== 'extra') { if (!misma) await sincronizar(); await Z.ocupado; Z.alm = null; borrarLoMio(); if (D.yo) D.asis.docente = { ...D.yo }; } // primero se suelta la otra carpeta: si no, volvería a traer lo que se borra
@@ -2285,7 +2365,7 @@ async function empezarDeNuevo() { const alm = Z.alm; if (!await dejarLaOtra(Z.co
 /* ---------- Conectar y desconectar ---------- */
 async function usarAlmacen(alm) {
   await Z.ocupado; cerrarObservador(); OBS.simatPuesto = null;
-  Object.assign(Z, { alm, obs: 0, estado: 'bien', mensaje: '', vistos: new Map(), malos: new Set(), colegio: null, sellado: null, textoNotas: '', notas: 'no', escrito: '', nueva: '', empezo: false, personal: demo ? Z.personal : null }); otros = new Map(); idx = null; S.compartidas = [];
+  Object.assign(Z, { alm, obs: 0, logros: '', estado: 'bien', mensaje: '', vistos: new Map(), malos: new Set(), colegio: null, sellado: null, textoNotas: '', notas: 'no', escrito: '', nueva: '', empezo: false, personal: demo ? Z.personal : null }); otros = new Map(); if (V.logros) ajenos = new Map(); idx = null; S.compartidas = [];
   await sincronizar();
 }
 async function conectar() {
@@ -2301,7 +2381,7 @@ async function reconectar() {
   if (!await Z.alm.permiso(true)) { avisar('Sin ese permiso el SIGE no puede leer ni guardar en la carpeta.', true); return; }
   Z.estado = 'bien'; await sincronizar(); if (!D.yo) ir('quien'); else pintar();
 }
-async function desconectar() { cerrarObservador(); OBS.sueltos = []; Z.alm = null; Z.estado = 'no'; otros = new Map(); idx = null; S.privada = null; S.compartidas = []; await Carpeta.olvidar(); }
+async function desconectar() { cerrarObservador(); OBS.sueltos = []; Z.alm = null; Z.estado = 'no'; otros = new Map(); if (V.logros) ajenos = new Map(); idx = null; S.privada = null; S.compartidas = []; await Carpeta.olvidar(); }
 // Desde dónde se abrió SIGE.html. El navegador recuerda la carpeta conectada, no la del archivo: al abrir el del piloto seguiría con la del ensayo
 const AQUI = location.pathname.replace(/[^/]*$/, ''), nombreAqui = () => { try { return decodeURIComponent(AQUI.split('/').slice(-2)[0]); } catch { return ''; } };
 // Al abrir el programa: si ya había una carpeta, se usa de una vez o se pide permiso con un clic
@@ -2316,7 +2396,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && !demo) sincron
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !demo) sincronizar(); });
 
 /* ---------- Al cerrar ---------- */
-const faltaGuardar = () => !CEL && ((D.borrador && D.borrador.sucio) || (conectada() && (Z.reloj || Z.ocupado) && (sinEnviar() > 0)) || (D.compartido && D.copia.cambios > 0)); // en el celular todo queda guardado al instante
+const faltaGuardar = () => !CEL && ((D.borrador && D.borrador.sucio) || (conectada() && (Z.reloj || Z.ocupado) && (sinEnviar() > 0)) || (D.compartido && D.copia.cambios > 0) || S.lg.texto.trim() !== ''); // en el celular todo queda guardado al instante
 window.addEventListener('beforeunload', e => { if (demo) return; if (Z.reloj) sincronizar(); if (faltaGuardar()) e.preventDefault(); });
 
 /* ---------- Computador compartido: si nadie lo toca en 20 minutos, se cierra la sesión ---------- */
@@ -2330,7 +2410,7 @@ async function salir() {
   try { await sincronizar(); } catch { /* ya se avisó */ }
   clearTimeout(reloj); reloj = 0; for (const c of [true, false]) try { cajon(c).removeItem(CLAVE); } catch { /* nada guardado */ }
   await desconectar(); Object.assign(Z, { personal: null, sellado: null, notas: 'no', colegio: null, vistos: new Map() });
-  D = vacio(); plantillas = []; guardado = ''; S.resultado = ''; S.con = S.curso = S.cur = ''; S.abierta = false; S.completa = null; S.simat = null; S.obs = OBS_VACIO(); S.ob = OB_VACIO(); ir('inicio');
+  D = vacio(); plantillas = []; if (V.logros) plantillasL = []; S.lg = LG_VACIO(); guardado = ''; S.resultado = ''; S.con = S.curso = S.cur = ''; S.abierta = false; S.completa = null; S.simat = null; S.obs = OBS_VACIO(); S.ob = OB_VACIO(); ir('inicio');
 }
 
 /* Pantallas de entrada: conectar la carpeta, decir quién soy y qué clases tengo. */
@@ -2360,12 +2440,14 @@ const avisoPublicar = () => D.rol === 'coordinacion' && conectada() && D.lista.l
 // Lo que un docente viene a hacer. Las notas se escriben en el SIGE: el único archivo que adjunta es la plantilla de Apoyo Escolar
 const tareas = () => html`<div class="tareas">
   <button data-ir="lista"><b>Tomar lista</b><span>Marca quién no vino a tu clase. El director de curso lo ve.</span></button>
+  ${V.logros ? html`<button data-ir="logros"><b>Escribir los logros</b><span>Los indicadores de cada grado, listos para subirlos a Apoyo Escolar.</span></button>` : ''}
   <button data-ir="planilla"><b>Llenar notas</b><span>Escríbelas aquí mismo, o pega columnas copiadas de un Excel.</span></button>
   <button data-ir="apoyo"><b>Pasar a Apoyo Escolar</b><span>Abre la plantilla que descargaste y el SIGE la llena con tus notas.</span></button>
   ${V.observador ? html`<button data-ir="observador"><b>Anotar en el observador</b><span>Un llamado de atención o una felicitación${dirijo() ? '. También los datos de ' + nombreCurso(dirijo()) + ' que no trae SIMAT' : ''}.</span></button>` : ''}</div>`;
 const ARCHIVOS = {
   simat: ['Descarga de SIMAT (.xlsx o .xls)', 'Arma los cursos y muestra quién entró, se retiró o cambió de curso. La carga coordinación y la publica para los docentes.'],
-  plantilla: ['Plantilla de Apoyo Escolar (EvaluacionAsignatura….xls)', 'La plataforma la entrega vacía. El SIGE le escribe las notas que llenaste y la devuelve lista para subir.'],
+  plantilla: ['Plantilla de evaluación (EvaluacionAsignatura….xls)', 'La plataforma la entrega vacía. El SIGE le escribe las notas que llenaste y la devuelve lista para subir.'],
+  logros: ['Plantilla de logros (PlantillaLogro….xls)', 'La plataforma la entrega vacía. El SIGE le escribe los indicadores de logro de ese grado y la devuelve lista para subir.'],
   curso: ['El .zip con todas las plantillas del curso', 'Arma el consolidado: quién pierde, cuántas asignaturas y qué notas faltan.'],
   carpeta: ['La carpeta del colegio en .zip', 'Muestra las listas de todos a quien no puede sincronizar la carpeta de OneDrive.'],
   datos: ['Lista del observador, llena (.xlsx)', 'Completa de una vez los datos de un curso que no trae SIMAT. La lista se descarga en Observador.'],
@@ -2382,13 +2464,14 @@ V.inicio = () => {
       <dt>Estudiantes</dt><dd>${D.carga ? html`<b>${plural(l.length, 'matriculado', 'matriculados')}</b> en ${plural(cursos().length, 'curso', 'cursos')}<small>${D.carga.archivo}, ${Hojas.larga(D.carga.fecha)}</small>` : 'Sin lista'}</dd>
       ${coord ? html`<dt>Novedades</dt><dd>${D.previa.length ? html`<button class="enlace" data-ir="estudiantes"><b>${nov}</b> que mueven listas</button>` : 'Aparecen al comparar dos cargas'}</dd>` : ''}
       ${coord ? '' : html`<dt>Mis clases</dt><dd>${clases().length ? html`<button class="enlace" data-ir="ajustes"><b>${clases().length}</b> ${clases().length === 1 ? 'clase' : 'clases'}</button>` : 'Ninguna todavía'}</dd>
+      ${V.logros ? html`<dt>Logros</dt><dd><button class="enlace" data-ir="logros">${hayLogros() ? html`<b>${hayLogros()}</b> ${hayLogros() === 1 ? 'indicador escrito' : 'indicadores escritos'}` : 'Ninguno todavía'}</button></dd>` : ''}
       <dt>Notas</dt><dd>${D.planillas.length ? html`<button class="enlace" data-ir="planilla"><b>${D.planillas.length}</b> ${D.planillas.length === 1 ? 'planilla' : 'planillas'}</button>` : 'Ninguna planilla todavía'}</dd>`}
       <dt>Apoyo Escolar</dt><dd>${plantillas.length ? html`<button class="enlace" data-ir="${coord ? 'consolidado' : 'apoyo'}"><b>${plantillas.length}</b> ${plantillas.length === 1 ? 'plantilla abierta' : 'plantillas abiertas'}</button>` : 'Sin plantillas abiertas'}</dd></dl>
       ${demo || nada ? '' : html`<button data-h="demo">Ver con datos inventados</button>`}</section></div>
     ${coord || !D.lista.length ? zonaArchivos('Suelta aquí los archivos o haz clic para buscarlos', 'SIMAT, plantillas de Apoyo Escolar o una copia de trabajo. Se abren en este equipo; no se envían a internet.')
-      : zonaArchivos('Suelta aquí la plantilla de Apoyo Escolar o haz clic para buscarla', 'Las notas no se adjuntan: se escriben en Notas. El archivo se abre en este equipo; no se envía a internet.')}
+      : zonaArchivos('Suelta aquí la plantilla de Apoyo Escolar o haz clic para buscarla', 'Sirven la de evaluación y la de logros. Las notas no se adjuntan: se escriben en Notas. El archivo se abre en este equipo; no se envía a internet.')}
     <h2>Qué hace con cada archivo</h2><div class="rueda"><table class="simple"><tr><th>Archivo</th><th>Para qué sirve</th></tr>
-      ${(coord || !D.lista.length ? ['simat', 'curso', 'plantilla', 'datos', 'copia', 'carpeta'] : ['plantilla', 'curso', 'datos', 'copia', 'carpeta', 'simat']).filter(k => k !== 'datos' || V.observador).map(k => html`<tr><td>${ARCHIVOS[k][0]}</td><td>${ARCHIVOS[k][1]}</td></tr>`)}</table></div>`;
+      ${(coord || !D.lista.length ? ['simat', 'curso', 'plantilla', ...(coord ? [] : ['logros']), 'datos', 'copia', 'carpeta'] : ['logros', 'plantilla', 'curso', 'datos', 'copia', 'carpeta', 'simat']).filter(k => (k !== 'datos' || V.observador) && (k !== 'logros' || V.logros)).map(k => html`<tr><td>${ARCHIVOS[k][0]}</td><td>${ARCHIVOS[k][1]}</td></tr>`)}</table></div>`;
 };
 
 // Los docentes que ya se conocen: quienes han usado el SIGE y los directores de curso. [id, nombre]
@@ -2740,9 +2823,11 @@ function anotar(i) {
 const COMP = { '': 'No llenar', cog: 'Cognitiva', pro: 'Procedimental', act: 'Actitudinal' };
 const llaveLogro = (t, l) => t.asignatura + '|' + t.grupo + '|' + l.codigo;
 const sedePlantilla = t => sedes().find(s => N.norma(s) === N.norma(t.sede + ' ' + t.jornada)) || '';
+// Los que el docente escribió en Logros ya dicen de qué nota salen
+function notaEscrita(t) { if (!V.logros) return undefined; const l = logrosDe({ a: t.asignatura, g: gradoDe({ sede: sedePlantilla(t), grupo: t.grupo }) }); return x => (l.find(y => N.norma(y.s) === N.norma(x.codigo)) || {}).c || ''; }
 function envio(t) {
   if (t.pla === undefined || !D.planillas[t.pla]) t.pla = D.planillas.findIndex(p => p.grupo === t.grupo && (!p.sede || !sedePlantilla(t) || p.sede === sedePlantilla(t)) && String(+p.periodo) === String(+t.periodo) && N.mismaAsignatura(p.asignatura, t.asignatura));
-  const p = D.planillas[t.pla], sug = N.sugerirLogros(t), mapa = Object.fromEntries(t.logros.map(l => [l.col, D.logros[llaveLogro(t, l)] ?? sug[l.col]]));
+  const p = D.planillas[t.pla], sug = N.sugerirLogros(t, notaEscrita(t)), mapa = Object.fromEntries(t.logros.map(l => [l.col, D.logros[llaveLogro(t, l)] ?? sug[l.col]]));
   const pareja = N.emparejar(t, D.lista, D.codigos, alumnosDe(sedePlantilla(t) || D.sede, t.grupo));
   return { p, mapa, pareja, ...N.prepararEnvio(t, pareja, p, mapa, D.ajustes, p ? fallasDe(p) : undefined) };
 }
@@ -2756,7 +2841,7 @@ V.apoyo = () => {
     ${t.cerrada ? html`<p class="alerta"><b>Esta plantilla se descargó con la evaluación cerrada.</b> Descárgala de nuevo cuando el periodo esté abierto; si no, Apoyo Escolar no la recibirá.</p>` : ''}
     <div class="dos angosta"><section class="panel"><label>Tomar las notas de<select id="tpla" data-c="tpla"><option value="-1">Elige una planilla</option>${D.planillas.map((x, i) => html`<option value="${i}" ${si(i === t.pla, 'selected')}>${nombrePla(x)}</option>`)}</select></label>
       ${e.p ? '' : html`<p class="botones"><button data-h="crearDesde" ${si(!alumnosDe(sedePlantilla(t) || D.sede, t.grupo).length, 'disabled')}>Crear planilla ${t.grupo} · ${t.asignatura}</button></p>`}
-      <fieldset><legend>De dónde sale cada logro</legend>${t.logros.map(l => html`<label class="logro"><span><b>${l.codigo}</b> ${l.nombre}</span><select id="l-${l.col}" data-c="logro" data-col="${l.col}">${Object.entries(COMP).map(([k, n]) => html`<option value="${k}" ${si(k === e.mapa[l.col], 'selected')}>${n}</option>`)}</select></label>`)}</fieldset>
+      <fieldset><legend>De dónde sale cada logro</legend>${t.logros.length ? '' : html`<p class="alerta">Esta plantilla no trae logros. Escríbelos en Logros, súbelos a Apoyo Escolar y descárgala otra vez.</p>${V.logros ? html`<p class="botones"><button data-ir="logros">Ir a Logros</button></p>` : ''}`}${t.logros.map(l => html`<label class="logro"><span><b>${l.codigo}</b> ${l.nombre}</span><select id="l-${l.col}" data-c="logro" data-col="${l.col}">${Object.entries(COMP).map(([k, n]) => html`<option value="${k}" ${si(k === e.mapa[l.col], 'selected')}>${n}</option>`)}</select></label>`)}</fieldset>
       ${opcion('intermedio', `Logro entre ${aj.minimo.toFixed(1)} y ${aj.alto.toFixed(1)}`, [['TX', 'TX, como en tu planilla de Excel'], ['SI', 'SI alcanzó'], ['', 'Dejar vacío']])}
       ${opcion('ausencias', 'Columna AUSENCIAS', [['no', 'No llenarla'], ['fallas', 'Clases perdidas sin excusa'], ['todas', 'Todas las clases perdidas']])}
       ${opcion('tipo', 'Escribir las notas como', [['texto', 'Texto, igual que la plataforma'], ['numero', 'Número, si la plataforma no recibe el texto']])}</section>
@@ -3000,7 +3085,7 @@ function pintarEstado() {
   e.textContent = t; e.className = malo ? 'malo' : '';
 }
 function pintar() {
-  const vistas = VISTAS[CEL ? 'celular' : D.rol], foco = document.activeElement && document.activeElement.id, era = $('.ob-lista'), donde = era && [era.dataset.v, era.scrollTop]; document.body.classList.toggle('cel', CEL);
+  const vistas = VISTAS[CEL ? 'celular' : D.rol], a = document.activeElement, foco = a && a.id, cursor = foco && a.matches('textarea') && [a.selectionStart, a.selectionEnd], era = $('.ob-lista'), donde = era && [era.dataset.v, era.scrollTop]; document.body.classList.toggle('cel', CEL);
   if (!vistas[S.vista] && (S.vista !== 'quien' || CEL)) S.vista = Object.keys(vistas)[0];
   if (!CEL && S.vista === 'lista' && clases().length && (!D.borrador || D.borrador.fecha !== S.dia)) primeraPendiente();
   const ss = sedes(); $('#colegio').textContent = D.colegio || 'Entre SIMAT y Apoyo Escolar';
@@ -3008,7 +3093,7 @@ function pintar() {
   $('#persona').innerHTML = demo ? '' : CEL ? sacar(D.yo ? D.yo.nombre : '') : sacar(html`<label>${D.yo && D.yo.id !== 'coordinacion' ? html`<span>${D.yo.nombre}</span>` : ''}<select id="rol" data-c="rol" aria-label="Vista">${Object.entries(ROLES).map(([k, t]) => html`<option value="${k}" ${si(k === D.rol, 'selected')}>${t}</option>`)}</select></label>`);
   $('#nav').innerHTML = sacar(Object.entries(vistas).map(([k, t]) => html`<button data-ir="${k}" ${si(k === S.vista, 'aria-current="page"')}>${t}</button>`));
   pintarCinta(); $('#vista').innerHTML = sacar(V[S.vista]()); $('#vista').dataset.v = S.vista; Z.repintar = false; pintarEstado();
-  if (foco) { const e = document.getElementById(foco); if (e && e !== document.activeElement) e.focus({ preventScroll: true }); }
+  if (foco) { const e = document.getElementById(foco); if (e && e !== document.activeElement) { e.focus({ preventScroll: true }); if (cursor && e.matches('textarea')) e.setSelectionRange(...cursor); } }
   if ($('.ob-lista')) acomodarLista(donde);
   if (D.coord && Cifra.hay && Z.pubCoord !== D.coord.pub) { const pub = Z.pubCoord = D.coord.pub; Cifra.huella(D.coord).then(h => { if (Z.pubCoord !== pub) return; Z.huellaCoord = h; const e = $('#huella'); if (e) e.textContent = h; }); }
 }
@@ -3060,6 +3145,7 @@ function agregarPlantilla(p) {
   if (i >= 0) { plantillas[i] = p; S.ap = i; } else { plantillas.push(p); S.ap = plantillas.length - 1; }
   S.resultado = ''; ponerSede(sedePlantilla(p));
 }
+function plantillaDeLogros(libro, nombre) { const p = V.logros && Logros.leerPlantilla(libro, nombre); if (p && D.rol === 'coordinacion') throw new Error('«' + nombre + '» es una plantilla de logros: la llena cada docente. Para abrirla, cambia arriba a la vista de Docente.'); return p; }
 const noEsLista = () => new Error('Ese archivo no es la lista del colegio. Busca colegio.json en la carpeta SIGE.');
 async function abrir(nombre, u8) {
   const json = /\.(json|txt)$/i.test(nombre) || u8[0] === 0x7B; // 0x7B es «{»: algunos celulares entregan el archivo sin su nombre
@@ -3070,8 +3156,10 @@ async function abrir(nombre, u8) {
       const xls = dentro.filter(e => /\.xls$/i.test(e.nombre)), malos = [], js = dentro.filter(e => /(^|\/)(colegio[^/]*\.json|asistencia\/[^/]*\.(json|txt)|observador\/[^/]*\.json|[^/]* celular [^/]*\.txt)$/i.test(e.nombre)); let n = 0;
       if (!xls.length && js.length) return abrirCarpeta(js);
       if (!xls.length) throw new Error('El .zip no trae plantillas .xls de Apoyo Escolar.');
-      for (const e of xls) try { const p = N.leerPlantilla(XLS.leer(await e.leer()), e.nombre.split('/').pop()); if (p) { agregarPlantilla(p); n++; } else malos.push(e.nombre); } catch { malos.push(e.nombre); }
-      S.ap = 0; if (n) { S.fuente = 'apoyo'; S.vista = 'consolidado'; }
+      const conLogros = []; // el .zip de «todos» de la plataforma puede traer una plantilla de logros por asignatura
+      for (const e of xls) try { const libro = XLS.leer(await e.leer()), corto = e.nombre.split('/').pop(), p = N.leerPlantilla(libro, corto), q = !p && plantillaDeLogros(libro, corto); if (p) { agregarPlantilla(p); n++; } else if (q) conLogros.push(q); else malos.push(e.nombre); } catch { malos.push(e.nombre); }
+      for (const q of conLogros.reverse()) agregarPlantillaL(q); S.ap = 0; // al revés, para que quede a la vista la primera
+      if (n) { S.fuente = 'apoyo'; S.vista = 'consolidado'; } else if (conLogros.length) S.vista = 'logros'; n += conLogros.length;
       avisar(plural(n, 'plantilla cargada', 'plantillas cargadas') + (malos.length ? '. ' + malos.length + ' archivos del .zip no son plantillas de asignatura.' : '.'), !n); return;
     }
     const libro = await XLSX.leer(u8), l = V.observador && Obs.leerPlantilla(libro); if (l) return abrirDatos(nombre, l);
@@ -3081,7 +3169,8 @@ async function abrir(nombre, u8) {
   }
   const libro = XLS.leer(u8), p = N.leerPlantilla(libro, nombre);
   if (p) { agregarPlantilla(p); if (D.rol === 'coordinacion') { S.fuente = 'apoyo'; S.vista = 'consolidado'; } else S.vista = 'apoyo'; avisar('Plantilla de ' + p.asignatura + ', curso ' + p.grupo + '.'); return; }
-  const s = N.leerSimat(libro); if (!s) throw new Error('No reconozco «' + nombre + '»: no es un archivo de SIMAT ni una plantilla de evaluación de asignatura.');
+  const q = plantillaDeLogros(libro, nombre); if (q) { const dice = agregarPlantillaL(q); S.vista = 'logros'; avisar(dice); return; }
+  const s = N.leerSimat(libro); if (!s) throw new Error('No reconozco «' + nombre + '»: no es un archivo de SIMAT ni una plantilla de Apoyo Escolar.');
   return cargarSimat(s, nombre, libro);
 }
 // La lista del curso llena en Excel: entran los datos nuevos y se avisa lo que no se entendió
@@ -3123,11 +3212,11 @@ async function abrirJson(nombre, texto) {
   if (g && /^observador/.test(g.sige) && V.observador) { OBS.sueltos.push(g); await abrirObservador(); S.vista = 'observador'; avisar('Observador de ' + (g.docente ? g.docente.nombre : 'SIMAT') + '. Para leerlo, ábrelo con la clave.'); return; }
   if (!g || g.v !== 1 || !Array.isArray(g.lista) || !Array.isArray(g.planillas)) throw new Error('«' + nombre + '» no es una copia de trabajo del SIGE.');
   const c = completar(g); let modo = 'ok';
-  if (D.planillas.length || Object.keys(D.asis.listas).length || Obs.hay(D.obs)) {
-    const r = await preguntar('Abrir copia de trabajo', html`<p>En este equipo ya hay ${plural(D.planillas.length, 'planilla', 'planillas')}, ${plural(Object.keys(D.asis.listas).length, 'lista', 'listas')} y ${plural(Object.keys(D.obs.notas).length, 'anotación', 'anotaciones')}. Al juntar, queda lo último que se escribió en cada lugar.</p>`, 'Juntar', 'Reemplazar'); if (!r) return; modo = r === 'extra' ? 'reemplazar' : 'juntar';
+  if (D.planillas.length || Object.keys(D.asis.listas).length || Obs.hay(D.obs) || Object.keys(D.indicadores).length) {
+    const r = await preguntar('Abrir copia de trabajo', html`<p>En este equipo ya hay ${plural(D.planillas.length, 'planilla', 'planillas')}, ${plural(Object.keys(D.asis.listas).length, 'lista', 'listas')}${V.logros && hayLogros() ? ', ' + plural(hayLogros(), 'indicador de logro', 'indicadores de logro') : ''} y ${plural(Object.keys(D.obs.notas).length, 'anotación', 'anotaciones')}. Al juntar, queda lo último que se escribió en cada lugar.</p>`, 'Juntar', 'Reemplazar'); if (!r) return; modo = r === 'extra' ? 'reemplazar' : 'juntar';
   }
   if (modo === 'juntar') {
-    const asisJunta = Asis.unir(D.asis, c.asis); D.asis = { ...asisJunta, docente: D.asis.docente }; D.planillas = N.unirListaPlanillas(D.planillas, c.planillas); juntarNotas({ logros: c.logros, hl: c.hl, codigos: c.codigos, hc: c.hc }); D.obs = { ...D.obs, ...Obs.unir(D.obs, c.obs) };
+    const asisJunta = Asis.unir(D.asis, c.asis); D.asis = { ...asisJunta, docente: D.asis.docente }; D.planillas = N.unirListaPlanillas(D.planillas, c.planillas); juntarNotas({ logros: c.logros, hl: c.hl, codigos: c.codigos, hc: c.hc }); if (V.logros) D.indicadores = Logros.unir(D.indicadores, c.indicadores); D.obs = { ...D.obs, ...Obs.unir(D.obs, c.obs) };
     if (!D.lista.length) for (const k of ['colegio', 'anio', 'sede', 'lista', 'carga', 'previa', 'directores', 'ajustes', 'semana1', 'periodos', 'coord', 'llavero', 'tc', 'carpeta']) D[k] = c[k];
   } else { const mio = D.yo, pub = D.coord && D.coord.pub; D = { ...c, rol: D.rol, compartido: D.compartido, yo: mio || c.yo }; if ((D.coord && D.coord.pub) !== pub) { S.privada = null; S.compartidas = []; } if (mio) D.asis.docente = { ...mio }; D.obs.eq = ''; if (conectada() && Z.colegio) await adoptarColegio(Z.colegio); }
   D.borrador = null; idx = null; if (S.llavero && S.llavero.de !== D.llavero) await repasarLlaves(); soltarObs(); avisar('Copia de trabajo abierta.');
@@ -3144,19 +3233,19 @@ async function entrarDemo() {
   conCifrado(); const x = Demo.crear(), alm = Carpeta.deMemoria('SIGE, carpeta de ejemplo'), t = Date.parse(Demo.HOY + 'T06:00:00'), coord = await Cifra.crearCoordinacion(Demo.CLAVE, 1000), huella = await Cifra.huella(coord);
   const llavero = V.observador ? await Cifra.crearCursos(await Cifra.crearLlavero(Demo.CLAVE_OBS, coord, [], 1000), [...new Set(N.activos(x.lista).map(llaveCurso))], 1000) : null;
   const suyo = async (yo, letra, personal) => { const o = x.observador[letra]; if (!llavero || !o) return {}; const { partes, puesto } = await cerrarPorCurso(o, { eq: 'demo', lista: x.lista, llavero, personal }); await alm.escribir('observador', yo.id + '.json', JSON.stringify({ sige: 'observador', v: 1, docente: yo, partes })); return { obs: { ...vacio().obs, ...o, eq: 'demo', puesto } }; };
-  await Z.ocupado; demo = { antes: { D, plantillas, alm: Z.alm, estado: Z.estado, simat: S.simat, cel: CEL }, personas: new Map(), celulares: new Map(), enCelular: false, gente: [], quien: '', alm, claves: llavero ? (await Cifra.abrirLlavero(llavero, { clave: Demo.CLAVE_OBS })).claves : {} };
+  await Z.ocupado; demo = { antes: { D, plantillas, plantillasL: V.logros ? plantillasL : [], alm: Z.alm, estado: Z.estado, simat: S.simat, lg: S.lg, cel: CEL }, personas: new Map(), celulares: new Map(), enCelular: false, gente: [], quien: '', alm, claves: llavero ? (await Cifra.abrirLlavero(llavero, { clave: Demo.CLAVE_OBS })).claves : {} };
   const lista = x.lista.slice().sort(N.porNombre), aj = { ...N.AJUSTES }, col = { sige: 'colegio', v: 1, t, colegio: 'COLEGIO MACONDO', anio: '2026', lista: N.reducir(lista), directores: x.directores, ajustes: aj, semana1: '', periodos: x.periodos, coord, llavero };
   await alm.escribir('', 'colegio.json', JSON.stringify(col));
   const base = { ...vacio(), colegio: col.colegio, anio: '2026', directores: x.directores, periodos: x.periodos, coord, llavero, tc: t, carga: { archivo: 'lista publicada por coordinación', fecha: Demo.HOY, contra: '' } };
   for (const d of x.docentes) {
     const yo = { id: d.id, nombre: d.nombre }, personal = await Cifra.crearPersonal('demo ' + d.id, 1000), D1 = { ...base, ajustes: { ...aj }, yo, asis: d.asis, planillas: d.planillas, lista: N.ampliar(col.lista), notas: { carpeta: d.guarda, coord: d.comparte, huella: d.comparte ? huella : '', t: 1 } };
-    await alm.escribir('asistencia', d.id + '.json', Asis.aTexto(d.asis));
+    await alm.escribir('asistencia', d.id + '.json', Asis.aTexto(d.asis)); if (V.logros) { D1.indicadores = d.logros; await alm.escribir('logros', d.id + '.json', Logros.aTexto(yo, d.logros)); }
     if (d.guarda) await alm.escribir('notas', d.id + '.json', JSON.stringify(await Cifra.sellar({ docente: yo, t, datos: { planillas: d.planillas, permiso: { coord: d.comparte, huella: d.comparte ? huella : '', t: 1 } }, personal, coord: d.comparte ? coord : null })));
     Object.assign(D1, await suyo(yo, d.letra, personal)); demo.personas.set(d.id, { D: D1, personal }); demo.gente.push({ id: d.id, titulo: d.nombre + ', ' + d.materia + (d.dirige ? '. Dirige ' + d.dirige : '') });
   }
   const yoC = { id: 'coordinacion', nombre: 'Coordinación' };
   demo.personas.set('coordinacion', { D: { ...base, ajustes: { ...aj }, rol: 'coordinacion', yo: yoC, asis: Asis.nuevo(yoC), lista, previa: x.previa, carga: { archivo: 'SIMAT de ejemplo', fecha: Demo.HOY, contra: 'una carga anterior inventada' }, ...await suyo(yoC, 'C', null) }, personal: null }); demo.gente.push({ id: 'coordinacion', titulo: 'Coordinación' });
-  plantillas = x.plantillas.map(p => N.leerPlantilla(XLS.leer(p.datos), p.nombre)); S.vista = 'lista';
+  plantillas = x.plantillas.map(p => N.leerPlantilla(XLS.leer(p.datos), p.nombre)); if (V.logros) demo.logros = x.plantillasLogros.map(p => Logros.leerPlantilla(XLS.leer(p.datos), p.nombre)); S.vista = 'lista';
   demo.simat = { archivo: 'SIMAT de ejemplo', fichas: x.fichas }; if (llavero) await alm.escribir('observador', 'simat.json', JSON.stringify(await simatPorCurso(demo.simat, x.lista, llavero, t)));
   await verComo(demo.gente[0].id);
 }
@@ -3169,13 +3258,14 @@ async function verComo(id) {
     Object.assign(S, { vista: 'lista', dia: hoy() }); pintar(); scrollTo(0, 0); return;
   }
   D = p.D; Z.personal = p.personal; S.simat = D.rol === 'coordinacion' ? demo.simat : null; // el Excel de SIMAT lo tiene coordinación
-  Object.assign(S, { cur: '', clase: 0, ap: 0, con: '', curso: '', resultado: '', privada: null, compartidas: [], dia: hoy(), diaCurso: '', lunes: N.lunes(hoy()), fecha: hoy(), periodo: 1, per: 1, est: 'novedades', obs: OBS_VACIO(), ob: OB_VACIO() }); S.quitados.clear(); D.borrador = D.borrador && D.borrador.sucio ? D.borrador : null;
+  Object.assign(S, { cur: '', clase: 0, ap: 0, con: '', curso: '', resultado: '', privada: null, compartidas: [], dia: hoy(), diaCurso: '', lunes: N.lunes(hoy()), fecha: hoy(), periodo: 1, per: 1, est: 'novedades', obs: OBS_VACIO(), ob: OB_VACIO(), lg: LG_VACIO() }); S.quitados.clear(); D.borrador = D.borrador && D.borrador.sucio ? D.borrador : null;
+  if (V.logros) plantillasL = demo.logros.filter(t => clases().some(c => N.mismaAsignatura(c.asignatura, t.asignatura)));
   S.ap = Math.max(0, plantillas.findIndex(t => clases().some(c => mismaClase(c, { grupo: t.grupo, asignatura: t.asignatura }))));
   await usarAlmacen(demo.alm); if (!VISTAS[D.rol][S.vista] || (S.vista !== 'curso' && S.vista !== 'formatos')) S.vista = vistaInicial(); else if (rolAntes !== D.rol) S.vista = 'curso';
   pintar(); scrollTo(0, 0);
 }
 async function salirDemo() {
-  const a = demo.antes; await Z.ocupado; demo = null; CEL = a.cel; D = a.D; plantillas = a.plantillas; Z.personal = null; Object.assign(S, { ap: 0, clase: 0, con: '', curso: '', cur: '', resultado: '', privada: null, compartidas: [], dia: hoy(), diaCurso: '', lunes: N.lunes(hoy()), fecha: hoy(), vista: 'inicio', simat: a.simat, obs: OBS_VACIO(), ob: OB_VACIO() }); S.quitados.clear(); idx = null; otros = new Map();
+  const a = demo.antes; await Z.ocupado; demo = null; CEL = a.cel; D = a.D; plantillas = a.plantillas; if (V.logros) { plantillasL = a.plantillasL; ajenos = new Map(); } Z.personal = null; Object.assign(S, { ap: 0, clase: 0, con: '', curso: '', cur: '', resultado: '', privada: null, compartidas: [], dia: hoy(), diaCurso: '', lunes: N.lunes(hoy()), fecha: hoy(), vista: 'inicio', simat: a.simat, obs: OBS_VACIO(), ob: OB_VACIO(), lg: a.lg }); S.quitados.clear(); idx = null; otros = new Map();
   cerrarObservador(); if (!a.alm) { Z.alm = null; Z.estado = 'no'; } else if (a.estado === 'falta') { Z.alm = a.alm; Z.estado = 'falta'; } else await usarAlmacen(a.alm);
 }
 
@@ -3183,7 +3273,7 @@ async function salirDemo() {
 async function soy(id, nombre) {
   const compartido = !CEL && $('#compartido').checked, coord = id === 'coordinacion', yo = { id, nombre };
   if (D.yo && D.yo.id !== id) {
-    const solas = [sinEnviar() ? plural(sinEnviar(), 'lista', 'listas') + ' sin enviar a la carpeta' : '', notasSolas() ? 'notas en ' + plural(D.planillas.length, 'planilla', 'planillas') + ' sin copia en la carpeta' : '', obsSolo() ? 'datos o anotaciones del observador sin copia en la carpeta' : ''].filter(Boolean);
+    const solas = [sinEnviar() ? plural(sinEnviar(), 'lista', 'listas') + ' sin enviar a la carpeta' : '', logrosSolos() ? plural(hayLogros(), 'indicador de logro', 'indicadores de logro') + ' sin copia en la carpeta' : '', notasSolas() ? 'notas en ' + plural(D.planillas.length, 'planilla', 'planillas') + ' sin copia en la carpeta' : '', obsSolo() ? 'datos o anotaciones del observador sin copia en la carpeta' : ''].filter(Boolean);
     if (solas.length && !await preguntar('Cambiar de persona', html`<p>De ${D.yo.nombre} quedan en este equipo ${enLista(solas)}. Si sigues, se pierden.</p>`, 'Seguir')) return;
     borrarLoMio(); S.simat = null;
   }
@@ -3269,6 +3359,20 @@ const H = {
   async excusar(b) { const a = alumno(b.dataset.id), f = await preguntar('Excusa de ' + a.nombre, html`<div class="filaform"><label>Desde<input type="date" name="desde" id="xd" value="${S.diaCurso}" required></label><label>Hasta<input type="date" name="hasta" id="xh" value="${S.diaCurso}" required></label></div><p class="nota">Vale para todas las asignaturas de esos días. El motivo no se escribe.</p>`, 'Guardar'); if (!f) return; ponerExcusa(a.id, f.desde, f.hasta); pintar(); avisar('Excusa guardada.'); },
   nuevaExcusa() { ponerExcusa($('#exAl').value, $('#exD').value, $('#exH').value); pintar(); avisar('Excusa guardada.'); },
   quitarExcusa(b) { D.asis.excusas[b.dataset.k] = { x: 1, t: nuevaHora() }; idx = null; guardar(); pintar(); },
+  /* Indicadores de logro */
+  materia(b) { S.lg.m = b.dataset.v; S.lg.hecho = ''; pintar(); },
+  lgAgregar() {
+    const f = S.lg, l = Logros.partir(f.texto); if (!l.length) { $('#lg-t').focus(); throw new Error('Escribe al menos un logro.'); } if (f.h.localeCompare(f.d, 'es', { numeric: true }) < 0) throw new Error('El periodo final va antes que el inicial.');
+    for (const n of l) nuevoLogro(materia(), { d: f.d, h: f.h, c: f.c, n }); f.texto = ''; f.hecho = ''; guardar(); pintar(); avisar(l.length === 1 ? 'Logro agregado.' : 'Se agregaron ' + l.length + ' logros.');
+  },
+  lgCopiar() { const m = materia(), fs = fuentesL(m), f = fs.find(x => x.k === $('#lg-f').value), n = copiarLogros(f, m); S.lg.copia = ''; S.lg.hecho = ''; guardar(); pintar(); avisar(n ? plural(n, 'logro copiado', 'logros copiados') + ' de ' + f.t + '. Revisa el texto.' : 'Los de ' + f.t + ' ya están aquí.'); },
+  lgDesc(b) { const id = b.closest('[data-lg]').dataset.lg; S.lg.desc.add(id); pintar(); $('#le-' + id).focus(); },
+  async lgQuitar(b) {
+    const id = b.closest('[data-lg]').dataset.lg, l = D.indicadores[id]; if ((l.n || l.e) && !await preguntar('Quitar el logro', html`<p>«${l.n || l.s}»</p>${l.env ? html`<p>Ya salió en una plantilla. Quitarlo de SIGE no lo borra de Apoyo Escolar.</p>` : ''}`, 'Quitar')) return;
+    D.indicadores[id] = { x: 1, y: l.y, a: l.a, g: l.g, s: l.s, t: Math.max(Date.now(), l.t + 1), env: l.env, te: l.te }; S.lg.hecho = ''; guardar(); pintar();
+  },
+  lgLlenar: () => llenarPlantillaL(), lgUltimos() { const l = ultimosL(logrosDe(materia())); for (const x of l) S.lg.va[x.id] = true; S.lg.hecho = ''; pintar(); avisar(l.length === 1 ? 'Quedó marcado.' : 'Quedaron marcados ' + l.length + '.'); },
+  impLogros() { const m = materia(); imprimir(Hojas.tabla({ titulo: 'INDICADORES DE LOGRO ' + anioLogros(), sub: nombreMateria(m) + (D.yo ? ' · ' + D.yo.nombre : ''), cabeza: ['N.º', 'Abreviatura', 'Logro', 'Nota', 'Periodo'], filas: logrosDe(m).map((l, i) => [i + 1, l.s, l.n + (l.e ? '. ' + l.e : ''), Logros.NOTAS[l.c][0], l.d === l.h ? l.d : l.d + ' a ' + l.h]), datos: datos(), ancha: false, largas: [2] }), false); },
   /* Notas */
   clase(b) { S.clase = +b.dataset.i; pintar(); },
   aApoyo() { const c = clases()[S.clase], i = plantillas.findIndex(t => +t.periodo === S.periodo && t.grupo === c.grupo && N.mismaAsignatura(t.asignatura, c.asignatura)); if (i >= 0) { S.ap = i; delete plantillas[i].pla; } S.resultado = ''; ir('apoyo'); },
@@ -3384,7 +3488,7 @@ const H = {
   copia() { bajar('SIGE copia de trabajo ' + hoy() + '.json', JSON.stringify(D), 'application/json'); if (!demo) { D.copia = { fecha: hoy(), cambios: 0 }; guardarYa(); pintar(); } },
   async borrarTodo() {
     if (demo) { avisar('Son datos inventados: no hay nada guardado.'); return; } const n = sinEnviar(), solas = notasSolas();
-    if (!await preguntar(CEL ? 'Borrar todo de este celular' : D.yo ? 'Cerrar sesión' : 'Borrar todo de este equipo', html`<p>Se borra todo lo que el SIGE guardó en este navegador. ${conectada() || CEL ? 'Lo que ya está en la carpeta no se toca.' : ''}</p>${n ? html`<p class="alerta">${plural(n, 'lista no ha', 'listas no han')} llegado a la carpeta${CEL ? ': envíalas antes' : ''}.</p>` : ''}${obsSolo() ? html`<p class="alerta">Tus datos y anotaciones del observador están solo aquí. Descarga antes una copia de trabajo.</p>` : ''}${solas ? html`<p class="alerta">Tus notas están solo aquí: ${plural(D.planillas.length, 'planilla', 'planillas')}. Sin una copia de trabajo no se pueden recuperar.</p>` : ''}`, 'Borrar')) return;
+    if (!await preguntar(CEL ? 'Borrar todo de este celular' : D.yo ? 'Cerrar sesión' : 'Borrar todo de este equipo', html`<p>Se borra todo lo que el SIGE guardó en este navegador. ${conectada() || CEL ? 'Lo que ya está en la carpeta no se toca.' : ''}</p>${n ? html`<p class="alerta">${plural(n, 'lista no ha', 'listas no han')} llegado a la carpeta${CEL ? ': envíalas antes' : ''}.</p>` : ''}${obsSolo() ? html`<p class="alerta">Tus datos y anotaciones del observador están solo aquí. Descarga antes una copia de trabajo.</p>` : ''}${logrosSolos() ? html`<p class="alerta">Tus indicadores de logro están solo aquí. Descarga antes una copia de trabajo.</p>` : ''}${solas ? html`<p class="alerta">Tus notas están solo aquí: ${plural(D.planillas.length, 'planilla', 'planillas')}. Sin una copia de trabajo no se pueden recuperar.</p>` : ''}`, 'Borrar')) return;
     await salir(); avisar('Listo: no queda nada en este ' + (CEL ? 'celular.' : 'equipo.'));
   }
 };
@@ -3398,14 +3502,17 @@ const C = {
     if (k === 'curso') o.id = ''; if (o.que !== 'completo' && !o.seguimiento) o.seguimiento = 1; pintar();
   },
   buscaObs(b) { const t = N.norma(b.value); if (!t) return; const l = lista(), a = l.find(x => N.norma(x.nombre + ' ' + x.grupo) === t) || l.filter(x => t.split(' ').every(p => N.norma(x.nombre).split(' ').some(q => q.startsWith(p)))); const x = Array.isArray(a) ? a.length === 1 && a[0] : a; if (!x) { avisar(a.length ? 'Hay ' + a.length + ' estudiantes con ese nombre: escoge uno de la lista.' : 'No encuentro a nadie con ese nombre.', true); return; } S.ob = { ...S.ob, curso: x.grupo, id: x.id }; b.value = ''; pintar(); },
-  dato(b) { const k = b.dataset.k; try { if (ponerDato(S.ob.id, k, b.value)) CAMBIAN.test(k) ? otraVez() : refrescarDatos(k); } catch (e) { b.value = valorObs(alumno(S.ob.id))(k); throw e; } },
-  vive() { ponerDato(S.ob.id, 'vive', $$('[data-c=vive]').filter(x => x.checked).map(x => x.value).join(',')); otraVez(); },
+  dato(b) { const k = b.dataset.k; try { if (ponerDato(S.ob.id, k, b.value)) CAMBIAN.test(k) ? otraVez(b) : refrescarDatos(k); } catch (e) { b.value = valorObs(alumno(S.ob.id))(k); throw e; } },
+  vive(b) { ponerDato(S.ob.id, 'vive', $$('[data-c=vive]').filter(x => x.checked).map(x => x.value).join(',')); otraVez(b); },
   hermano(b) { const n = b.dataset.n, [curso, nombre, edad] = ['curso', 'nombre', 'edad'].map(k => $('#ob-her' + n + '-' + k).value); if (ponerDato(S.ob.id, 'her' + n, Obs.juntarHermano({ curso, nombre, edad }))) refrescarDatos('her' + n); },
   marcar(b) { b.checked ? S.quitados.delete(b.value) : S.quitados.add(b.value); pintar(); },
   personaDemo(b) { return verComo(b.value); }, rol(b) { D.rol = b.value; guardarYa(); ir(vistaInicial()); },
   async dia(b) { if (b.value && b.value <= hoy() && (S.vista !== 'lista' || await dejarLista())) { S.dia = b.value; if (S.vista === 'lista') D.borrador = null; } pintar(); },
   claseLista(b) { const c = clases()[+b.value], r = D.borrador; if (b.value === '' || !c) return; if (c.grupo !== r.clase.grupo || c.sede !== r.clase.sede) r.m = {}; r.clase = { sede: c.sede, grupo: c.grupo, asignatura: c.asignatura, abr: c.abr }; r.sucio = !!r.t || Object.keys(r.m).length > 0; pintar(); },
   tema() { /* se anota al escribir */ },
+  lgForm(b) { const f = S.lg, k = b.dataset.k; if (k === 'd' && (f.h === f.d || b.value.localeCompare(f.h, 'es', { numeric: true }) > 0)) f.h = b.value; f[k] = b.value; pintar(); },
+  lgCampo(b) { escribirLogro(b); otraVez(b); }, lgVa(b) { S.lg.va[b.closest('[data-lg]').dataset.lg] = b.checked; S.lg.hecho = ''; pintar(); },
+  lgTodos(b) { for (const l of logrosDe(materia())) S.lg.va[l.id] = b.checked; S.lg.hecho = ''; pintar(); },
   periodo(b) { S.periodo = +b.value; pintar(); }, per(b) { S.per = +b.value; pintar(); }, orden(b) { S.orden = b.value; pintar(); },
   ap(b) { S.ap = +b.value; S.resultado = ''; pintar(); }, con(b) { S.con = b.value; pintar(); }, tpla(b) { plantillas[S.ap].pla = +b.value; S.resultado = ''; pintar(); },
   logro(b) { const t = plantillas[S.ap]; const k = llaveLogro(t, t.logros.find(l => l.col === +b.dataset.col)); D.logros[k] = b.value; D.hl[k] = Date.now(); S.resultado = ''; guardar(); pintar(); },
@@ -3414,14 +3521,18 @@ const C = {
   enlace(b) { const v = b.value.trim(); if (v && !enlaceSeguro(v)) { b.value = D.ajustes.enlace; throw new Error('Ese enlace no es del OneDrive del colegio: debe empezar por https:// y llevar sharepoint.com.'); } D.ajustes.enlace = v; cambiaColegio(); guardar(); pintar(); },
   descarga(b) { D.descarga = b.checked; guardarYa(); pintar(); },
   semana1(b) { D.semana1 = b.value ? N.lunes(b.value) : ''; cambiaColegio(); guardar(); pintar(); }, fechaPeriodo(b) { D.periodos[+b.dataset.i][b.dataset.k] = b.value; cambiaColegio(); guardar(); pintar(); },
-  director(b) { const g = b.dataset.g; ponerDirector(g, sedeCurso(g), N.texto(b.value)); cambiaColegio(); guardar(); if (repetido(g)) otraVez(); }, dirige(b) { cambiarPerfil({ dirige: b.value ? partirLlave(b.value) : null }); S.cur = ''; pintar(); },
+  director(b) { const g = b.dataset.g; ponerDirector(g, sedeCurso(g), N.texto(b.value)); cambiaColegio(); guardar(); if (repetido(g)) otraVez(b); }, dirige(b) { cambiarPerfil({ dirige: b.value ? partirLlave(b.value) : null }); S.cur = ''; pintar(); },
   sede(b) { ponerSede(b.value); guardar(); pintar(); },
   async verCoord(b) { D.notas = { ...D.notas, coord: b.checked, huella: b.checked ? await Cifra.huella(D.coord) : '', t: Date.now() }; Z.textoNotas = ''; guardarYa(); await sincronizar(); pintar(); avisar(b.checked ? 'Coordinación ya puede ver tus notas.' : 'Dejaste de compartir tus notas con coordinación.'); }
 };
 
 /* ---------- Eventos ---------- */
-// Pinta de nuevo cuando el cursor ya pasó a la casilla siguiente
-const otraVez = () => setTimeout(() => { pintar(); const e = document.activeElement; if (e && e.matches('#vista input:not([type=checkbox])')) e.select(); }, 0);
+/* Pinta de nuevo cuando el cursor ya pasó de la casilla «b» a la siguiente. Si pasó con un clic, espera a que se suelte: pintar antes quitaría el botón que se está oprimiendo.
+   Y si el clic fue en una lista desplegable, espera a que escoja, porque pintar la cerraría */
+const otraVez = (b, clic = apretado) => setTimeout(() => {
+  if (apretado && !b.matches('select')) { otraVez(b, true); return; } const a = document.activeElement; if (clic && a !== b && a.matches('#vista select')) { Z.repintar = true; return; }
+  pintar(); const e = document.activeElement; if (e && e.closest('#vista')) { e.scrollIntoView({ block: 'nearest' }); if (e.matches('input:not([type=checkbox])')) e.select(); }
+}, clic ? 40 : 0);
 const seguro = f => Promise.resolve().then(f).catch(x => avisar(x.message, true)), andando = new Set();
 const unaVez = (k, f) => { if (andando.has(k)) return; andando.add(k); seguro(f).finally(() => andando.delete(k)); }; // dos clics seguidos no repiten la acción
 document.addEventListener('click', e => {
@@ -3433,6 +3544,7 @@ document.addEventListener('change', e => { const b = e.target.closest('[data-c]'
 document.addEventListener('input', e => {
   if (e.target.matches('input.n')) anotar(e.target);
   else if (e.target.dataset.an) escribirBorrador(e.target);
+  else if (e.target.id === 'lg-t') S.lg.texto = e.target.value; else if (e.target.dataset.c === 'lgCampo' && e.target.matches('textarea')) escribirLogro(e.target);
   else if (e.target.id === 'ob-busca' && lista().some(a => a.nombre + ' · ' + a.grupo === e.target.value)) seguro(() => C.buscaObs(e.target)); // escogió uno de la lista
   else if (e.target.id === 'tema') { const b = D.borrador; b.tema = e.target.value; b.sucio = true; refrescarPie(); guardar(); }
 });
@@ -3464,7 +3576,7 @@ window.addEventListener('dragenter', () => document.body.classList.add('arrastra
 for (const t of ['drop', 'dragend', 'mouseout']) window.addEventListener(t, () => document.body.classList.remove('arrastra'));
 
 // Un dato se guarda al salir de su casilla. Si se cierra la página antes de salir, también
-window.addEventListener('pagehide', () => { const e = document.activeElement, c = e && e.dataset && e.dataset.c; if (c === 'dato' || c === 'hermano') { try { C[c](e); } catch { /* no se entendió: queda como estaba */ } guardarYa(); } });
+window.addEventListener('pagehide', () => { const e = document.activeElement, c = e && e.dataset && e.dataset.c; if (c === 'dato' || c === 'hermano' || c === 'lgCampo') { try { C[c](e); } catch { /* no se entendió: queda como estaba */ } guardarYa(); } });
 
 /* ---------- Si la página se queda abierta de un día para otro, pasa sola al día nuevo ---------- */
 let diaVisto = hoy();
