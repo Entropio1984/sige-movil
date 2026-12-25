@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>SIGE: asistencia</title>
 <meta name="description" content="Tomar lista desde el celular, también sin internet.">
-<meta name="sige-version" content="0.5.1">
+<meta name="sige-version" content="0.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d4237">
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-title" content="SIGE">
 <!-- Esta regla le impide a la página conectarse a internet. El programa solo escribe en este navegador y en la carpeta que la persona elige. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WrDz7Awb8rn0OzwQU0JuRZIcZhP3r2jTJjgSCFl2hOc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ryg9D9R1qFEgGS1esraet73hO6DTSyp+pd2zSV0U9o0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light;--tablero:#1d4237;--tablero2:#2b5a4c;--tinta:#17211d;--gris:#5a6862;--linea:#d3dbd6;--suave:#f1f5f2;--foco:#0b6e54;--rojo:#b3261e;--rojof:#fdeceb;--ambar:#7a5200;--ambarf:#fff3d1;--azul:#1f4e8c;--azulf:#e8effa}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -36,8 +36,8 @@ button.grande{min-height:46px;padding:10px 20px;font-size:16px}button.peligro{co
 button.enlace{border:0;padding:0;min-height:0;background:none;color:var(--foco);text-decoration:underline;text-underline-offset:3px;text-align:left}
 :focus-visible{outline:3px solid #f0b429;outline-offset:1px}
 .botones{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:none}
-select,input[type=date],input[type=number],input:not([type]){border:1px solid #b9c5be;border-radius:7px;background:#fff;padding:7px 10px;min-height:38px;max-width:100%}
-label{display:block;font-weight:600;margin-bottom:12px}label>select,label>input:not([type=checkbox]){display:block;width:100%;font-weight:400;margin-top:4px}
+select,input[type=date],input[type=number],input[type=password],input:not([type]){border:1px solid #b9c5be;border-radius:7px;background:#fff;padding:7px 10px;min-height:38px;max-width:100%}
+label{display:block;font-weight:600;margin-bottom:12px}label>select,label>input:not([type=checkbox],[type=radio]){display:block;width:100%;font-weight:400;margin-top:4px}
 .marca{display:inline-flex;gap:7px;align-items:center;font-weight:400;margin:0}.marca input{flex:none;width:18px;height:18px;accent-color:var(--foco);margin:0}
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:600;padding:0;margin-bottom:6px}
 .dos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start;margin-top:18px}.dos.angosta{grid-template-columns:minmax(280px,350px) minmax(0,1fr)}
@@ -70,7 +70,7 @@ thead th,.simple th{background:var(--suave);font-weight:600;border-bottom:2px so
 .envio td:nth-child(2){min-width:200px}.envio td select{display:block;margin-top:4px;min-height:32px;padding:3px 6px}.cambia{background:#e2f2e9}s{color:#7c8a83;font-weight:400}.aviso{color:var(--ambar);font-size:14px}
 .falta{color:#9aa7a0}.riesgo .fijo{box-shadow:inset 4px 0 var(--rojo)}.consol thead th:not(.fijo){max-width:120px;font-size:13px;text-align:center}tfoot td{background:var(--suave)!important;font-weight:600}
 .previa{background:#dfe5e1;border-radius:12px;padding:16px;overflow:auto}.previa .hoja{zoom:.7;background:#fff;box-shadow:0 2px 12px #0003;margin:0 auto}.previa.alta .hoja{zoom:.66}
-dialog{border:0;border-radius:14px;padding:22px 24px;width:min(440px,92vw);box-shadow:0 20px 60px #0006;color:inherit}dialog::backdrop{background:#0f241ccc}dialog h2{margin:0 0 12px}dialog .botones{margin:16px 0 0}
+dialog{border:0;border-radius:14px;padding:22px 24px;width:min(440px,92vw);box-shadow:0 20px 60px #0006;color:inherit}dialog::backdrop{background:#0f241ccc}dialog h2{margin:0 0 12px}dialog .botones{margin:16px 0 0}dialog .marca{display:flex;align-items:flex-start;margin-bottom:12px;line-height:1.45}dialog .marca input{margin-top:2px}
 #aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--tinta);color:#fff;border-radius:9px;padding:12px 18px;width:max-content;max-width:min(640px,92vw);opacity:0;pointer-events:none;transition:.18s}#aviso.ver{opacity:1;transform:translate(-50%,0)}#aviso.malo{background:var(--rojo)}
 @media(max-width:860px){.dos,.dos.angosta{grid-template-columns:minmax(0,1fr)}.fijo{min-width:150px;max-width:160px}.marca-t #guardado{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){#aviso{transition:none}}
@@ -90,7 +90,7 @@ i.cod{display:inline-grid;place-items:center;min-width:20px;height:20px;border-r
 .personas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:18px}.personas button{text-align:left;min-height:44px}
 .angosto{max-width:560px}.formclases{max-width:760px;margin-top:14px}.panel .formclases{background:none;padding:0;border-top:1px solid var(--linea);padding-top:14px;border-radius:0}
 details{margin:4px 0 0}details summary{cursor:pointer;color:var(--foco);text-decoration:underline;text-underline-offset:3px}details p{margin:8px 0 0}
-.misclases{list-style:none;margin:0;padding:0}.misclases li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linea)}.misclases b{display:inline-block;min-width:46px}.misclases small{color:var(--gris);margin-left:6px}.misclases button{flex:none;min-height:32px;padding:3px 10px}
+.tclaves code{font-size:15px;white-space:nowrap}.tclaves small{display:block;color:var(--gris)}.tclaves :is(td,th){padding:7px 8px 7px 0!important;vertical-align:middle}.rueda+.botones{margin-top:14px}.revision{list-style:none;margin:0;padding:0}.revision li{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--linea)}.revision small{display:block;color:var(--gris)}.revision .va b{color:var(--foco)}.revision .mal b{color:var(--rojo)}.revision .sin b{color:var(--ambar)}.tclaves button{min-height:32px;padding:3px 10px}.misclases{list-style:none;margin:0;padding:0}.misclases li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linea)}.misclases b{display:inline-block;min-width:46px}.misclases small{color:var(--gris);margin-left:6px}.misclases button{flex:none;min-height:32px;padding:3px 10px}
 /* ---------- Tomar lista ---------- */
 .fecha{display:inline-flex;gap:6px;align-items:center}.fecha>button{min-width:38px;padding:4px 10px;font-size:18px;line-height:1}.fecha>button:last-child:not([aria-label]){font-size:15px}.fecha b{padding:0 6px}.cualdia{color:var(--gris)}
 .micurso{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;max-width:none;background:#e9f3ee;border-radius:8px;padding:9px 14px}
@@ -129,7 +129,7 @@ button.nombre{color:inherit;text-decoration-color:#a9b9b0}button.nombre:hover{co
 @media(max-width:640px){main{padding:18px 14px 48px}h1{font-size:24px}.tira{grid-template-columns:1fr 1fr}.bloque{padding:8px 9px;min-height:78px}.bloque.larga{grid-column:1/-1}.al{flex-wrap:wrap;gap:4px 8px;padding:8px 4px}.al .nombre{flex:1 1 70%}.al .marcas{width:100%;padding-left:32px}.al .marcas button{flex:1;min-height:42px}.semana .fijo,.fijo{min-width:130px;max-width:140px}.portada h1{font-size:27px}.portada p{font-size:16px}.pielista .grande{flex:1 1 170px;padding:9px 12px}.periodos td,.periodos th{padding:4px 6px 4px 0}.periodos input{width:35vw;padding:6px;font-size:14px}}
 /* ---------- En el celular: una columna, botones para el dedo y letra de 16 px, que es la mínima para que el iPhone no agrande la pantalla ---------- */
 .boton{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #b9c5be;border-radius:7px;background:#fff;padding:7px 13px;min-height:44px;margin:0;cursor:pointer}.boton.fuerte{background:var(--foco);border-color:var(--foco);color:#fff}.boton.grande{min-height:52px;padding:10px 20px;font-size:17px}.boton input{position:absolute;opacity:0;width:1px;height:1px}.boton:focus-within{outline:3px solid #f0b429;outline-offset:1px}
-.cel,.cel input,.cel select,.cel button{font-size:16px}.cel button,.cel select,.cel input:not([type=checkbox]){min-height:44px}.cel button.enlace{min-height:0}.cel .nota{font-size:15px}
+.cel,.cel input,.cel select,.cel button{font-size:16px}.cel button,.cel select,.cel input:not([type=checkbox],[type=radio]),.cel dialog .marca{min-height:44px}.cel dialog .marca{align-items:center;margin-bottom:0}.cel button.enlace{min-height:0}.cel .nota{font-size:15px}
 .cel .arriba{padding:10px 14px 0}.cel .marca-t{flex-wrap:nowrap;gap:0 10px}.cel .marca-t b{font-size:19px}.cel .marca-t>small,.cel #colegio{display:none}.cel #persona{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;color:#cfe0d8}.cel .marca-t #guardado{flex:none;width:auto;margin-left:auto}.cel #sedes select{max-width:44vw}
 .cel nav{margin-top:6px}.cel nav button{flex:1}.cel .marca-t,.cel nav,.cel main{max-width:520px;margin-inline:auto}.cel main{padding:14px 14px 28px}.cel #cinta{padding:7px 14px;gap:8px;flex-wrap:nowrap}.cel #cinta label{flex:1 1 0;max-width:320px}.cel #cinta label span{position:absolute;opacity:0;pointer-events:none}.cel #cinta select{width:100%}.cel #cinta button{flex:none}
 .cel h1{font-size:23px}.cel .portada h1{font-size:27px}.cel .portada p{font-size:17px}.cel .panel{margin-top:14px;padding:14px}.cel .panel .formclases{margin:0;padding:14px 0 0}.cel .panel>:last-child{margin-bottom:0}.cel .panel>.marca{margin:10px 0 12px}.cel dialog a{color:var(--foco);font-weight:600}.cel .botones>button,.cel .botones>.boton{flex:1 1 auto}.cel .aparte{margin-top:22px}.cel ol{margin:0;padding-left:22px}.cel ol li{margin-bottom:8px;overflow-wrap:anywhere}
@@ -172,6 +172,7 @@ label>small.nota,.de-simat{display:block;font-weight:400;font-size:13px;margin-t
 .claves{grid-template-columns:7mm 1fr 7mm 1fr;grid-template-rows:repeat(3,minmax(0,1fr));padding:0;align-content:stretch!important;justify-items:stretch!important}.claves>*{line-height:1;border:.2mm solid #000;border-width:0 .2mm .2mm 0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:6.5pt}.caja small{font-size:6.5pt;font-weight:700}.caja strong{font-size:10pt}
 .lista header,.informe header{text-align:center;margin-bottom:3mm}.hoja header h1{font-size:13pt;margin:0 0 1mm}.hoja header p{margin:0;font-size:9.5pt;max-width:none}.hoja .datos{display:flex;justify-content:space-between;font-size:9.5pt;margin:0 0 2.5mm;max-width:none}
 .lista table{font-size:8.5pt}.lista .gris{height:7mm}.informe table{table-layout:auto;font-size:8pt}.informe td,.informe th{padding:1mm 1.4mm}.hoja .una{white-space:nowrap}
+.hoja.cupones{width:215.5mm;height:278.5mm;padding:8mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}.cupon{border:.25mm dashed #777;padding:6mm 7mm;font-size:9pt;line-height:1.3;break-inside:avoid}.cupon h2{font-size:20pt;margin:2mm 0 0}.cupon p{margin:0 0 2mm;max-width:none}.cupon code{display:block;font:700 13pt "Courier New",monospace;margin:0 0 3mm}
 @media print{body>*:not(#hojas){display:none!important}#hojas{display:block}.hoja{break-after:page}.hoja:last-child{break-after:auto}.informe tr{break-inside:avoid}.informe thead{display:table-header-group}}
 .hoja .puesta{text-align:center;font-weight:700;padding:0}.hoja .puesta sup{font-size:5pt;line-height:0}.hoja .abr{padding:0;text-align:center;font-size:6.5pt;font-weight:700}.hoja .parado{padding:0;vertical-align:middle}.hoja .parado div{writing-mode:vertical-rl;transform:rotate(180deg);height:14.6mm;font-size:5.6pt;line-height:1.1;overflow:hidden;margin:0 auto;max-width:6mm;text-align:left}.hoja .parado.chico div{height:9.6mm;font-size:4.9pt}.hoja .abr div{overflow:hidden}.piet{font-size:7.5pt;margin:2mm 0 0;max-width:none}
 /* ---------- Observador del estudiante: un dibujo por página, en papel de 8,5 × 14 o de 8,5 × 13 ---------- */
@@ -186,7 +187,7 @@ label>small.nota,.de-simat{display:block;font-weight:400;font-size:13px;margin-t
 </style><style id="papel"></style>
 </head>
 <body>
-<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.5.1</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
+<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.6</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
 <div id="cinta" hidden></div>
 <main id="vista" tabindex="-1"></main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -1016,6 +1017,17 @@ const Asis = (() => {
   const curso = (sede, grupo) => sede + '|' + grupo;
   const idDe = nombre => norma(nombre).toLowerCase().replace(/ /g, '-');
 
+  /* ¿Será la misma persona? El mismo nombre en otro orden, con un nombre o un apellido de menos, con una inicial, o con una letra distinta en una palabra.
+     El archivo de cada docente se llama como él: si escribe su nombre distinto en otro equipo, sus listas quedarían en dos archivos */
+  function casi(p, q) {
+    if (p === q || (p.length === 1 && q[0] === p) || (q.length === 1 && p[0] === q)) return true; if (Math.min(p.length, q.length) < 4) return false;
+    let i = 0; while (p[i] === q[i]) i++; const a = p.slice(i), b = q.slice(i); return a.slice(1) === b.slice(1) || a.slice(1) === b || a === b.slice(1) || (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2));
+  }
+  function seParecen(a, b) {
+    const [x, y] = [a, b].map(n => norma(n).split(' ').filter(p => !VACIAS.has(p))).sort((p, q) => p.length - q.length), quedan = y.slice();
+    return x.length > 1 && x.every(p => { let i = quedan.indexOf(p); if (i < 0) i = quedan.findIndex(q => casi(p, q)); if (i >= 0) quedan.splice(i, 1); return i >= 0; });
+  }
+
   const VACIAS = new Set(['DE', 'DEL', 'Y', 'E', 'LA', 'EL', 'LOS', 'LAS', 'EN', 'CON']);
   // C. NATURALES -> CN, MATEMATICAS -> MAT
   function abreviar(asignatura) {
@@ -1184,7 +1196,7 @@ const Asis = (() => {
     return { de: '', bloques: {} };
   }
 
-  return { BLOQUES, CODIGOS, llave, partes, curso, idDe, abreviar, nuevo, revisar, lista, gana, unir, unirMapas, aTexto, sobran, juntar, delDia, codigos, excusado, justificada, dia, resumenDia, acumulado, ultimosDias, cuentas, mapa, repetidas, sugerir };
+  return { BLOQUES, CODIGOS, llave, partes, curso, idDe, seParecen, abreviar, nuevo, revisar, lista, gana, unir, unirMapas, aTexto, sobran, juntar, delDia, codigos, excusado, justificada, dia, resumenDia, acumulado, ultimosDias, cuentas, mapa, repetidas, sugerir };
 })();
 
 /* El observador digital: los datos del estudiante que SIMAT no trae, y las anotaciones.
@@ -1281,6 +1293,11 @@ const Obs = (() => {
     for (const x of por.values()) (notas.get(x.e) || notas.set(x.e, []).get(x.e)).push(x); for (const l of notas.values()) l.sort(porFecha);
     return { datos, notas };
   }
+  // Lo escrito, separado por curso. «de» dice a qué curso va cada estudiante
+  function repartir(o, de) {
+    const m = new Map(), en = k => m.get(k) || m.set(k, nuevo()).get(k);
+    for (const id in o.datos) en(de(id)).datos[id] = o.datos[id]; for (const n in o.notas) en(de(o.notas[n].e)).notas[n] = o.notas[n]; return m;
+  }
   const hora = o => { let t = 0; for (const id in o.datos) for (const k in o.datos[id]) t = Math.max(t, o.datos[id][k][1]); for (const n in o.notas) for (const v of o.notas[n].v) t = Math.max(t, v.t); return t; };
   const hay = o => Object.keys(o.datos).length > 0 || Object.keys(o.notas).length > 0;
 
@@ -1322,7 +1339,7 @@ const Obs = (() => {
   function hermano(v) { if (/\|/.test(v)) { const [curso, nombre, edad] = v.split('|').map(texto); return { curso, nombre: nombre || '', edad: edad || '' }; } const m = /^(?:(\d{3,4}|[A-Za-z]{1,3}-?\d{1,3})[\s,.:-]+)?(.*?)(?:[\s,.:-]+(\d{1,2})(?:\s*años?)?)?$/.exec(texto(v)); return m ? { curso: m[1] || '', nombre: m[2] || '', edad: m[3] || '' } : { curso: '', nombre: texto(v), edad: '' }; }
   const juntarHermano = ({ curso, nombre, edad }) => { const l = [curso, nombre, edad].map(x => texto(x).replace(/[|;]/g, ' ')); return l.some(Boolean) ? l.join('|') : ''; };
 
-  return { ANOTACIONES, SITUACIONES, LARGO, CAMPOS, CONQUIEN, PERSONAS, PERIODOS, FILAS, BASICOS, llave, limpiar, parrafo, nuevo, unir, juntar, revisar, hora, hay, poner, escribir, vigente, cuentas, porFecha, faltan, plantilla, leerPlantilla, esPlantilla, hermano, juntarHermano };
+  return { ANOTACIONES, SITUACIONES, LARGO, CAMPOS, CONQUIEN, PERSONAS, PERIODOS, FILAS, BASICOS, llave, limpiar, parrafo, nuevo, unir, juntar, repartir, revisar, hora, hay, poner, escribir, vigente, cuentas, porFecha, faltan, plantilla, leerPlantilla, esPlantilla, hermano, juntarHermano };
 })();
 
 /* Notas cerradas con llave, con el cifrado que ya trae el navegador (WebCrypto).
@@ -1348,10 +1365,11 @@ const Cifra = (() => {
   const entrarPersonal = async (yo, clave) => { const p = { sal: yo.sal, vueltas: yo.vueltas, llave: await deClave(clave, de64(yo.sal), yo.vueltas) }; await abrir(p.llave, yo); return p; };
 
   /* ---------- Coordinación: llave pública a la vista, llave privada cerrada con su clave ---------- */
-  async function crearCoordinacion(clave, vueltas = VUELTAS) {
-    const par = await S.generateKey(CURVA, true, ['deriveBits']), sal = azar(16);
-    return { pub: a64(new Uint8Array(await S.exportKey('raw', par.publicKey))), sal: a64(sal), vueltas, ...await cerrar(await deClave(clave, sal, vueltas), new Uint8Array(await S.exportKey('pkcs8', par.privateKey))) };
+  async function parCerrado(clave, vueltas) {
+    const par = await S.generateKey(CURVA, true, ['deriveBits']), sal = azar(16), cruda = new Uint8Array(await S.exportKey('pkcs8', par.privateKey));
+    return [{ pub: a64(new Uint8Array(await S.exportKey('raw', par.publicKey))), sal: a64(sal), vueltas, ...await cerrar(await deClave(clave, sal, vueltas), cruda) }, cruda];
   }
+  const crearCoordinacion = async (clave, vueltas = VUELTAS) => (await parCerrado(clave, vueltas))[0];
   async function entrarCoordinacion(coord, clave) {
     return S.importKey('pkcs8', await abrir(await deClave(clave, de64(coord.sal), coord.vueltas), coord), CURVA, false, ['deriveBits']);
   }
@@ -1379,24 +1397,56 @@ const Cifra = (() => {
   const abrirPersonal = async (o, personal) => contenido(o, await abrir(personal.llave, o.yo));
   async function abrirCoordinacion(o, privada) { const e = de64(o.coord.e); return contenido(o, await abrir(await comun(privada, await publica(e), e), o.coord)); }
 
-  /* ---------- El observador: lo escribe cualquier docente y lo abre quien tiene su clave ----------
-     El llavero va en colegio.json. Trae la llave pública a la vista y la privada cerrada dos veces: con la clave del observador y con la de coordinación.
-     Al cambiar la clave nace otra llave, y la anterior queda cerrada con la nueva: así lo ya escrito se sigue pudiendo leer. */
+  /* ---------- El observador: lo escribe cualquier docente y lo abre quien tiene la clave ----------
+     El llavero va en colegio.json. Cada llave tiene su parte pública a la vista, con la que cualquiera cierra, y la privada cerrada con una clave:
+       - la general abre todo el colegio. Está cerrada dos veces: con la clave general y con la de coordinación;
+       - la de cada curso abre solo ese curso. La clave la inventa el programa, y va cerrada también para la general, para poder verla e imprimirla.
+     Al cambiar una clave nace otra llave. La anterior queda cerrada para la general: así lo ya escrito se sigue pudiendo leer. */
   const privadaDe = u8 => S.importKey('pkcs8', u8, CURVA, false, ['deriveBits']);
   const destapar = async (o, privada) => { const e = de64(o.e); return abrir(await comun(privada, await publica(e), e), o); };
   async function crearLlavero(clave, coord, anteriores = [], vueltas = VUELTAS) {
-    const par = await S.generateKey(CURVA, true, ['deriveBits']), pub = a64(new Uint8Array(await S.exportKey('raw', par.publicKey))), cruda = new Uint8Array(await S.exportKey('pkcs8', par.privateKey)), sal = azar(16);
-    return { pub, sal: a64(sal), vueltas, ...await cerrar(await deClave(clave, sal, vueltas), cruda), coord: coord ? await paraCoordinacion(coord, cruda) : null, viejas: await Promise.all(anteriores.map(async ([h, c]) => ({ h, ...await paraCoordinacion({ pub }, c) }))) };
+    const [ll, cruda] = await parCerrado(clave, vueltas);
+    return { ...ll, coord: coord ? await paraCoordinacion(coord, cruda) : null, viejas: await Promise.all(anteriores.map(async ([h, c]) => ({ h, ...await paraCoordinacion(ll, c) }))), cursos: {} };
   }
-  // Con la clave del observador o con la llave de coordinación. «crudas» solo se usa para cambiar la clave.
+  // Clave de un curso: el curso y cuatro palabras inventadas, fáciles de leer en voz alta. Hay 2^47 posibles
+  const SILABAS = [...'bdfgklmnprst'].flatMap(c => [...'aeiou'].map(v => c + v)), FEAS = /^(bob|fol|fuk|gag|gay|kag|kak|kul|kok|lok|mam|mar|mok|mon|nal|neg|ped|pen|pip|pis|pit|pop|put|ram|sad|sid|sob|tet|ton)/;
+  const palabra = () => { let p; do p = [...new Uint16Array(azar(4).buffer)].map(n => SILABAS[n % 60]).join(''); while (FEAS.test(p)); return p; };
+  const limpia = t => t.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, ''); // da igual escribirla con espacios, guiones o mayúsculas
+  const delCurso = k => limpia(k.split('|').pop());
+  async function crearCurso(ll, k, vueltas) {
+    const clave = [delCurso(k), palabra(), palabra(), palabra(), palabra()].join('-'), [c, cruda] = await parCerrado(limpia(clave), vueltas);
+    return { ...c, gen: { h: await huella(ll), ...await paraCoordinacion(ll, cod.encode(JSON.stringify({ clave, llave: a64(cruda) }))) }, antes: [] };
+  }
+  // Llaves nuevas para unos cursos, «sede · jornada|curso». Solo hace falta la parte pública de la general. Si el curso ya tenía, la anterior se guarda en «antes»
+  async function crearCursos(ll, ks, vueltas = VUELTAS) {
+    const van = ll.cursos || {}, r = await Promise.all(ks.map(async k => [k, { ...await crearCurso(ll, k, vueltas), antes: van[k] ? [{ pub: van[k].pub, gen: van[k].gen }, ...van[k].antes] : [] }]));
+    return { ...ll, cursos: { ...van, ...Object.fromEntries(r) } };
+  }
+  // Con la clave general o con la llave de coordinación. «crudas» solo se usa para cambiar la clave.
   async function abrirLlavero(ll, { clave, coord }) {
     const cruda = clave ? await abrir(await deClave(clave, de64(ll.sal), ll.vueltas), ll) : await destapar(ll.coord, coord), mia = await privadaDe(cruda), crudas = [[await huella(ll), cruda]];
     for (const v of ll.viejas || []) crudas.push([v.h, await destapar(v, mia)]);
-    return { crudas, llaves: new Map(await Promise.all(crudas.map(async ([h, c]) => [h, await privadaDe(c)]))) };
+    return abrirCursos(ll, { todo: true, cursos: [], crudas, claves: {}, llaves: new Map(await Promise.all(crudas.map(async ([h, c]) => [h, await privadaDe(c)]))) });
+  }
+  // La general abre también las de los cursos, las de ahora y las de antes. Sirve para agregar los cursos que se crearon después
+  async function abrirCursos(ll, q) {
+    for (const [k, c] of Object.entries(ll.cursos || {})) for (const x of [c, ...(c.antes || [])]) {
+      const h = await huella(x); if (q.llaves.has(h) && (x !== c || q.claves[k])) continue;
+      try { const g = JSON.parse(dec.decode(await destapar(x.gen, q.llaves.get(x.gen.h)))); q.llaves.set(h, await privadaDe(de64(g.llave))); if (x === c) q.claves[k] = g.clave; } catch { /* un curso dañado no impide abrir los demás */ }
+    }
+    return q;
+  }
+  // Con la clave de un curso se abre solo ese curso
+  async function abrirCurso(ll, clave) {
+    const t = limpia(clave);
+    for (const [k, c] of Object.entries(ll.cursos || {})) if (t.startsWith(delCurso(k))) {
+      const cruda = await abrir(await deClave(t, de64(c.sal), c.vueltas), c).catch(() => null); if (cruda) return { todo: false, cursos: [k], llaves: new Map([[await huella(c), await privadaDe(cruda)]]) };
+    }
+    return null;
   }
   // Si cambia la clave de coordinación, el llavero se vuelve a cerrar con la nueva
   const cerrarLlavero = async (ll, crudas, coord) => ({ ...ll, coord: await paraCoordinacion(coord, crudas[0][1]) });
-  // Una parte es lo que un docente escribió en un equipo. También la abre su clave personal, si la tiene.
+  // Una parte es lo que un docente escribió en un equipo sobre los estudiantes de un curso. También la abre su clave personal, si la tiene.
   async function sellarParte({ t, datos, llavero, personal }) {
     const crudo = azar(32); return { t, h: await huella(llavero), c: await paraCoordinacion(llavero, crudo), yo: personal ? { sal: personal.sal, ...await cerrar(personal.llave, crudo) } : null, ...await cerrar(await deCrudo(crudo), cod.encode(JSON.stringify(datos))) };
   }
@@ -1406,7 +1456,10 @@ const Cifra = (() => {
     return crudo ? contenido(p, crudo).catch(() => null) : null;
   }
 
-  return { hay: !!S, crearPersonal, entrarPersonal, crearCoordinacion, entrarCoordinacion, huella, sellar, abrirPersonal, abrirCoordinacion, crearLlavero, abrirLlavero, cerrarLlavero, sellarParte, abrirParte };
+  // Para saber si algo cambió sin compararlo entero
+  const resumen = async t => a64(new Uint8Array(await S.digest('SHA-256', cod.encode(t)))).slice(0, 16);
+
+  return { hay: !!S, crearPersonal, entrarPersonal, crearCoordinacion, entrarCoordinacion, huella, sellar, abrirPersonal, abrirCoordinacion, crearLlavero, crearCursos, abrirLlavero, abrirCursos, abrirCurso, cerrarLlavero, sellarParte, abrirParte, resumen };
 })();
 
 /* La carpeta compartida del colegio (OneDrive la sincroniza; el SIGE solo lee y escribe archivos en ella).
@@ -1414,9 +1467,10 @@ const Cifra = (() => {
      asistencia/<docente>.json    lo que anota cada docente; lo leen todos
      asistencia/<docente> celular <fecha>.txt   lo mismo, enviado desde el celular (el menú Compartir no admite .json)
      notas/<docente>.json         las notas de cada docente, cerradas con llave
-     observador/<docente>.json    datos de estudiantes y anotaciones, cerrados con la clave del observador
+     observador/<docente>.json    datos de estudiantes y anotaciones, cerrados con la llave de cada curso
      observador/simat.json        lo que SIMAT trae para ese formato, cerrado igual; lo deja coordinación
-   Un «almacén» tiene listar, leer, escribir y borrar. Hay dos: la carpeta de verdad y uno en memoria para la demostración. */
+     observador/traslados.json    copia, para el curso nuevo, de lo que otros escribieron de quien cambió de curso; la deja coordinación
+   Un «almacén» tiene listar, leer, escribir, borrar y crear una subcarpeta. Hay dos: la carpeta de verdad y uno en memoria para la demostración. */
 const Carpeta = (() => {
   const puede = typeof window !== 'undefined' && typeof window.showDirectoryPicker === 'function';
 
@@ -1451,7 +1505,8 @@ const Carpeta = (() => {
         try { await w.write(texto); await w.close(); } catch (e) { await w.abort().catch(() => {}); throw e; }
         const f = await h.getFile(); return f.lastModified + '/' + f.size;
       },
-      async borrar(sub, nombre) { const d = await subcarpeta(sub); if (d) await d.removeEntry(nombre).catch(noEsta); }
+      async borrar(sub, nombre) { const d = await subcarpeta(sub); if (d) await d.removeEntry(nombre).catch(noEsta); },
+      async crear(sub) { await subcarpeta(sub, true); }
     };
   }
 
@@ -1462,7 +1517,8 @@ const Carpeta = (() => {
       async listar(sub) { return [...m].filter(([r]) => sub ? r.startsWith(sub + '/') : !r.includes('/')).map(([r, a]) => ({ nombre: r.split('/').pop(), marca: a.marca, leer: async () => a.texto })); },
       async leer(sub, a) { const x = m.get(k(sub, a)); return x ? x.texto : null; },
       async escribir(sub, a, texto) { const marca = String(++n); m.set(k(sub, a), { texto, marca }); return marca; },
-      async borrar(sub, a) { m.delete(k(sub, a)); }
+      async borrar(sub, a) { m.delete(k(sub, a)); },
+      async crear() {}
     };
   }
 
@@ -1715,13 +1771,19 @@ const Hojas = (() => {
       <table><thead><tr class="gris">${cabeza.map(c => html`<th>${c}</th>`)}</tr></thead>${filas.map(f => html`<tr>${f.map((c, i) => c && c.rojo !== undefined ? html`<td class="cen ${c.rojo ? 'rojo' : ''}">${c.v}</td>` : html`<td class="${i === 1 ? 'una' : 'cen'}">${c}</td>`)}</tr>`)}</table>${pie ? html`<p class="piet">${pie}</p>` : ''}</section>`;
   }
 
-  return { asistencia, reunion, listado, novedades, tabla, corta, larga };
+  // Tirillas para recortar: a cada director, la clave de su curso
+  function claves(lista, d) {
+    const POR = 8, tira = c => html`<div class="cupon"><p>${d.colegio}<br>Observador del estudiante</p><h2>${c.curso}</h2><p>${c.director ? 'Dirige ' + c.director : ''}</p><code>${c.clave}</code><p>Es la clave del curso: abre solo los datos y las anotaciones de ${c.curso}. En SIGE, entra a Observador y pulsa «Abrir con la clave».</p><p>Trae datos de salud y de las familias. Guárdala como una contraseña.</p></div>`;
+    return veces(Math.ceil(lista.length / POR), i => html`<section class="hoja alta cupones">${lista.slice(i * POR, i * POR + POR).map(tira)}</section>`);
+  }
+
+  return { asistencia, reunion, listado, novedades, tabla, claves, corta, larga };
 })();
 
 {
 
 /* Estado del programa: S es lo que se está viendo, D es lo que se guarda en este navegador. */
-const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.5.1';
+const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.6';
 // En un celular el SIGE solo toma lista: no hay carpeta que conectar.
 // MUESTRA es la página de ensayo: siempre con el colegio inventado, empieza en el celular y del computador deja ver solo la asistencia.
 // PUBLICADA es la de web/, en su dirección https: siempre la página del celular, aunque se abra en un computador. Allá se usa SIGE.html.
@@ -1746,7 +1808,8 @@ const vacio = () => ({
   // Lo del docente
   asis: Asis.nuevo({ id: 'yo', nombre: '' }), enviado: 0, borrador: null, planillas: [], codigos: {}, hc: {}, logros: {}, hl: {}, notas: { carpeta: false, coord: false, huella: '', t: 0 }, // hc y hl: hora de cada cambio
   // El observador: solo lo que se escribió en este navegador. «eq» distingue este equipo de los demás del mismo docente
-  obs: { ...Obs.nuevo(), eq: '', borrador: null, firma: '' },
+  // «puesto»: resumen de lo que ya quedó cerrado en la carpeta, por llave. «papel»: el último que se usó para imprimirlo
+  obs: { ...Obs.nuevo(), eq: '', borrador: null, firma: '', puesto: {} }, papel: 'corto',
   // Lo del celular: cursos del colegio (los estudiantes son solo los de sus clases), docentes para escoger el nombre, hora y forma del último envío
   cursosCol: [], docentes: [], compartida: 0, descarga: false,                                          // «descarga»: envía sin el menú Compartir
   // Cambios desde la última copia, para avisar cuando no hay carpeta
@@ -1759,7 +1822,7 @@ function completar(g) {
   d.asis = Asis.revisar(g.asis && { ...g.asis, docente: { id: 'yo', ...g.yo } }) || Asis.nuevo({ id: g.yo ? g.yo.id : 'yo', nombre: g.yo ? g.yo.nombre : '' });
   d.planillas = (g.planillas || []).map(p => ({ sede: '', ta: 0, tn: {}, ...p }));
   if (!d.asis.perfil.clases.length && d.planillas.length) d.asis.perfil.clases = clasesDe(d.planillas);
-  d.obs = { ...Obs.revisar(g.obs), eq: '', borrador: null, firma: '', ...(g.obs && { eq: g.obs.eq || '', borrador: g.obs.borrador || null, firma: g.obs.firma || '' }) };
+  d.obs = { ...Obs.revisar(g.obs), eq: '', borrador: null, firma: '', puesto: {}, ...(g.obs && { eq: g.obs.eq || '', borrador: g.obs.borrador || null, firma: g.obs.firma || '', puesto: g.obs.puesto || {} }) };
   if (!Array.isArray(d.periodos) || d.periodos.length !== 3) d.periodos = VACIO_PERIODOS();
   return d;
 }
@@ -1774,13 +1837,14 @@ const hoy = () => demo ? Demo.HOY : N.iso(new Date());
 const conPunto = t => /\.$/.test(t) ? t : t + '.';
 const ahora = () => new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '\u00a0');
 // «simat» es el Excel abierto para el observador: { archivo, fichas }. Trae datos de salud, así que vive solo en memoria.
-const OBS_VACIO = () => ({ curso: '', id: '', que: 'completo', seguimiento: 1, caras: false, papel: 'oficio', anio: '', necesidades: false, notas: 'todas', desde: '' });
+const OBS_VACIO = () => ({ curso: '', id: '', que: 'completo', seguimiento: 1, caras: false, papel: D.papel, anio: '', necesidades: false, notas: 'todas', desde: '' });
 const OB_VACIO = () => ({ curso: '', id: '', modo: 'notas' });
 const S = {
   vista: 'inicio', est: 'novedades', menores: false, curso: '', formato: 'semana', llena: false, simat: null, obs: OBS_VACIO(), quitados: new Set(), lunes: N.lunes(N.iso(new Date())), fecha: N.iso(new Date()), titulo: 'ASISTENCIA - REUNIÓN DE PADRES N° 1',
   clase: 0, periodo: 1, ap: 0, resultado: '', con: '', fuente: '',                                   // notas
   dia: N.iso(new Date()), cur: '', modoCurso: 'semana', diaCurso: '', per: 0, orden: 'lista',        // asistencia
-  ob: OB_VACIO(), llavero: null,                                             // observador: lo que se mira, y la llave abierta con la clave, solo en memoria
+  // Observador: lo que se mira y, solo en memoria, lo que abrió la clave: { todo, cursos: ['sede|curso'], llaves, claves }. Con la general, «todo»
+  ob: OB_VACIO(), llavero: null, verClaves: false,
   abierta: false, cambiar: false, completa: null,                                                      // celular: lista abierta y la lista entera del colegio, solo en memoria
   privada: null, compartidas: [], filtro: ''                                                          // coordinación con su clave puesta
 };
@@ -1800,8 +1864,10 @@ for (const compartido of [true, false]) {
   try { const g = JSON.parse(cajon(compartido).getItem(CLAVE)); if (g && g.v === 1) { D = completar(g); break; } } catch { /* nada guardado */ }
 }
 
+S.obs.papel = D.papel;
+
 /* ---------- Consultas ---------- */
-const llaveSede = a => a.sede + ' · ' + a.jornada;
+const llaveSede = a => a.sede + ' · ' + a.jornada, llaveCurso = a => Asis.curso(llaveSede(a), a.grupo);
 const sedes = () => [...new Set(CEL ? D.cursosCol.map(c => c.sede) : D.lista.map(llaveSede))].sort();
 const deSede = l => D.sede ? l.filter(a => llaveSede(a) === D.sede) : l;
 const lista = () => N.activos(deSede(D.lista));
@@ -1868,6 +1934,7 @@ const Z = {
   colegio: null,                    // lo publicado por coordinación
   personal: null, sellado: null, textoNotas: '', escrito: '', horaNotas: '', huella: '', huellaCoord: '', notas: 'no',   // no | cerradas (hay copia y falta la clave) | bien
   recoger: false,                   // llegaron listas del celular
+  falla: '',                        // por qué el navegador no dejó elegir la carpeta
   nueva: ''                         // versión más nueva del SIGE encontrada en la carpeta
 };
 const conectada = () => !!Z.alm && Z.estado !== 'falta';
@@ -1933,7 +2000,7 @@ async function adoptarColegio(c) {
     D.lista = nueva;
   }
   const f = N.iso(new Date(c.t));
-  Object.assign(D, { colegio: N.texto(c.colegio), anio: N.texto(c.anio), directores: { ...c.directores }, semana1: c.semana1 || '', periodos: Array.isArray(c.periodos) && c.periodos.length === 3 ? c.periodos : VACIO_PERIODOS(), coord: c.coord || null, llavero: c.llavero || D.llavero, tc: c.t, sinPublicar: false, // si una versión vieja publicó sin el llavero, se conserva el que ya se conocía
+  Object.assign(D, { colegio: N.texto(c.colegio), anio: N.texto(c.anio), directores: { ...c.directores }, semana1: c.semana1 || '', periodos: Array.isArray(c.periodos) && c.periodos.length === 3 ? c.periodos : VACIO_PERIODOS(), coord: c.coord || null, llavero: V.observador ? c.llavero || D.llavero : null, tc: c.t, sinPublicar: false, // si una versión vieja publicó sin el llavero, se conserva el que ya se conocía; la página del celular no tiene observador y no lo necesita
     carga: { archivo: 'lista publicada por coordinación', fecha: f, contra: 'la lista anterior' } });
   for (const k of N.DEL_COLEGIO) if (c.ajustes && c.ajustes[k] !== undefined) D.ajustes[k] = c.ajustes[k];
   const ss = sedes(); if (!ss.includes(D.sede)) D.sede = ss.length > 1 ? (clases()[0] || {}).sede || ss[0] : '';
@@ -1943,10 +2010,17 @@ async function publicar() {
   if (!D.lista.length) throw new Error('Primero carga el archivo de SIMAT.');
   await sincronizar();
   if (Z.colegio && Z.colegio.coord && !S.privada && !await pedirClaveCoordinacion('Publicar')) return false;
+  const conClave = await completarLlavero();
   const t = Math.max(Date.now(), (Z.colegio ? Z.colegio.t : 0) + 1), a = {}; for (const k of N.DEL_COLEGIO) a[k] = D.ajustes[k];
   const c = { sige: 'colegio', v: 1, t, colegio: D.colegio, anio: D.anio, lista: N.reducir(D.lista), directores: D.directores, ajustes: a, semana1: D.semana1, periodos: D.periodos, coord: D.coord, llavero: D.llavero, docentes: docentesVistos() }, texto = JSON.stringify(c);
   const marca = await Z.alm.escribir('', 'colegio.json', texto); Z.vistos.set('/colegio.json', { marca, dato: c, texto });
-  Z.colegio = c; D.tc = t; D.sinPublicar = false; guardarYa(); pedirSincronia(50); return true; // con la lista publicada ya se puede llevar lo demás
+  for (const s of ['asistencia', 'notas', 'observador']) await Z.alm.crear(s); // así existen desde el primer día: el celular necesita la de asistencia, y el colegio puede ponerles permisos
+  Z.colegio = c; D.tc = t; D.sinPublicar = false; guardarYa(); pedirSincronia(50); return { conClave }; // con la lista publicada ya se puede llevar lo demás
+}
+// Cada curso tiene su llave en el observador. A los cursos nuevos se les hace al publicar. Devuelve cuáles eran
+async function completarLlavero() {
+  if (!D.llavero) return []; const van = D.llavero.cursos || {}, faltan = [...new Set(N.activos(D.lista).map(llaveCurso))].filter(k => !van[k]).sort(N.porCurso);
+  if (faltan.length) { avisar('Creando ' + (faltan.length === 1 ? 'la clave de un curso…' : 'las claves de los cursos…')); D.llavero = await Cifra.crearCursos(D.llavero, faltan, D.llavero.vueltas); } return faltan;
 }
 // Quiénes toman lista y qué clases tienen. Va en colegio.json para que cada docente encuentre su nombre en el celular.
 const docentesVistos = () => [...otros.values()].filter(o => o.docente.id !== 'coordinacion' && o.docente.nombre).map(o => ({ ...o.docente, perfil: o.perfil })).sort((a, b) => a.id < b.id ? -1 : 1);
@@ -2049,60 +2123,110 @@ async function abrirCompartidas(alm) {
   if (cambio || r.length !== S.compartidas.length) { S.compartidas = r; return true; } return false;
 }
 
-/* ---------- observador/: datos y anotaciones, cerrados con la llave del observador ----------
-   Cualquier docente escribe sin saber la clave. En su archivo hay una parte por cada equipo que usa: así ninguno tiene que abrir lo de otro para guardar lo suyo. */
-const OBS = { partes: new Map(), cerradas: new Set(), sueltos: [], simat: null, simatPuesto: '', todo: null }; // lo abierto con la clave, solo en memoria
-const rutaObs = () => 'observador/' + D.yo.id + '.json', idAzar = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(36).padStart(2, '0')).join('');
+/* ---------- observador/: datos y anotaciones, cerrados con llave ----------
+   Cualquier docente escribe sin saber ninguna clave. Lo de cada estudiante va cerrado con la llave de su curso, que se abre con la clave de ese curso o con la general.
+   En el archivo de un docente hay una parte por cada equipo que usa y por cada curso: así ninguno tiene que abrir lo de otro para guardar lo suyo. */
+const OBS = { partes: new Map(), cerradas: new Set(), sueltos: [], simat: null, simatVisto: 0, simatPuesto: null, todo: null }; // lo abierto con la clave, solo en memoria
+const idAzar = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(36).padStart(2, '0')).join('');
 const obsSolo = () => Obs.hay(D.obs) && !(conectada() && Z.colegio && D.llavero && Z.obs === Obs.hora(D.obs)); // lo escrito está solo en este navegador
-const soltarObs = () => { OBS.todo = null; };
+const soltarObs = () => { OBS.todo = null; }, partesObs = () => [...OBS.partes.values()].flat();
 async function moverObservador(alm) {
-  if (!V.observador) return false; await nuevos(alm, 'observador'); await llevarObservador(alm); await dejarSimat(alm); return abrirObservador();
+  if (!V.observador) return false; await nuevos(alm, 'observador'); await llevarObservador(alm); const cambio = await abrirObservador(); await dejarSimat(alm); await dejarTraslados(alm); return cambio;
 }
-// Lo mío, cerrado con la llave del observador
-const sellarMio = async partes => ({ sige: 'observador', v: 1, docente: { ...D.yo }, partes: { ...partes, [D.obs.eq]: await Cifra.sellarParte({ t: Obs.hora(D.obs), datos: { datos: D.obs.datos, notas: D.obs.notas }, llavero: D.llavero, personal: Z.personal }) } });
+// Lo que va a la carpeta se cierra con el llavero que ya tienen todos, no con el que coordinación está cambiando y todavía no publica
+const llaveroPuesto = () => conectada() && Z.colegio && D.sinPublicar ? Z.colegio.llavero : D.llavero;
+// De qué curso es la llave para cada estudiante. Quien ya no sale en la lista, o está en un curso sin llave, queda para la general («»)
+function repartidor(lista, llavero) { const c = llavero.cursos || {}, m = new Map(lista.map(a => [a.id, llaveCurso(a)])); return id => c[m.get(id)] ? m.get(id) : ''; }
+const cerrojo = (llavero, k) => k ? llavero.cursos[k] : llavero;
+// Lo escrito en un equipo, una parte por curso. Las que no cambiaron quedan como estaban: cerrarlas otra vez haría que OneDrive las subiera de nuevo
+async function cerrarPorCurso(o, { eq, lista, llavero, personal, antes = {}, puesto = {} }) {
+  const partes = {}, ahora = {};
+  for (const [k, x] of Obs.repartir(o, repartidor(lista, llavero))) {
+    const ll = cerrojo(llavero, k), h = await Cifra.huella(ll), n = eq + '|' + h, t = Obs.hora(x), que = ahora[h] = await Cifra.resumen(canon(x) + (personal ? personal.sal : ''));
+    partes[n] = antes[n] && antes[n].t === t && puesto[h] === que ? antes[n] : await Cifra.sellarParte({ t, datos: x, llavero: ll, personal });
+  }
+  return { partes, puesto: ahora };
+}
+const archivoObs = partes => ({ sige: 'observador', v: 1, docente: { ...D.yo }, partes });
 async function llevarObservador(alm) {
-  if (!D.llavero || !Obs.hay(D.obs)) return; if (!D.obs.eq) D.obs.eq = idAzar();
-  const h = await Cifra.huella(D.llavero), t = Obs.hora(D.obs), malo = Z.malos.has(rutaObs()), v = malo ? null : Z.vistos.get(rutaObs()), partes = (v && v.dato && v.dato.partes) || {}, mia = partes[D.obs.eq];
-  if (mia && mia.t > t) D.obs.eq = idAzar(); // otro navegador usa el mismo número, por una copia de trabajo: cada uno sigue con su parte
-  else if (mia && mia.t === t && mia.h === h && (!Z.personal || (mia.yo && mia.yo.sal === Z.personal.sal))) { Z.obs = t; return; }
-  const o = await sellarMio(partes), texto = JSON.stringify(o);
-  const nombre = malo ? D.yo.id + ' ' + D.obs.eq + '.json' : D.yo.id + '.json', marca = await alm.escribir('observador', nombre, texto); if (Z.alm !== alm) return; // un archivo dañado no se pisa: puede traer lo de otro equipo
-  Z.vistos.set('observador/' + nombre, { marca, dato: o, texto }); Z.obs = t;
+  const llavero = llaveroPuesto(); if (!llavero || !Obs.hay(D.obs)) return; if (!D.obs.eq) D.obs.eq = idAzar();
+  // Un archivo dañado no se pisa, porque puede traer lo de otro equipo: se escribe en otro
+  const nombre = D.yo.id + (Z.malos.has('observador/' + D.yo.id + '.json') ? ' ' + D.obs.eq : '') + '.json', v = Z.vistos.get('observador/' + nombre), antes = (v && v.dato && v.dato.partes) || {}, t = Obs.hora(D.obs), mia = n => n.split('|')[0] === D.obs.eq;
+  if (Object.keys(antes).some(n => mia(n) && antes[n].t > t)) Object.assign(D.obs, { eq: idAzar(), puesto: {} }); // otro navegador usa el mismo número, por una copia de trabajo: cada uno sigue con su parte
+  const { partes, puesto } = await cerrarPorCurso(D.obs, { eq: D.obs.eq, lista: D.lista, llavero, personal: Z.personal, antes, puesto: D.obs.puesto }), eran = Object.keys(antes).filter(mia);
+  if (eran.length === Object.keys(partes).length && eran.every(n => partes[n] === antes[n])) { Z.obs = t; return; }
+  const o = archivoObs({ ...Object.fromEntries(Object.entries(antes).filter(([n]) => !mia(n))), ...partes }), texto = JSON.stringify(o), marca = await alm.escribir('observador', nombre, texto); if (Z.alm !== alm) return;
+  Z.vistos.set('observador/' + nombre, { marca, dato: o, texto }); D.obs.puesto = puesto; Z.obs = t; if (!demo) guardarYa();
 }
-// Coordinación deja los datos de SIMAT que pide el formato, también cerrados, para que el director de curso no necesite el Excel
+// Lo que SIMAT trae para el formato, cerrado por curso
+async function simatPorCurso(s, lista, llavero, t) {
+  const de = repartidor(lista, llavero), por = new Map(), partes = {}; for (const f of s.fichas) { const k = de(f[0]); (por.get(k) || por.set(k, []).get(k)).push(f); }
+  for (const [k, fichas] of por) { const ll = cerrojo(llavero, k); partes[await Cifra.huella(ll)] = await Cifra.sellarParte({ t, datos: { archivo: s.archivo, fichas }, llavero: ll }); }
+  return { sige: 'observador-simat', v: 1, t, partes };
+}
+async function dejar(alm, nombre, o) { const texto = JSON.stringify(o), marca = await alm.escribir('observador', nombre, texto); if (Z.alm === alm) Z.vistos.set('observador/' + nombre, { marca, dato: o, texto }); }
+// Coordinación deja esos datos en la carpeta, para que el director de curso no necesite el Excel. Si alguien cambió de curso, o cambió una clave, los vuelve a repartir
 async function dejarSimat(alm) {
-  if (D.yo.id !== 'coordinacion' || !D.llavero || !S.simat || !lista().some(a => S.simat.fichas.has(a.id))) return; const h = await Cifra.huella(D.llavero), k = h + '|' + S.simat.archivo + '|' + S.simat.fichas.size; if (OBS.simatPuesto === k) return;
-  const t = Date.now(), o = { sige: 'observador-simat', v: 1, parte: await Cifra.sellarParte({ t, datos: { archivo: S.simat.archivo, fichas: [...S.simat.fichas] }, llavero: D.llavero }) }, texto = JSON.stringify(o);
-  const marca = await alm.escribir('observador', 'simat.json', texto); if (Z.alm !== alm) return; Z.vistos.set('observador/simat.json', { marca, dato: o, texto }); OBS.simatPuesto = k;
+  const llavero = llaveroPuesto(); if (D.yo.id !== 'coordinacion' || D.sinPublicar || !llavero) return;
+  const nuevo = S.simat && S.simat !== OBS.simatPuesto && lista().some(a => S.simat.fichas.has(a.id)), s = nuevo ? S.simat : S.llavero && S.llavero.todo ? OBS.simat : null; if (!s) return;
+  if (!nuevo) { const de = repartidor(D.lista, llavero), hs = new Map(); let igual = true; for (const [id, h] of s.de) { const k = de(id); if (!hs.has(k)) hs.set(k, await Cifra.huella(cerrojo(llavero, k))); if (hs.get(k) !== h) { igual = false; break; } } if (igual) return; }
+  await dejar(alm, 'simat.json', await simatPorCurso(s, D.lista, llavero, Math.max(Date.now(), OBS.simatVisto + 1))); if (nuevo) OBS.simatPuesto = S.simat;
 }
-// Abre lo que se pueda: todo con la clave del observador, y lo propio de otros equipos también con la clave personal
+// Cuando un estudiante cambia de curso, o cambia la clave del suyo, lo que habían escrito otros docentes sigue cerrado con la llave de antes hasta que cada uno abra el SIGE.
+// Mientras tanto coordinación, que lo puede abrir, deja una copia para quien lo dirige ahora
+async function dejarTraslados(alm) {
+  const llavero = llaveroPuesto(); if (D.yo.id !== 'coordinacion' || D.sinPublicar || !llavero || !S.llavero || !S.llavero.todo) return;
+  const de = repartidor(D.lista, llavero), hs = new Map(), van = new Map(), hay = new Map(), junta = (m, h, docente, { datos, notas }) => (m.get(h) || m.set(h, []).get(h)).push({ docente, datos, notas });
+  for (const k in llavero.cursos || {}) hs.set(k, await Cifra.huella(llavero.cursos[k]));
+  for (const p of partesObs()) if (p.copia) junta(hay, p.h, p.docente, p); else for (const [k, x] of Obs.repartir(p, de)) if (k && hs.get(k) !== p.h) junta(van, hs.get(k), p.docente, x);
+  const firma = m => [...m].map(([h, l]) => h + l.map(canon).sort().join()).sort().join('\n'); if (firma(van) === firma(hay)) return;
+  const t = Date.now(), partes = {}; for (const [k, h] of hs) if (van.has(h)) partes[h] = await Cifra.sellarParte({ t, datos: { l: van.get(h) }, llavero: llavero.cursos[k] });
+  await dejar(alm, 'traslados.json', { sige: 'observador-traslados', v: 1, partes }); await abrirObservador();
+}
+// Abre lo que se pueda: lo que diga la clave que se puso, y lo propio de otros equipos también con la clave personal
 async function abrirObservador() {
-  if (S.llavero && D.llavero && !S.llavero.has(await Cifra.huella(D.llavero))) cerrarObservador(); // coordinación cambió la clave: se pide la nueva
-  if (!S.llavero && S.privada && D.llavero && D.llavero.coord) S.llavero = (await Cifra.abrirLlavero(D.llavero, { coord: S.privada }).catch(() => ({ llaves: null }))).llaves;
-  const vivas = new Set(); let cambio = false, simat = null;
+  if (S.llavero && S.llavero.de !== D.llavero) await repasarLlaves();
+  if (!(S.llavero && S.llavero.todo) && S.privada && D.llavero && D.llavero.coord) { const q = await Cifra.abrirLlavero(D.llavero, { coord: S.privada }).catch(() => null); if (q) { S.llavero = { ...q, crudas: null, de: D.llavero }; olvidarAbierto(); } }
+  const vivas = new Set(), llaves = S.llavero ? S.llavero.llaves : new Map(); let cambio = false, simat = null;
   for (const o of [...vistosDe('observador').map(v => v.dato), ...OBS.sueltos]) {
-    if (o.sige === 'observador-simat' && o.parte) { if (!simat || o.parte.t > simat.t) simat = o.parte; continue; }
-    if (o.sige !== 'observador' || !o.docente || !N.texto(o.docente.id)) continue; const mio = !!D.yo && o.docente.id === D.yo.id;
-    for (const eq in o.partes || {}) {
-      const p = o.partes[eq], k = [o.docente.id, eq, p.t, p.h].join('|'); if (mio && eq === D.obs.eq) continue; vivas.add(k); if (OBS.partes.has(k) || OBS.cerradas.has(k)) continue;
-      const d = S.llavero || (mio && Z.personal) ? await Cifra.abrirParte(p, { llaves: S.llavero, personal: mio ? Z.personal : null }) : null;
-      if (d) { OBS.partes.set(k, { docente: { id: N.texto(o.docente.id), nombre: N.texto(o.docente.nombre) }, ...Obs.revisar(d) }); cambio = true; } else OBS.cerradas.add(k);
+    if (o.sige === 'observador-simat') { const s = o.parte ? { t: o.parte.t, partes: [o.parte] } : { t: +o.t || 0, partes: Object.values(o.partes || {}) }; if (!simat || s.t > simat.t) simat = s; continue; } // «parte»: así lo dejaba el 0.5, todo junto
+    const copia = o.sige === 'observador-traslados'; if (!copia && (o.sige !== 'observador' || !o.docente || !N.texto(o.docente.id))) continue; const mio = !copia && !!D.yo && o.docente.id === D.yo.id;
+    for (const n in o.partes || {}) {
+      // El «iv» es distinto cada vez que se cierra una parte: la hora no basta, porque al cambiar alguien de curso cambia lo que trae y no cuándo se escribió
+      const p = o.partes[n], k = [copia ? 'traslados' : o.docente.id, n, p.iv].join('|'); if (mio && n.split('|')[0] === D.obs.eq) continue; vivas.add(k); if (OBS.partes.has(k) || OBS.cerradas.has(k)) continue;
+      const d = llaves.has(p.h) || (mio && Z.personal) ? await Cifra.abrirParte(p, { llaves, personal: mio ? Z.personal : null }) : null; if (!d) { OBS.cerradas.add(k); continue; }
+      OBS.partes.set(k, (copia ? d.l || [] : [{ ...d, docente: o.docente }]).filter(x => x.docente).map(x => ({ docente: { id: N.texto(x.docente.id), nombre: N.texto(x.docente.nombre) }, ...Obs.revisar(x), h: p.h, copia }))); cambio = true;
     }
   }
   for (const k of [...OBS.partes.keys()]) if (!vivas.has(k)) { OBS.partes.delete(k); cambio = true; } for (const k of [...OBS.cerradas]) if (!vivas.has(k)) OBS.cerradas.delete(k);
-  if (simat && S.llavero && (!OBS.simat || OBS.simat.t !== simat.t)) { const d = await Cifra.abrirParte(simat, { llaves: S.llavero }); if (d && Array.isArray(d.fichas)) { OBS.simat = { t: simat.t, archivo: N.texto(d.archivo), fichas: new Map(d.fichas) }; cambio = true; } }
+  if (simat && S.llavero && OBS.simatVisto !== simat.t) {
+    const r = { t: simat.t, archivo: '', fichas: new Map(), de: new Map() }; for (const p of simat.partes) { const d = llaves.has(p.h) && await Cifra.abrirParte(p, { llaves }); if (d && Array.isArray(d.fichas)) { r.archivo = N.texto(d.archivo); for (const [id, f] of d.fichas) { r.fichas.set(id, f); r.de.set(id, p.h); } } }
+    OBS.simatVisto = simat.t; OBS.simat = r.fichas.size ? r : null; cambio = true;
+  }
   if (cambio) soltarObs(); return cambio;
 }
-function cerrarObservador() { S.llavero = null; OBS.partes.clear(); OBS.cerradas.clear(); OBS.simat = null; soltarObs(); }
+// Si coordinación cambió una clave, se cierra lo que abría la de antes. A quien tiene la general le entran los cursos nuevos
+async function repasarLlaves() {
+  const q = S.llavero, ll = D.llavero, sirve = async x => !!x && q.llaves.has(await Cifra.huella(x)); if (!await sirve(ll) && q.todo) { cerrarObservador(); return; }
+  if (q.todo) { const n = q.llaves.size; await Cifra.abrirCursos(ll, q); if (q.llaves.size !== n) OBS.cerradas.clear(); q.de = ll; return; }
+  const cursos = [], llaves = new Map(); for (const k of q.cursos) { const c = ll && ll.cursos && ll.cursos[k]; if (await sirve(c)) { const h = await Cifra.huella(c); cursos.push(k); llaves.set(h, q.llaves.get(h)); } }
+  if (!cursos.length) { cerrarObservador(); return; } if (cursos.length < q.cursos.length) olvidarAbierto(); S.llavero = { ...q, cursos, llaves, de: ll };
+}
+// Lo que abrió la clave que se acaba de poner. La de otro curso se suma a la que ya estaba
+async function ponerLlaves(q) {
+  const s = S.llavero; S.llavero = s && !s.todo && !q.todo ? { todo: false, cursos: [...new Set([...s.cursos, ...q.cursos])], llaves: new Map([...s.llaves, ...q.llaves]) } : { ...q, crudas: null }; S.llavero.de = D.llavero; olvidarAbierto(); await abrirObservador();
+}
+function olvidarAbierto() { OBS.partes.clear(); OBS.cerradas.clear(); OBS.simat = null; OBS.simatVisto = 0; soltarObs(); }
+function cerrarObservador() { S.llavero = null; S.verClaves = false; olvidarAbierto(); }
 
 /* ---------- Conectar y desconectar ---------- */
 async function usarAlmacen(alm) {
-  await Z.ocupado; cerrarObservador(); OBS.simatPuesto = '';
+  await Z.ocupado; cerrarObservador(); OBS.simatPuesto = null;
   Object.assign(Z, { alm, obs: 0, estado: 'bien', mensaje: '', vistos: new Map(), malos: new Set(), colegio: null, sellado: null, textoNotas: '', notas: 'no', escrito: '', nueva: '', personal: demo ? Z.personal : null }); otros = new Map(); idx = null; S.compartidas = [];
   await sincronizar();
 }
 async function conectar() {
-  let dir; try { dir = await Carpeta.elegir(); } catch (e) { if (e.name === 'AbortError') return; throw e; }
+  let dir; try { dir = await Carpeta.elegir(); Z.falla = ''; } catch (e) { if (e.name === 'AbortError') return; Z.falla = e.name; throw e; }
   if (!D.compartido) await Carpeta.recordar('carpeta', dir);
   await usarAlmacen(Carpeta.deVerdad(dir));
   if (Z.estado === 'error') { avisar(Z.mensaje, true); pintar(); return; }
@@ -2149,7 +2273,7 @@ const sinLista = que => html`<div class="nada"><h1>${que}</h1><p>${D.rol === 'co
 const zonaArchivos = (titulo, ayuda) => html`<label class="soltar" for="archivos"><input type="file" id="archivos" data-c="archivos" multiple accept=".xls,.xlsx,.zip,.json"><strong>${titulo}</strong><span>${ayuda}</span></label>`;
 
 // Para quien no tiene la carpeta en su computador: el mismo trabajo, a mano y desde OneDrive en la web
-const sinSincronizar = () => html`<details><summary>¿No ves la carpeta en este computador?</summary><p>En OneDrive, en la web, abre la carpeta que te compartieron y elige <b>Agregar acceso directo a Mis archivos</b>. Si OneDrive está instalado en este computador, aparece después en el Explorador de archivos.</p>
+const sinSincronizar = () => html`<details><summary>¿No ves la carpeta en este computador?</summary><p>En OneDrive, en la web, abre la carpeta que te compartieron y elige <b>Agregar acceso directo a Mis archivos</b>. Si la carpeta está en un equipo de Teams, abre sus archivos en SharePoint y elige <b>Sincronizar</b>. Si OneDrive está instalado en este computador, la carpeta aparece después en el Explorador de archivos.</p>
   <p>Si no se puede sincronizar, también sirve a mano: descarga la carpeta desde la web y suelta aquí el .zip para ver las listas de todos. Al terminar, descarga las tuyas y súbelas a la subcarpeta <b>asistencia</b>.</p><p class="botones"><button data-h="miArchivo">Descargar mis listas</button></p>
   ${D.llavero && Obs.hay(D.obs) ? html`<p>Lo que escribiste en el observador va en la subcarpeta <b>observador</b>. El archivo sale cerrado con llave.</p><p class="botones"><button data-h="miObservador">Descargar mi observador</button></p>` : ''}</details>`;
 function estadoCarpeta() {
@@ -2199,13 +2323,17 @@ V.inicio = () => {
       ${(coord || !D.lista.length ? ['simat', 'curso', 'plantilla', 'datos', 'copia', 'carpeta'] : ['plantilla', 'curso', 'datos', 'copia', 'carpeta', 'simat']).filter(k => k !== 'datos' || V.observador).map(k => html`<tr><td>${ARCHIVOS[k][0]}</td><td>${ARCHIVOS[k][1]}</td></tr>`)}</table></div>`;
 };
 
-V.quien = () => {
+// Los docentes que ya se conocen: quienes han usado el SIGE y los directores de curso. [id, nombre]
+function gente() {
   const m = new Map(D.docentes.map(d => [d.id, d.nombre])); for (const o of otros.values()) if (o.docente.id !== 'coordinacion') m.set(o.docente.id, o.docente.nombre);
   for (const g in D.directores) { const n = N.texto(D.directores[g]); if (n && !m.has(Asis.idDe(n))) m.set(Asis.idDe(n), n); }
-  const gente = [...m].sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  return [...m].sort((a, b) => a[1].localeCompare(b[1], 'es'));
+}
+V.quien = () => {
+  const l = gente();
   return html`<div class="quien"><h1>¿Quién eres?</h1><p>${CEL ? 'Si ya usas SIGE en un computador, escoge el mismo nombre.' : 'Cada docente escribe solo en su archivo; todos pueden leer la asistencia de los demás.'}</p>
-    <div class="personas">${CEL ? '' : html`<button data-h="soy" data-id="coordinacion"><b>Coordinación</b></button>`}${gente.map(([id, n]) => html`<button data-h="soy" data-id="${id}">${n}</button>`)}</div>
-    <div class="panel"><label>${gente.length ? 'No estoy en la lista. ' : ''}Escribe tu nombre y apellido<input id="nombreNuevo" autocomplete="name" maxlength="60"></label><p class="botones"><button class="fuerte" data-h="soyNuevo">Continuar</button></p></div>
+    <div class="personas">${CEL ? '' : html`<button data-h="soy" data-id="coordinacion"><b>Coordinación</b></button>`}${l.map(([id, n]) => html`<button data-h="soy" data-id="${id}">${n}</button>`)}</div>
+    <div class="panel"><label>${l.length ? 'No estoy en la lista. ' : ''}Escribe tu nombre y apellido<input id="nombreNuevo" autocomplete="name" maxlength="60"></label><p class="botones"><button class="fuerte" data-h="soyNuevo">Continuar</button></p></div>
     ${CEL ? '' : html`<label class="marca"><input type="checkbox" id="compartido" ${si(D.compartido, 'checked')}> Este computador lo usan otras personas: borrar todo de aquí al cerrar la pestaña</label>`}
     <p class="nota">Esto no es una contraseña. Quién puede entrar a la carpeta lo decide el colegio en OneDrive.</p></div>`;
 };
@@ -2605,7 +2733,7 @@ function ajustesColegio() {
 }
 const panelDirectores = () => { const cs = cursos(); return html`<section class="panel"><h2>Directores de curso</h2>${cs.length ? html`<div class="directores">${cs.map(g => html`<label><span>${g}</span><input id="d-${g}" data-c="director" data-g="${g}" value="${D.directores[g] || ''}"></label>`)}</div>` : html`<p>Aparecen al cargar SIMAT. Si el libro trae la hoja DIR CURSO, se llenan solos.</p>`}</section>`; };
 const panelEquipo = () => html`<h2>Copia de trabajo</h2><p>Guarda en un archivo tus listas, planillas, ajustes, lo que escribiste en el observador y la lista de estudiantes. Trae datos personales de menores: déjala en tu OneDrive institucional.</p><p class="botones"><button data-h="copia">Descargar copia</button><button data-ir="inicio">Abrir una copia</button></p>
-  <h2>Este equipo</h2><p>${D.compartido ? 'Computador compartido: lo guardado aquí se borra al cerrar la pestaña.' : 'El SIGE guarda en este navegador. Si el computador no es tuyo, cierra la sesión al terminar.'}</p><p class="botones"><button class="peligro" data-h="borrarTodo">${D.yo ? 'Cerrar sesión y borrar de este equipo' : 'Borrar todo de este equipo'}</button></p>`;
+  <h2>Este equipo</h2><p>${D.compartido ? 'Computador compartido: lo guardado aquí se borra al cerrar la pestaña.' : 'El SIGE guarda en este navegador. Si el computador no es tuyo, cierra la sesión al terminar.'}</p><p class="botones"><button data-h="revisar">Revisar este equipo</button><button class="peligro" data-h="borrarTodo">${D.yo ? 'Cerrar sesión y borrar de este equipo' : 'Borrar todo de este equipo'}</button></p>`;
 V.ajustes = () => {
   if (CEL) return ajustesCel();
   if (D.rol === 'coordinacion') return html`<h1>Ajustes</h1>${avisoPublicar()}<div class="dos"><section class="panel">${ajustesColegio()}${panelEquipo()}</section><div class="vert-gap">
@@ -2680,7 +2808,7 @@ function abiertaCel(b) {
 const ajustesCel = () => html`<h1>Ajustes</h1>${D.tc ? html`<section class="panel"><h2>Mis clases</h2>${listaClases()}${D.yo ? formClases() : ''}</section>
   <section class="panel"><h2>Lista de estudiantes</h2><p>Tienes ${plural(N.activos(D.lista).length, 'estudiante', 'estudiantes')} de tus cursos, según la lista que coordinación publicó el ${Hojas.larga(D.carga.fecha)}. Si alguien entró o salió, ábrela otra vez.</p>${demo ? '' : html`<p class="botones">${abrirColegio('Abrir la lista del colegio', '')}</p>${dondeColegio()}`}</section>` : ''}
   <section class="panel"><h2>Este celular</h2>${D.yo ? html`<p>Aquí tomas lista como <b>${D.yo.nombre}</b>. Tus listas y los nombres de tus estudiantes quedan guardados en este celular: usa bloqueo de pantalla.</p>${!demo && hayCompartir() ? html`<label class="marca"><input type="checkbox" id="descarga" data-c="descarga" ${si(D.descarga, 'checked')}> Enviar sin el menú Compartir: descargar el archivo y subirlo a OneDrive</label>` : ''}` : html`<p>No hay nada guardado.</p>`}
-    <p class="botones">${demo && !MUESTRA ? html`<button data-h="salirDemo">Salir de la demostración</button>` : ''}${Object.keys(D.asis.listas).length ? html`<button data-h="enviar">Enviar todas mis listas</button>` : ''}${S.instalar ? html`<button data-h="instalar">Poner SIGE en la pantalla de inicio</button>` : ''}${demo ? '' : html`<button class="peligro" data-h="borrarTodo">Borrar todo de este celular</button>`}</p></section>`;
+    <p class="botones">${demo && !MUESTRA ? html`<button data-h="salirDemo">Salir de la demostración</button>` : ''}${Object.keys(D.asis.listas).length ? html`<button data-h="enviar">Enviar todas mis listas</button>` : ''}${S.instalar ? html`<button data-h="instalar">Poner SIGE en la pantalla de inicio</button>` : ''}${demo ? '' : html`<button data-h="revisar">Revisar este celular</button><button class="peligro" data-h="borrarTodo">Borrar todo de este celular</button>`}</p></section>`;
 
 /* ---------- Enviar ---------- */
 const dos = n => String(n).padStart(2, '0');
@@ -2725,6 +2853,44 @@ if (PUBLICADA && navigator.serviceWorker) {
   }).catch(() => { /* sin esto solo se pierde el uso sin internet */ });
 }
 if (CEL && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* Revisar este equipo: prueba aquí mismo lo que el SIGE necesita del navegador y de la carpeta, y deja copiar el resultado.
+   Sirve para saber si se puede trabajar en un computador del colegio, con las restricciones que tenga. El resultado no lleva nombres ni datos de nadie. */
+const NAVEGADORES = [['Edge', /Edg(?:A|iOS)?\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Samsung Internet', /SamsungBrowser\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+).*Safari/]];
+function esteNavegador() {
+  const u = navigator.userAgent, n = NAVEGADORES.find(([, r]) => r.test(u)), so = IPHONE ? 'iPhone o iPad' : ['Windows', 'CrOS', 'Android', 'Mac', 'Linux'].find(x => u.includes(x)) || '';
+  return (n ? n[0] + ' ' + n[1].exec(u)[1] : 'desconocido') + (so ? ' en ' + so.replace('CrOS', 'ChromeOS') : '');
+}
+// Cada prueba: bien (true, false, o null si falta algo que no es una falla), qué se probó, qué hacer y, si no es «Falta», cómo se llama
+async function revisarEquipo() {
+  const r = [], va = (bien, que, nota = '', es = 'Falta') => r.push({ bien, que, nota, es: bien ? 'Bien' : bien === null ? es : 'Falla' }), segundos = t => 'Tardó ' + (Math.max(.1, (performance.now() - t) / 1000)).toFixed(1).replace('.', ',') + ' s.', sirve = CEL || Carpeta.puede;
+  va(sirve, 'Navegador: ' + esteNavegador(), sirve ? '' : 'No puede guardar en una carpeta. Abre el SIGE en Chrome o Edge.');
+  let guarda = false; try { localStorage.setItem('sige.prueba', '1'); guarda = localStorage.getItem('sige.prueba') === '1'; localStorage.removeItem('sige.prueba'); } catch { /* bloqueado */ }
+  va(guarda, 'Guardar en este navegador', guarda ? '' : 'Está bloqueado: al cerrar la página se pierde lo escrito.');
+  if (CEL) {
+    va(hayCompartir() || null, 'Enviar con el menú Compartir', hayCompartir() ? '' : 'Este navegador no lo tiene: las listas se descargan y se suben a OneDrive.', 'No');
+    const lista = !!(PUBLICADA && navigator.serviceWorker && navigator.serviceWorker.controller); va(lista || null, 'Abrir sin internet', lista ? '' : 'Todavía no. Cierra la página, ábrela otra vez con internet y revisa de nuevo.');
+    va(enInicio() || null, 'Abierto desde la pantalla de inicio', enInicio() ? '' : IPHONE ? 'En el iPhone hace falta: sin el ícono, el teléfono puede borrar las listas.' : 'No es obligatorio.', IPHONE ? 'Falta' : 'No');
+    va(!!D.tc || null, 'Lista del colegio', D.tc ? 'Publicada el ' + Hojas.larga(N.iso(new Date(D.tc))) + '.' : 'Ábrela en Tomar lista.'); return r;
+  }
+  await Carpeta.recordar('prueba', 7); const recuerda = await Carpeta.recordado('prueba') === 7; await Carpeta.recordar('prueba', 0); va(recuerda, 'Recordar la carpeta para la próxima vez', recuerda ? '' : 'Habrá que elegirla cada vez que se abra el SIGE.');
+  const t0 = performance.now(), cierra = await (async () => { const ll = await Cifra.crearLlavero('una clave de prueba', null), p = await Cifra.sellarParte({ t: 1, datos: { prueba: 7 }, llavero: ll }); return (await Cifra.abrirParte(p, { llaves: (await Cifra.abrirLlavero(ll, { clave: 'una clave de prueba' })).llaves })).prueba === 7; })().catch(() => false);
+  va(cierra, 'Cerrar con clave y volver a abrir', cierra ? segundos(t0) : 'Este navegador no deja: las notas y el observador no llegarían a la carpeta.');
+  if (!Z.alm) va(Z.falla ? false : null, 'Elegir la carpeta del colegio', Z.falla ? 'El navegador no dejó (' + Z.falla + '). Puede ser una regla de la SED en este computador.' : 'Conéctala en Inicio y revisa otra vez.');
+  else if (Z.estado === 'falta') va(null, 'Usar la carpeta', 'El navegador pide permiso otra vez: pulsa Reconectar en Inicio y revisa de nuevo.');
+  else {
+    const t = performance.now(), nombre = 'prueba-' + idAzar() + '.tmp', e = await (async () => { await Z.alm.escribir('asistencia', nombre, 'prueba'); if (await Z.alm.leer('asistencia', nombre) !== 'prueba') throw new Error('se leyó algo distinto'); })().then(() => null, x => x), quita = await Z.alm.borrar('asistencia', nombre).then(() => true, () => false); // OneDrive no sube los .tmp
+    va(!e, 'Escribir y leer en la carpeta', e ? 'No dejó: ' + (e.name === 'Error' ? e.message : e.name) + '. Revisa que te la hayan compartido con permiso para editar.' : segundos(t) + (quita ? '' : ' No dejó borrar el archivo de prueba.'));
+    va(!!Z.colegio || null, 'Lista del colegio', Z.colegio ? 'Publicada el ' + Hojas.larga(N.iso(new Date(Z.colegio.t))) + '.' : 'No está en esta carpeta, o coordinación todavía no la publica.');
+  }
+  return r;
+}
+async function mostrarRevision() {
+  avisar('Revisando…'); const r = await revisarEquipo(), malos = r.filter(x => x.bien === false).length, cuando = new Date(), texto = ['SIGE ' + VERSION + ', revisión de un ' + (CEL ? 'celular' : 'computador') + ', ' + Hojas.larga(N.iso(cuando)) + ' ' + ahora(), ...r.map(x => x.es + ': ' + x.que + (x.nota ? '. ' + x.nota : ''))].join('\n');
+  const f = await preguntar('Revisión de este ' + (CEL ? 'celular' : 'equipo'), html`<ul class="revision">${r.map(x => html`<li class="${x.bien ? 'va' : x.bien === null ? 'sin' : 'mal'}"><b>${x.es}</b><span>${x.que}${x.nota ? html`<small>${x.nota}</small>` : ''}</span></li>`)}</ul><p class="nota">${malos ? 'Copia el resultado y envíaselo a quien coordina el piloto. ' : ''}No lleva nombres ni datos de estudiantes.</p>`, 'Copiar el resultado', ['Cerrar', ''], true); if (!f || f === 'extra') return;
+  try { await navigator.clipboard.writeText(texto); } catch { const a = document.createElement('textarea'); a.value = texto; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  avisar('Resultado copiado: ya lo puedes pegar en un mensaje.');
+}
 
 /* Lo que pasa al hacer clic, escribir o soltar un archivo. */
 
@@ -2874,9 +3040,10 @@ async function recibir(archivos) {
 /* ---------- Demostración: un colegio inventado, con su carpeta en memoria ----------
    Cada docente tiene un computador, conectado a la carpeta, y un celular, que solo la alcanza cuando envía sus listas. */
 async function entrarDemo() {
-  const x = Demo.crear(), alm = Carpeta.deMemoria('SIGE, carpeta de ejemplo'), t = Date.parse(Demo.HOY + 'T06:00:00'), coord = await Cifra.crearCoordinacion(Demo.CLAVE, 1000), huella = await Cifra.huella(coord), llavero = V.observador ? await Cifra.crearLlavero(Demo.CLAVE_OBS, coord, [], 1000) : null;
-  const suyo = async (yo, letra, personal) => { const o = x.observador[letra]; if (!llavero || !o) return {}; await alm.escribir('observador', yo.id + '.json', JSON.stringify({ sige: 'observador', v: 1, docente: yo, partes: { demo: await Cifra.sellarParte({ t: Obs.hora(o), datos: o, llavero, personal }) } })); return { obs: { ...vacio().obs, ...o, eq: 'demo' } }; };
-  await Z.ocupado; demo = { antes: { D, plantillas, alm: Z.alm, estado: Z.estado, simat: S.simat, cel: CEL }, personas: new Map(), celulares: new Map(), enCelular: false, gente: [], quien: '', alm };
+  const x = Demo.crear(), alm = Carpeta.deMemoria('SIGE, carpeta de ejemplo'), t = Date.parse(Demo.HOY + 'T06:00:00'), coord = await Cifra.crearCoordinacion(Demo.CLAVE, 1000), huella = await Cifra.huella(coord);
+  const llavero = V.observador ? await Cifra.crearCursos(await Cifra.crearLlavero(Demo.CLAVE_OBS, coord, [], 1000), [...new Set(N.activos(x.lista).map(llaveCurso))], 1000) : null;
+  const suyo = async (yo, letra, personal) => { const o = x.observador[letra]; if (!llavero || !o) return {}; const { partes, puesto } = await cerrarPorCurso(o, { eq: 'demo', lista: x.lista, llavero, personal }); await alm.escribir('observador', yo.id + '.json', JSON.stringify({ sige: 'observador', v: 1, docente: yo, partes })); return { obs: { ...vacio().obs, ...o, eq: 'demo', puesto } }; };
+  await Z.ocupado; demo = { antes: { D, plantillas, alm: Z.alm, estado: Z.estado, simat: S.simat, cel: CEL }, personas: new Map(), celulares: new Map(), enCelular: false, gente: [], quien: '', alm, claves: llavero ? (await Cifra.abrirLlavero(llavero, { clave: Demo.CLAVE_OBS })).claves : {} };
   const lista = x.lista.slice().sort(N.porNombre), aj = { ...N.AJUSTES }, col = { sige: 'colegio', v: 1, t, colegio: 'COLEGIO MACONDO', anio: '2026', lista: N.reducir(lista), directores: x.directores, ajustes: aj, semana1: '', periodos: x.periodos, coord, llavero };
   await alm.escribir('', 'colegio.json', JSON.stringify(col));
   const base = { ...vacio(), colegio: col.colegio, anio: '2026', directores: x.directores, periodos: x.periodos, coord, llavero, tc: t, carga: { archivo: 'lista publicada por coordinación', fecha: Demo.HOY, contra: '' } };
@@ -2889,7 +3056,7 @@ async function entrarDemo() {
   const yoC = { id: 'coordinacion', nombre: 'Coordinación' };
   demo.personas.set('coordinacion', { D: { ...base, ajustes: { ...aj }, rol: 'coordinacion', yo: yoC, asis: Asis.nuevo(yoC), lista, previa: x.previa, carga: { archivo: 'SIMAT de ejemplo', fecha: Demo.HOY, contra: 'una carga anterior inventada' }, ...await suyo(yoC, 'C', null) }, personal: null }); demo.gente.push({ id: 'coordinacion', titulo: 'Coordinación' });
   plantillas = x.plantillas.map(p => N.leerPlantilla(XLS.leer(p.datos), p.nombre)); S.vista = 'lista';
-  demo.simat = { archivo: 'SIMAT de ejemplo', fichas: x.fichas }; if (llavero) await alm.escribir('observador', 'simat.json', JSON.stringify({ sige: 'observador-simat', v: 1, parte: await Cifra.sellarParte({ t, datos: { archivo: demo.simat.archivo, fichas: [...x.fichas] }, llavero }) }));
+  demo.simat = { archivo: 'SIMAT de ejemplo', fichas: x.fichas }; if (llavero) await alm.escribir('observador', 'simat.json', JSON.stringify(await simatPorCurso(demo.simat, x.lista, llavero, t)));
   await verComo(demo.gente[0].id);
 }
 const celularDe = p => { const d = { ...vacio(), ...Object.fromEntries(['colegio', 'anio', 'directores', 'periodos', 'ajustes', 'tc', 'yo', 'carga'].map(k => [k, p[k]])), asis: { ...p.asis, listas: { ...p.asis.listas }, excusas: { ...p.asis.excusas } }, enviado: ultimaHora(p.asis), cursosCol: N.cursos(p.lista).map(grupo => ({ sede: 'PRINCIPAL · MAÑANA', grupo })) }; d.lista = p.lista.filter(a => p.asis.perfil.clases.some(c => c.grupo === a.grupo)); return d; };
@@ -2923,7 +3090,8 @@ async function soy(id, nombre) {
   D.yo = yo; D.rol = coord ? 'coordinacion' : 'docente'; D.asis = { ...D.asis, docente: yo }; idx = null; Z.textoNotas = ''; Z.escrito = ''; Z.notas = 'no'; if (CEL) yoEnCelular(id); guardarYa(); await sincronizar();
   S.periodo = periodoDeHoy(); S.per = conFechas(S.periodo) ? S.periodo : 0; ir(vistaInicial());
 }
-const claveNueva = (titulo, texto, minimo, boton) => preguntar(titulo, html`${texto}<label>Clave, mínimo ${minimo} caracteres<input type="password" name="clave" id="k1" required minlength="${minimo}" autocomplete="new-password"></label><label>Escríbela otra vez<input type="password" name="otra" id="k2" required autocomplete="new-password"></label>`, boton).then(f => { if (f && f.clave !== f.otra) throw new Error('Las dos claves no son iguales.'); if (f && f.clave.trim().length < minimo) throw new Error('La clave debe tener al menos ' + minimo + ' caracteres.'); return f && f.clave; });
+const pedirNueva = (titulo, texto, minimo, boton) => preguntar(titulo, html`${texto}<label>Clave, mínimo ${minimo} caracteres<input type="password" name="clave" id="k1" required minlength="${minimo}" autocomplete="new-password"></label><label>Escríbela otra vez<input type="password" name="otra" id="k2" required autocomplete="new-password"></label>`, boton).then(f => { if (f && f.clave !== f.otra) throw new Error('Las dos claves no son iguales.'); if (f && f.clave.trim().length < minimo) throw new Error('La clave debe tener al menos ' + minimo + ' caracteres.'); return f; });
+const claveNueva = async (...a) => { const f = await pedirNueva(...a); return f && f.clave; };
 async function usarPersonal(p) { Z.personal = p; OBS.cerradas.clear(); if (!D.compartido && !demo) await Carpeta.recordar('personal:' + D.yo.id, p); }
 
 /* ---------- Clics ---------- */
@@ -2935,12 +3103,19 @@ const H = {
   /* Entrada y carpeta */
   demo: entrarDemo, async salirDemo() { await salirDemo(); pintar(); }, conectar, reconectar,
   async actualizar() { await sincronizar(); pintar(); if (Z.estado === 'bien') avisar('Carpeta al día.'); },
-  async publicar() { if (await publicar()) avisar('Lista publicada: los docentes la reciben cuando OneDrive sincronice.'); pintar(); },
+  async publicar() { const r = await publicar(); if (r) avisar('Lista publicada: los docentes la reciben cuando OneDrive sincronice.' + (r.conClave.length ? ' Hay claves nuevas del observador para ' + enLista(r.conClave.map(k => k.split('|').pop())) + ': imprímelas en Ajustes.' : '')); pintar(); },
   miArchivo() { if (!D.yo) { ir('quien'); return; } bajar(D.yo.id + '.json', Asis.aTexto({ ...D.asis, docente: D.yo }), 'application/json'); },
   // Con otro nombre que el de la carpeta: al subirlo no pisa lo que hayan guardado los demás equipos de este docente
-  async miObservador() { if (!D.yo) { ir('quien'); return; } if (!D.obs.eq) { D.obs.eq = idAzar(); guardarYa(); } bajar(D.yo.id + ' ' + D.obs.eq + '.json', JSON.stringify(await sellarMio({})), 'application/json'); },
+  async miObservador() { if (!D.yo) { ir('quien'); return; } if (!D.obs.eq) { D.obs.eq = idAzar(); guardarYa(); } bajar(D.yo.id + ' ' + D.obs.eq + '.json', JSON.stringify(archivoObs((await cerrarPorCurso(D.obs, { eq: D.obs.eq, lista: D.lista, llavero: D.llavero, personal: Z.personal })).partes)), 'application/json'); },
   soy(b) { return soy(b.dataset.id, b.textContent.trim()); },
-  soyNuevo() { const n = N.texto($('#nombreNuevo').value); if (N.norma(n).split(' ').length < 2) throw new Error('Escribe tu nombre y al menos un apellido.'); return soy(Asis.idDe(n), n); },
+  async soyNuevo() {
+    const n = N.texto($('#nombreNuevo').value), id = Asis.idDe(n); if (N.norma(n).split(' ').length < 2) throw new Error('Escribe tu nombre y al menos un apellido.');
+    const l = gente().filter(([i, x]) => i === id || Asis.seParecen(x, n)); if (!l.length) return soy(id, n);
+    const f = await preguntar('¿Eres tú?', html`<p>${l.length === 1 ? 'En la lista hay un nombre muy parecido.' : 'En la lista hay nombres muy parecidos.'} Si ya usaste SIGE en otro equipo, sigue con el mismo: así todas tus listas quedan en un solo archivo.</p>${l.map(([i, x], k) => html`<label class="marca"><input type="radio" name="id" value="${i}" id="soy-${k}" ${si(!k, 'checked')}> ${x}</label>`)}`, 'Sí, soy yo', ['Soy otra persona', '']); if (!f) return;
+    if (f !== 'extra') return soy(f.id, l.find(([i]) => i === f.id)[1]);
+    if (l.some(([i]) => i === id)) { $('#nombreNuevo').focus(); throw new Error('Son dos personas con el mismo nombre. Escribe también tu segundo nombre o tu segundo apellido, para no mezclar las listas.'); }
+    return soy(id, n);
+  },
   agregarClases() {
     const a = N.texto($('#cAsig').value).toUpperCase(), gs = $$('input[name=cCurso]:checked').map(x => x.value); if (!a) throw new Error('Escribe la asignatura.'); if (!gs.length) throw new Error('Marca al menos un curso.');
     const l = clases().slice(); for (const g of gs) { const c = { sede: sedeCurso(g), grupo: g, asignatura: a, abr: Asis.abreviar(a) }; if (!l.some(x => mismaClase(x, c))) l.push(c); }
@@ -3025,18 +3200,34 @@ const H = {
   fuente(b) { S.fuente = b.dataset.v; S.con = ''; pintar(); }, async abrirNotas() { if (await pedirClaveCoordinacion('Abrir')) pintar(); },
   async crearClave() {
     const c = await claveNueva(D.coord ? 'Cambiar la clave de coordinación' : 'Crear la clave de coordinación', D.coord ? html`<p>Los docentes que comparten sus notas van a ver un aviso y tendrán que confirmar la clave nueva. Mientras tanto no podrás abrir sus notas.</p>` : html`<p>Con esta clave se abren las notas que los docentes compartan. No se puede recuperar: guárdala en un lugar seguro.</p>`, 10, 'Guardar'); if (!c) return;
-    const ll = D.llavero && ((S.privada && D.llavero.coord && await Cifra.abrirLlavero(D.llavero, { coord: S.privada }).catch(() => null)) || await pedirClaveObs('Que esta clave también abra el observador', 'Seguir').catch(e => { avisar(e.message, true); return null; }));
+    const ll = D.llavero && await abrirGeneral('Que esta clave también abra el observador', 'Seguir').catch(e => { avisar(e.message, true); return null; });
     avisar('Creando la clave…'); D.coord = await Cifra.crearCoordinacion(c); S.privada = await Cifra.entrarCoordinacion(D.coord, c); S.compartidas = []; if (D.llavero) D.llavero = ll ? await Cifra.cerrarLlavero(D.llavero, ll.crudas, D.coord) : { ...D.llavero, coord: null }; cambiaColegio(); guardar(); pintar(); avisar('Clave lista. Falta publicar para que los docentes puedan compartir.');
   },
   async crearClaveObs() {
-    let antes = []; if (D.llavero) { // lo ya escrito se sigue leyendo porque la llave de antes queda dentro de la nueva
-      const q = (S.privada && D.llavero.coord && await Cifra.abrirLlavero(D.llavero, { coord: S.privada }).catch(() => null)) || await pedirClaveObs('Cambiar la clave del observador', 'Seguir'); if (!q) return; antes = q.crudas;
-    }
-    const c = await claveNueva(D.llavero ? 'Clave nueva del observador' : 'Crear la clave del observador', D.llavero ? html`<p>La clave de antes deja de servir. Lo que ya está escrito se abre con la nueva.</p>` : html`<p>Con esta clave se leen los datos de las familias, lo que SIMAT dice de salud y todas las anotaciones. Dásela solo a directores de curso, orientación y directivos.</p>`, 8, 'Guardar'); if (!c) return;
-    avisar('Creando la clave…'); D.llavero = await Cifra.crearLlavero(c, D.coord, antes); S.llavero = (await Cifra.abrirLlavero(D.llavero, { clave: c })).llaves; OBS.cerradas.clear(); cambiaColegio(); guardar(); pintar(); avisar('Clave lista. Falta publicar para que los docentes la reciban.');
+    const habia = D.llavero, q = habia && await abrirGeneral('Cambiar la clave general', 'Seguir'); if (habia && !q) return; // lo ya escrito se sigue leyendo porque la llave de antes queda dentro de la nueva
+    const f = await pedirNueva(habia ? 'Clave general nueva' : 'Clave general del observador', habia ? html`<p>Lo que ya está escrito se abre también con la nueva.</p>${alcanceClave()}<label class="marca"><input type="checkbox" name="cursos" id="k-cursos"> Cambiar también las de los cursos. Hazlo si alguien se fue con la general, porque con ella pudo ver las de todos. Hay que repartirlas otra vez.</label>`
+      : html`<p>Abre los datos de las familias, lo que SIMAT dice de salud y las anotaciones de todo el colegio. Dásela solo a orientación y directivos. La de cada curso la hace SIGE.</p>`, 8, 'Guardar'); if (!f) return;
+    avisar('Creando las claves…'); let ll = await Cifra.crearLlavero(f.clave, D.coord, q ? q.crudas : []); if (habia) ll.cursos = habia.cursos || {}; if (f.cursos) ll = await Cifra.crearCursos(ll, Object.keys(ll.cursos), ll.vueltas);
+    D.llavero = ll; const nuevas = await completarLlavero(); S.llavero = null; await ponerLlaves(await Cifra.abrirLlavero(D.llavero, { clave: f.clave })); S.verClaves = !habia || !!f.cursos || nuevas.length > 0; cambiaColegio(); guardar(); pintar();
+    avisar(S.verClaves ? 'Claves listas. Falta publicarlas y entregar la de cada curso.' : 'Clave lista. Falta publicarla.');
+  },
+  async verClavesObs() {
+    if (!S.llavero || !S.llavero.todo) { const q = await abrirGeneral('Ver las claves de los cursos', 'Ver'); if (!q) return; await ponerLlaves(q); }
+    if ((await completarLlavero()).length) { await Cifra.abrirCursos(D.llavero, S.llavero); cambiaColegio(); guardar(); } S.verClaves = true; pintar();
+  },
+  ocultarClavesObs() { S.verClaves = false; pintar(); },
+  impClavesObs() { imprimir(Hojas.claves(conLlave().map(([k, g]) => ({ curso: g, director: D.directores[g], clave: S.llavero.claves[k] })), datos()), false, true); },
+  async cambiarClaveCurso(b) {
+    const ks = b.dataset.k ? [b.dataset.k] : conLlave().map(([k]) => k), g = b.dataset.k.split('|').pop();
+    if (!await preguntar(g ? 'Cambiar la clave de ' + g : 'Cambiar las de todos los cursos', html`<p>${g ? 'Quien dirige ' + g + ' va a necesitar la nueva.' : 'Hazlo al empezar el año, cuando cambian los directores. Hay que repartirlas otra vez.'}</p>${alcanceClave()}`, 'Cambiar')) return;
+    avisar('Creando la clave…'); D.llavero = await Cifra.crearCursos(D.llavero, ks, D.llavero.vueltas); await Cifra.abrirCursos(D.llavero, S.llavero); cambiaColegio(); guardar(); pintar(); avisar(g ? 'Clave de ' + g + ' lista. Falta publicarla y entregarla.' : 'Claves listas. Falta publicarlas y entregarlas.');
   },
   /* Observador */
-  async abrirObs() { const r = await pedirClaveObs(); if (!r) return; S.llavero = r.llaves; OBS.cerradas.clear(); await abrirObservador(); pintar(); }, cerrarObs() { if (S.privada) { S.privada = null; S.compartidas = []; } cerrarObservador(); pintar(); },
+  async abrirObs() {
+    const q = await pedirClaveObs(); if (!q) return; await ponerLlaves(q);
+    if (!q.todo) { const [sede, g] = q.cursos[0].split('|'); if (varias()) D.sede = sede; for (const o of [S.ob, S.obs]) if (o.curso !== g) Object.assign(o, { curso: g, id: '' }); } // la clave de un curso lleva a ese curso
+    pintar();
+  }, cerrarObs() { if (S.privada) { S.privada = null; S.compartidas = []; } cerrarObservador(); pintar(); },
   obCurso(b) { Object.assign(S.ob, { curso: b.dataset.v, id: '' }); pintar(); },
   obAlumno(b) {
     const a = b.dataset.id && alumnoObs(b.dataset.id), llenando = b.id === 'ob-sig'; S.ob.id = a ? a.id : ''; if (a) S.ob.curso = a.grupo; if (b.dataset.modo) S.ob.modo = b.dataset.modo; pintar();
@@ -3078,6 +3269,7 @@ const H = {
     await imprimirObs(hojasObs(alumnosObs()));
   },
   /* Equipo */
+  revisar: () => mostrarRevision(),
   copia() { bajar('SIGE copia de trabajo ' + hoy() + '.json', JSON.stringify(D), 'application/json'); if (!demo) { D.copia = { fecha: hoy(), cambios: 0 }; guardarYa(); pintar(); } },
   async borrarTodo() {
     if (demo) { avisar('Son datos inventados: no hay nada guardado.'); return; } const n = sinEnviar(), solas = notasSolas();
@@ -3091,7 +3283,7 @@ const C = {
   archivos(b) { const f = [...b.files]; b.value = ''; recibir(f); }, menores(b) { S.menores = b.checked; pintar(); }, llena(b) { S.llena = b.checked; pintar(); },
   lunes(b) { if (b.value) S.lunes = N.lunes(b.value); pintar(); }, fecha(b) { if (b.value) S.fecha = b.value; pintar(); }, titulo(b) { S.titulo = b.value; pintar(); },
   obs(b) {
-    const o = S.obs, k = b.dataset.k, v = b.value; o[k] = b.type === 'checkbox' ? b.checked : k === 'seguimiento' ? Math.min(20, Math.max(0, Math.round(+v) || 0)) : v;
+    const o = S.obs, k = b.dataset.k, v = b.value; if (k === 'papel') { D.papel = v; guardarYa(); } o[k] = b.type === 'checkbox' ? b.checked : k === 'seguimiento' ? Math.min(20, Math.max(0, Math.round(+v) || 0)) : v;
     if (k === 'curso') o.id = ''; if (o.que !== 'completo' && !o.seguimiento) o.seguimiento = 1; pintar();
   },
   buscaObs(b) { const t = N.norma(b.value); if (!t) return; const l = lista(), a = l.find(x => N.norma(x.nombre + ' ' + x.grupo) === t) || l.filter(x => t.split(' ').every(p => N.norma(x.nombre).split(' ').some(q => q.startsWith(p)))); const x = Array.isArray(a) ? a.length === 1 && a[0] : a; if (!x) { avisar(a.length ? 'Hay ' + a.length + ' estudiantes con ese nombre: escoge uno de la lista.' : 'No encuentro a nadie con ese nombre.', true); return; } S.ob = { ...S.ob, curso: x.grupo, id: x.id }; b.value = ''; pintar(); },
