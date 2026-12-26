@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>SIGE: asistencia</title>
 <meta name="description" content="Tomar lista desde el celular, también sin internet.">
-<meta name="sige-version" content="0.8.1">
+<meta name="sige-version" content="0.8.2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d4237">
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-title" content="SIGE">
 <!-- Esta regla le impide a la página conectarse a internet. El programa solo escribe en este navegador y en la carpeta que la persona elige. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bnmrMvdV06F7dy3a6JN7D20GZ+O5t/oVhHTb/BfnZQE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V2+WdJXGOES6dUlf7o/vtRio1RH0yHXYG7ssB4jKWEo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light;--tablero:#1d4237;--tablero2:#2b5a4c;--tinta:#17211d;--gris:#5a6862;--linea:#d3dbd6;--suave:#f1f5f2;--foco:#0b6e54;--rojo:#b3261e;--rojof:#fdeceb;--ambar:#7a5200;--ambarf:#fff3d1;--azul:#1f4e8c;--azulf:#e8effa}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -207,7 +207,7 @@ main[data-v=piar] td .botones{flex-wrap:nowrap}main[data-v=piar] td button{white
 </style><style id="papel"></style>
 </head>
 <body>
-<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.8.1</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
+<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.8.2</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
 <div id="cinta" hidden></div>
 <main id="vista" tabindex="-1"></main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -1602,8 +1602,8 @@ const Cifra = (() => {
      observador/<docente>.json    datos de estudiantes y anotaciones, cerrados con la llave de cada curso
      observador/simat.json        lo que SIMAT trae para ese formato, cerrado igual; lo deja coordinación
      observador/traslados.json    copia, para el curso nuevo, de lo que otros escribieron de quien cambió de curso; la deja coordinación
-     piar/<docente>.json          los PIAR, cerrados con dos llaves: una para inclusión y coordinación, y otra que abren también los docentes
-     piar/simat.json              a quién marca SIMAT y sus datos, cerrado para inclusión y coordinación
+     piar/<docente>.json          los PIAR, cerrados con dos llaves: una para orientación, inclusión y coordinación, y otra que abren también los docentes
+     piar/simat.json              a quién marca SIMAT y sus datos, cerrado para orientación, inclusión y coordinación
    Un «almacén» tiene listar, leer, escribir, borrar y crear una subcarpeta. Hay dos: la carpeta de verdad y uno en memoria para la demostración. */
 const Carpeta = (() => {
   const puede = typeof window !== 'undefined' && typeof window.showDirectoryPicker === 'function';
@@ -1859,11 +1859,11 @@ const imprimir = (hojas, ancha, exacta) => imprimirEn('@page{size:letter ' + (an
 function imprimirEn(papel, hojas) { $('#papel').textContent = papel; $('#hojas').innerHTML = sacar(hojas); window.print(); }
 window.addEventListener('afterprint', () => { $('#hojas').textContent = ''; });
 /* Ventana pequeña dentro de la página. Devuelve los valores del formulario o null.
-   «extra» es otro botón: va en rojo, salvo que se pida como [texto, '']. */
-function preguntar(titulo, cuerpo, boton, extra, solo) {
+   «extra» es otro botón: va en rojo, salvo que se pida como [texto, '']. «mas», los que hacen algo por su cuenta. */
+function preguntar(titulo, cuerpo, boton, extra, solo, mas = '') {
   return new Promise(res => {
     const d = document.createElement('dialog'), [otro, clase = 'peligro'] = [].concat(extra || []);
-    d.innerHTML = sacar(html`<form method="dialog"><h2>${titulo}</h2>${cuerpo}<p class="botones"><button value="ok" class="fuerte">${boton}</button>${otro ? html`<button value="extra" class="${clase}" formnovalidate>${otro}</button>` : ''}${solo ? '' : html`<button value="no" formnovalidate>Cancelar</button>`}</p></form>`);
+    d.innerHTML = sacar(html`<form method="dialog"><h2>${titulo}</h2>${cuerpo}<p class="botones"><button value="ok" class="fuerte">${boton}</button>${otro ? html`<button value="extra" class="${clase}" formnovalidate>${otro}</button>` : ''}${mas}${solo ? '' : html`<button value="no" formnovalidate>Cancelar</button>`}</p></form>`);
     if (solo) d.className = 'ancho'; document.body.append(d); d.showModal();
     // Se cierra desde aquí y no con el envío del formulario, que algunas páginas que muestran a otras no permiten
     d.addEventListener('click', e => { const b = e.target.closest('button[value]'); if (!b) return; e.preventDefault(); if (b.value !== 'ok' || $('form', d).reportValidity()) d.close(b.value); });
@@ -1950,7 +1950,7 @@ const Hojas = (() => {
 {
 
 /* Estado del programa: S es lo que se está viendo, D es lo que se guarda en este navegador. */
-const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.8.1';
+const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.8.2';
 // En un celular el SIGE solo toma lista: no hay carpeta que conectar.
 // MUESTRA es la página de ensayo: siempre con el colegio inventado, empieza en el celular y del computador deja ver solo la asistencia.
 // PUBLICADA es la de web/, en su dirección https: siempre la página del celular, aunque se abra en un computador. Allá se usa SIGE.html.
@@ -1962,15 +1962,18 @@ const VISTAS = {
   docente: { inicio: 'Inicio', lista: 'Tomar lista', curso: 'Asistencia', observador: 'Observador', piar: 'PIAR', logros: 'Logros', planilla: 'Notas', apoyo: 'Apoyo Escolar', consolidado: 'Consolidado', formatos: 'Formatos', ajustes: 'Ajustes' },
   celular: { lista: 'Tomar lista', ajustes: 'Ajustes' },
   coordinacion: { inicio: 'Inicio', dia: 'Hoy', seguimiento: 'Seguimiento', curso: 'Asistencia', observador: 'Observador', piar: 'PIAR', consolidado: 'Notas', estudiantes: 'Estudiantes', formatos: 'Formatos', ajustes: 'Ajustes' },
+  orientacion: { inicio: 'Inicio', piar: 'PIAR', observador: 'Observador', curso: 'Asistencia', consolidado: 'Consolidado', formatos: 'Formatos', ajustes: 'Ajustes' },
   inclusion: { inicio: 'Inicio', piar: 'PIAR', curso: 'Asistencia', observador: 'Observador', formatos: 'Formatos', ajustes: 'Ajustes' }
 };
 if (typeof Observador === 'undefined') { delete VISTAS.docente.observador; delete VISTAS.coordinacion.observador; } // la página del celular no lo lleva, ni los logros
 if (typeof Logros === 'undefined') delete VISTAS.docente.logros; if (typeof Tablero === 'undefined') delete VISTAS.coordinacion.seguimiento;
-const ROLES = { docente: 'Docente', coordinacion: 'Coordinación', inclusion: 'Inclusión' };
+const ROLES = { docente: 'Docente', coordinacion: 'Coordinación', orientacion: 'Orientación', inclusion: 'Inclusión' };
 if (MUESTRA) Object.assign(VISTAS, { docente: { curso: 'Asistencia', lista: 'Tomar lista' }, coordinacion: { dia: 'Hoy', curso: 'Asistencia' } });
-if (typeof Piar === 'undefined' || MUESTRA) { for (const r in ROLES) delete VISTAS[r].piar; delete VISTAS.inclusion; delete ROLES.inclusion; } // el PIAR es solo del computador
+if (typeof Piar === 'undefined' || MUESTRA) { for (const r in ROLES) delete VISTAS[r].piar; for (const r of ['orientacion', 'inclusion']) { delete VISTAS[r]; delete ROLES[r]; } } // el PIAR, y quienes lo crean, son solo del computador
 // Quienes no son docentes: no toman lista ni tienen notas
 const esDocente = () => !!D.yo && !ROLES[D.yo.id];
+// Los PIAR los crean y los llenan completos orientación y la persona encargada de inclusión, con la misma clave
+const llenaPiar = () => D.rol === 'orientacion' || D.rol === 'inclusion';
 // Las pestañas de quien mira. A un docente le sale la del PIAR cuando el colegio ya le puso claves
 const vistasDe = () => { const v = VISTAS[CEL ? 'celular' : D.rol] || VISTAS.docente; if (!v.piar || D.rol !== 'docente' || D.llaveroPiar) return v; const { piar, ...r } = v; return r; };
 const VACIO_PERIODOS = (n = 4) => Array.from({ length: n }, () => ({ desde: '', hasta: '' }));
@@ -2026,7 +2029,7 @@ const OB_VACIO = () => ({ curso: '', id: '', modo: 'notas' });
 const LG_VACIO = () => ({ m: '', d: '', h: '', c: 'cog', texto: '', copia: '', va: {}, motivos: {}, desc: new Set(), hecho: '' });
 // Seguimiento: qué se mira, de qué periodo, y lo que se filtra
 const SG_VACIO = () => ({ que: 'estudiantes', p: 0, curso: '', senal: '', orden: 'curso', doc: '' });
-// PIAR: el estudiante que se mira, la parte del formato y la asignatura que inclusión está corrigiendo
+// PIAR: el estudiante que se mira, la parte del formato y la asignatura que se está corrigiendo
 const PI_VACIO = () => ({ id: '', parte: 'info', fila: '' });
 const S = {
   vista: 'inicio', est: 'novedades', menores: false, curso: '', formato: 'semana', llena: false, simat: null, obs: OBS_VACIO(), quitados: new Set(), lunes: N.lunes(N.iso(new Date())), fecha: N.iso(new Date()), titulo: 'ASISTENCIA - REUNIÓN DE PADRES N° 1',
@@ -2122,6 +2125,9 @@ const dims = () => D.ajustes.dimensiones, partesNota = () => N.componentes(dims(
 
 /* Periodos */
 const anio = () => hoy().slice(0, 4), losPeriodos = () => D.periodos.map((_, i) => i + 1);
+// El año escolar: el de la lista de SIMAT o, si ya empezó otro, el del calendario. Con él se cuenta lo que tiene fecha: la asistencia, los llamados de atención, la semana 1 y los logros.
+// En diciembre, con la lista del año siguiente cargada, ya es el siguiente; en enero, aunque falte la lista nueva, es el que empieza. Lo que se escribe de un estudiante lleva el año de la lista: ver anioObs
+const anioEscolar = () => [N.texto(D.anio), anio()].sort().pop();
 const conFechas = p => { const x = D.periodos[p - 1]; return !!(x && x.desde && x.hasta && x.desde <= x.hasta); }; // al revés es como si no las tuviera
 // Lo que está mal en las fechas de los periodos. Si dos se cruzan, las faltas de esos días contarían en los dos
 function fechasMal() {
@@ -2131,7 +2137,7 @@ function fechasMal() {
   });
   return r;
 }
-const rango = p => conFechas(p) ? D.periodos[p - 1] : { desde: anio() + '-01-01', hasta: anio() + '-12-31' };
+const rango = p => conFechas(p) ? D.periodos[p - 1] : { desde: anioEscolar() + '-01-01', hasta: anioEscolar() + '-12-31' }; // 0 es todo el año, igual que un periodo sin fechas
 const periodoDeHoy = () => { const i = D.periodos.findIndex(p => p.desde && p.desde <= hoy() && hoy() <= p.hasta); return i < 0 ? 1 : i + 1; };
 
 /* Planillas: una por clase y periodo */
@@ -2421,7 +2427,7 @@ function notasDeTodos() {
 }
 // Con la clave de un curso, o con una que abre todos, lo que llevan los estudiantes en las asignaturas de los demás docentes
 async function abrirDefinitivas(alm) {
-  if (!V.observador || !S.llavero || D.rol !== 'docente') return false; await nuevos(alm, 'definitivas'); const r = []; let cambio = false; // coordinación ve las notas completas, e inclusión no tiene consolidado
+  if (!V.observador || !S.llavero || !['docente', 'orientacion'].includes(D.rol)) return false; await nuevos(alm, 'definitivas'); const r = []; let cambio = false; // coordinación ve las notas completas, e inclusión no tiene consolidado
   for (const v of [...vistosDe('definitivas'), ...Z.sueltas.map((dato, i) => ({ ruta: 'suelta ' + i, dato }))]) {
     if (v.dato.sige !== 'definitivas' || !v.dato.docente || (D.yo && v.dato.docente.id === D.yo.id && esDocente())) continue;
     for (const [h, p] of Object.entries(v.dato.partes || {})) {
@@ -2556,7 +2562,7 @@ function olvidarAbierto() { OBS.partes.clear(); OBS.cerradas.clear(); OBS.simat 
 function cerrarObservador() { S.llavero = null; S.verClaves = false; S.definitivas = []; olvidarAbierto(); }
 
 /* ---------- piar/: cerrado con dos llaves ----------
-   El llavero va en colegio.json, como el del observador. Su clave general es la de inclusión, que lee y escribe todo; la de coordinación también lo abre.
+   El llavero va en colegio.json, como el del observador. Su clave general es la de inclusión, que lee y escribe todo: la usan orientación y la persona encargada de inclusión. La de coordinación también lo abre.
    La otra clave es la misma para todos los docentes y abre solo lo que necesitan para enseñar: cada uno la escribe una vez en su computador.
    En el archivo de una persona hay hasta dos partes por cada equipo que usa: la que leen los docentes y la que no. */
 const PIA = { partes: new Map(), cerradas: new Set(), sueltos: [], simat: null, simatVisto: 0, simatPuesto: null, simatEncima: null, todo: null };
@@ -2565,9 +2571,10 @@ const soltarPiar = () => { PIA.todo = null; }, llaveroPiarPuesto = () => conecta
 // El diagnóstico de un estudiante va en la parte de los docentes solo si inclusión lo permitió
 const leen31 = (id, y) => Piar.valor(delPiar(id), 'ver31', y) === 'SI', de31 = datos => Object.keys(datos).flatMap(id => Object.keys(datos[id]).filter(l => l.slice(4) === '.s31').map(l => [id, l]));
 async function cerrarMiPiar(llavero, x) {
+  const doc = (llavero.cursos || {}).docentes; if (!doc) return cerrarPartes(new Map([['', { datos: D.piar.datos }]]), { ...x, llavero, z: true }); // sin la llave de los docentes se guarda igual, todo con la de inclusión
   const cerrar = leen => cerrarPartes(Piar.repartir(D.piar, leen), { ...x, llavero, z: true }); if (!de31(D.piar.datos).length || (S.llavePiar && S.llavePiar.todo)) return cerrar(leen31);
   // Sin la clave de inclusión no se sabe qué permitió en otro equipo: si aquí no cambió nada queda como estaba y, si toca cerrarlo otra vez, el diagnóstico no va
-  const mias = Object.entries(x.antes).filter(([n]) => n.split('|')[0] === x.eq), hs = [await Cifra.huella(llavero), await Cifra.huella(llavero.cursos.docentes)];
+  const mias = Object.entries(x.antes).filter(([n]) => n.split('|')[0] === x.eq), hs = [await Cifra.huella(llavero), await Cifra.huella(doc)];
   return mias.length && mias.every(([n]) => hs.includes(n.split('|')[1])) && Math.max(...mias.map(([, p]) => p.t)) === Piar.hora(D.piar) ? { partes: Object.fromEntries(mias), puesto: x.puesto } : cerrar(() => false);
 }
 /* Si el permiso se quitó en este equipo, la parte que dejó otro de la misma persona todavía trae el diagnóstico hasta que se abra allá, y puede haber otra en una copia en conflicto de OneDrive.
@@ -2736,7 +2743,7 @@ function estadoCarpeta() {
 const avisoPublicar = () => D.rol === 'coordinacion' && conectada() && D.lista.length && (D.sinPublicar || !Z.colegio) ? html`<p class="alerta fila"><span>${Z.colegio ? 'Hay cambios sin publicar. Los docentes siguen viendo la lista anterior.' : 'La lista está solo en este equipo. Publícala para que los docentes puedan tomar asistencia.'}</span><button class="fuerte" data-h="publicar">Publicar para los docentes</button></p>` : '';
 
 // Lo que un docente viene a hacer. Las notas se escriben en el SIGE: el único archivo que adjunta es la plantilla de Apoyo Escolar
-const tareas = () => D.rol === 'inclusion' ? tareasInclusion() : html`<div class="tareas">
+const tareas = () => llenaPiar() ? tareasPiar() : html`<div class="tareas">
   <button data-ir="lista"><b>Tomar lista</b><span>Marca quién no vino a tu clase. El director de curso lo ve.</span></button>
   ${V.logros ? html`<button data-ir="logros"><b>Escribir los logros</b><span>Los indicadores de cada grado, listos para subirlos a Apoyo Escolar.</span></button>` : ''}
   <button data-ir="planilla"><b>Llenar notas</b><span>Escríbelas aquí mismo, o pega columnas copiadas de un Excel.</span></button>
@@ -2745,10 +2752,13 @@ const tareas = () => D.rol === 'inclusion' ? tareasInclusion() : html`<div class
   ${vistasDe().piar ? html`<button data-ir="piar"><b>Llenar los PIAR</b><span>${faltanPi()}</span></button>` : ''}</div>`;
 // Cuántos PIAR esperan la parte de este docente. Sin la clave puesta no se sabe
 function faltanPi() { const x = S.llavePiar && pendientesPi().find(d => d.id === D.yo.id); return !x ? 'Los de tu asignatura, para tus estudiantes con PIAR.' : x.l.length ? 'Te ' + (x.l.length === 1 ? 'falta' : 'faltan') + ' ' + x.l.length + ' de ' + x.de + '.' : 'Ya ' + (x.de === 1 ? 'llenaste el que te tocaba' : 'llenaste los ' + x.de + ' que te tocan') + '.'; }
-const tareasInclusion = () => html`<div class="tareas">
-  <button data-ir="piar"><b>Llenar los PIAR</b><span>El formato completo de cada estudiante. Los docentes llenan la fila de su asignatura.</span></button>
+// Orientación y la persona encargada de inclusión hacen lo mismo con los PIAR. A orientación, además, coordinación le da la clave general del observador
+const tareasPiar = () => { const ori = D.rol === 'orientacion'; return html`<div class="tareas">
+  <button data-ir="piar"><b>Crear o llenar un PIAR</b><span>El formato completo de cada estudiante. Los docentes llenan la fila de su asignatura.</span></button>
   <button data-ir="curso"><b>Ver la asistencia</b><span>Las faltas de cada estudiante en todas las asignaturas.</span></button>
-  <button data-ir="observador"><b>Anotar en el observador</b><span>Un llamado de atención o una felicitación.</span></button></div>`;
+  ${ori ? html`<button data-ir="observador"><b>Leer el observador</b><span>Los datos y las anotaciones de todos los cursos, con la clave general. También puedes anotar.</span></button>
+  <button data-ir="consolidado"><b>Ver cómo van en las notas</b><span>La definitiva que lleva cada estudiante en cada asignatura, con la misma clave general.</span></button>`
+    : html`<button data-ir="observador"><b>Anotar en el observador</b><span>Un llamado de atención o una felicitación.</span></button>`}</div>`; };
 const ARCHIVOS = {
   simat: ['Descarga de SIMAT (.xlsx o .xls)', 'Arma los cursos y muestra quién entró, se retiró o cambió de curso. La carga coordinación y la publica para los docentes.'],
   plantilla: ['Plantilla de evaluación (EvaluacionAsignatura….xls)', 'La plataforma la entrega vacía. El SIGE le escribe las notas que llenaste y la devuelve lista para subir.'],
@@ -2760,7 +2770,7 @@ const ARCHIVOS = {
 };
 
 V.inicio = () => {
-  const nov = novedades().filter(n => N.MAYORES.includes(n.tipo)).length, l = lista(), coord = D.rol === 'coordinacion', incl = D.rol === 'inclusion', nada = !D.lista.length && !D.planillas.length && Z.estado === 'no' && !demo;
+  const nov = novedades().filter(n => N.MAYORES.includes(n.tipo)).length, l = lista(), coord = D.rol === 'coordinacion', incl = llenaPiar(), nada = !D.lista.length && !D.planillas.length && Z.estado === 'no' && !demo;
   return html`${nada ? html`<div class="portada"><h1>Asistencia y notas, sin repetir trabajo</h1><p>Cada docente toma lista y escribe sus notas aquí, sin otro Excel. El director de curso ve las inasistencias de todas las asignaturas. Las notas quedan listas para subir a Apoyo Escolar.</p><p class="botones"><button class="grande" data-h="demo">Ver con un colegio inventado</button></p></div>` : html`<h1>Inicio</h1>`}
     ${avisoPublicar()}${!coord && D.lista.length ? tareas() : ''}
     <div class="dos"><section class="panel"><h2>La carpeta del colegio</h2>${estadoCarpeta()}
@@ -2789,7 +2799,7 @@ function gente() {
 V.quien = () => {
   const l = gente();
   return html`<div class="quien"><h1>¿Quién eres?</h1><p>${CEL ? 'Si ya usas SIGE en un computador, escoge el mismo nombre.' : 'Cada docente escribe solo en su archivo; todos pueden leer la asistencia de los demás.'}</p>
-    <div class="personas">${CEL ? '' : html`<button data-h="soy" data-id="coordinacion"><b>Coordinación</b></button>${ROLES.inclusion ? html`<button data-h="soy" data-id="inclusion"><b>Inclusión</b><small>docente de apoyo</small></button>` : ''}`}${l.map(([id, n]) => html`<button data-h="soy" data-id="${id}">${n}</button>`)}</div>
+    <div class="personas">${CEL ? '' : html`<button data-h="soy" data-id="coordinacion"><b>Coordinación</b></button>${ROLES.orientacion ? html`<button data-h="soy" data-id="orientacion"><b>Orientación</b></button><button data-h="soy" data-id="inclusion"><b>Inclusión</b><small>docente de apoyo</small></button>` : ''}`}${l.map(([id, n]) => html`<button data-h="soy" data-id="${id}">${n}</button>`)}</div>
     <div class="panel"><label>${l.length ? 'No estoy en la lista. ' : ''}Escribe tu nombre y apellido<input id="nombreNuevo" autocomplete="name" maxlength="60"></label><p class="botones"><button class="fuerte" data-h="soyNuevo">Continuar</button></p></div>
     ${CEL ? '' : html`<label class="marca"><input type="checkbox" id="compartido" ${si(D.compartido, 'checked')}> Este computador lo usan otras personas: borrar todo de aquí al cerrar la pestaña</label>`}
     <p class="nota">Esto no es una contraseña. Quién puede entrar a la carpeta lo decide el colegio en OneDrive.</p></div>`;
@@ -2984,7 +2994,7 @@ const grupoDia = (titulo, l, detalle, codigo, puede) => html`<section class="gru
 const nombreRango = () => S.per === 0 ? 'todo el año' : 'periodo ' + S.per;
 function datosAcumulado(sede, g, al) {
   if (S.per > D.periodos.length) S.per = 0;
-  const r = S.per === 0 ? { desde: anio() + '-01-01', hasta: anio() + '-12-31' } : rango(S.per), a = Asis.acumulado(asis(), sede, g, al, r.desde, r.hasta);
+  const r = rango(S.per), a = Asis.acumulado(asis(), sede, g, al, r.desde, r.hasta);
   if (S.orden === 'faltas') a.filas.sort((x, y) => y.dias - x.dias || y.faltas - x.faltas); return a;
 }
 const porcentaje = (c, clases) => clases ? Math.round((c.f + c.fj) / clases * 100) : 0;
@@ -3043,9 +3053,10 @@ V.dia = () => {
 
 /* ---------- Notas del curso ----------
    Coordinación ve las planillas de todos los docentes. Quien dirige el curso ve solo la definitiva de cada asignatura, con la clave de ese curso.
-   Los dos pueden abrir además las plantillas de Apoyo Escolar, y es lo único que tienen los demás docentes. */
-const veDefinitivas = () => D.rol === 'coordinacion' || !!(V.observador && D.llavero && (dirijo() || S.llavero));
-const fuente = () => S.fuente || (veDefinitivas() && (conectada() || Z.sueltas.length) && (D.rol !== 'coordinacion' || D.coord) ? 'docentes' : 'apoyo');
+   Los dos pueden abrir además las plantillas de Apoyo Escolar, y es lo único que tienen los demás docentes.
+   Orientación ve las definitivas de todos los cursos, con la clave general del observador. */
+const veDefinitivas = () => D.rol === 'coordinacion' || D.rol === 'orientacion' || !!(V.observador && D.llavero && (dirijo() || S.llavero));
+const fuente = () => D.rol === 'orientacion' ? 'docentes' : S.fuente || (veDefinitivas() && (conectada() || Z.sueltas.length) && (D.rol !== 'coordinacion' || D.coord) ? 'docentes' : 'apoyo');
 // { curso: { periodo: [cómo sacar cada asignatura] } }. Se calcula solo lo que se va a mostrar: un colegio tiene cientos de planillas
 function juegos() {
   const m = new Map(), meter = (g, p, f) => { const x = m.get(g) || m.set(g, new Map()).get(g); (x.get(+p) || x.set(+p, []).get(+p)).push(f); }, aqui = s => !varias() || !s || s === D.sede;
@@ -3064,25 +3075,26 @@ function delConsolidado() {
 // Las asignaturas del curso que no tienen ninguna nota en ese periodo, según las clases que cada docente puso en su perfil
 const sinNotas = (g, l) => [...otros.values()].filter(o => !ROLES[o.docente.id]).flatMap(o => o.perfil.clases.filter(c => c.grupo === g && (!varias() || !c.sede || c.sede === D.sede) && !l.some(t => t.de === o.docente.id && N.mismaAsignatura(t.asignatura, c.asignatura))).map(c => c.asignatura + ' (' + o.docente.nombre + ')')).sort();
 V.consolidado = () => {
-  const coord = D.rol === 'coordinacion', ajena = plaAjena(); if (ajena) return verPlanilla(ajena);
-  const f = fuente(), mio = dirijo(), cab = (x = '') => html`<div class="cabeza"><h1>${coord ? 'Notas del curso' : 'Consolidado del curso'}</h1>${veDefinitivas() ? html`<div class="tramos" role="group" aria-label="De dónde salen las notas"><button data-h="fuente" data-v="docentes" aria-pressed="${f === 'docentes'}">${coord ? 'Notas de los docentes' : 'Definitivas en SIGE'}</button><button data-h="fuente" data-v="apoyo" aria-pressed="${f === 'apoyo'}">Plantillas de Apoyo Escolar</button></div>` : ''}${x}</div>`;
+  const coord = D.rol === 'coordinacion', ori = D.rol === 'orientacion', ajena = plaAjena(); if (ajena) return verPlanilla(ajena);
+  const f = fuente(), mio = dirijo(), cab = (x = '') => html`<div class="cabeza"><h1>${coord ? 'Notas del curso' : 'Consolidado del curso'}</h1>${veDefinitivas() && !ori ? html`<div class="tramos" role="group" aria-label="De dónde salen las notas"><button data-h="fuente" data-v="docentes" aria-pressed="${f === 'docentes'}">${coord ? 'Notas de los docentes' : 'Definitivas en SIGE'}</button><button data-h="fuente" data-v="apoyo" aria-pressed="${f === 'apoyo'}">Plantillas de Apoyo Escolar</button></div>` : ''}${x}</div>`;
   if (f === 'docentes') {
     if (!conectada() && !Z.sueltas.length) return html`${cab()}<p>Conecta la carpeta del colegio en Inicio.</p>`;
     if (coord && !D.coord) return html`${cab()}<p>Las notas de los docentes llegan cerradas a la carpeta. Para abrirlas, crea la clave de coordinación en Ajustes y publica.</p><p class="botones"><button class="fuerte" data-ir="ajustes">Ir a Ajustes</button></p>`;
     if (coord && !S.privada) return html`${cab()}<div class="panel angosto"><h2>Escribe la clave de coordinación</h2><p>Con ella ves las notas de todos los docentes. En la carpeta están cerradas y nadie más las puede abrir.</p>${demo ? html`<p class="nota">En esta demostración la clave es <b>${Demo.CLAVE}</b>.</p>` : ''}<p class="botones"><button class="fuerte" data-h="abrirNotas">Escribir la clave</button></p></div>`;
-    if (!coord && !S.llavero) return html`${cab()}<div class="panel angosto"><h2>Escribe la clave de ${mio ? nombreCurso(mio) : 'tu curso'}</h2><p>Con ella ves la definitiva que lleva cada estudiante en todas las asignaturas. Es la misma del observador, y la entrega coordinación.</p><p class="botones"><button class="fuerte" data-h="abrirObs">Escribir la clave</button></p></div>`;
+    if (ori && !D.llavero) return html`${cab()}<p>Aquí verás la definitiva que lleva cada estudiante en todas las asignaturas. Falta que coordinación cree las claves del observador en Ajustes.</p>`;
+    if (!coord && !S.llavero) return html`${cab()}<div class="panel angosto"><h2>Escribe la clave ${ori ? 'general del observador' : 'de ' + (mio ? nombreCurso(mio) : 'tu curso')}</h2><p>Con ella ves la definitiva que lleva cada estudiante en todas las asignaturas. ${ori ? 'Abre también el observador de todos los cursos' : 'Es la misma del observador'}, y la entrega coordinación.</p><p class="botones"><button class="fuerte" data-h="abrirObs">Escribir la clave</button></p></div>`;
   }
   const x = delConsolidado(), cierran = f === 'docentes' && coord ? notasDeTodos().filter(d => d.cerradas).map(d => d.docente.nombre) : [], cerradas = cierran.length ? html`<p class="alerta">Hay notas que no puedo abrir con esta clave, de ${enLista(cierran)}. Cada docente debe confirmar la clave nueva en el equipo donde las escribió.</p>` : '';
   if (!x) return f === 'docentes' ? html`${cab()}${cerradas}<p>Todavía no hay notas ${!coord && mio ? 'de ' + nombreCurso(mio) + ' ' : ''}en la carpeta.</p>` : html`${cab()}<p>Abre aquí las plantillas de Apoyo Escolar de todas las asignaturas de un curso, sueltas o en el .zip que descarga la plataforma.</p>${!coord && !veDefinitivas() ? html`<p class="nota">Las notas de otros docentes no se ven desde aquí: solo las ven coordinación y, sin el detalle, quien dirige el curso.</p>` : ''}${zonaArchivos('Suelta aquí las plantillas o el .zip', 'Se abren en este equipo; no se envían a internet.')}`;
   const { gs, ps, p, l, c } = x, aj = D.ajustes, al = c.alumnos.filter(a => a.pierde >= aj.alerta), raros = c.alumnos.reduce((n, a) => n + a.notas.filter(y => y && y.raro).length, 0), tent = c.asignaturas.some(a => a.tent), faltan = f === 'docentes' && p ? sinNotas(S.con, l) : [];
   const regla = aj.recuperacion === 'reemplaza' ? 'Si hay recuperación, cuenta la recuperación.' : aj.recuperacion === 'mejora' ? 'La recuperación cuenta solo si mejora la nota.' : 'La recuperación cuenta si mejora la nota, hasta ' + aj.tope.toFixed(1) + '.';
   return html`${cab(html`${gs.length > 1 ? html`<label class="enlinea">Curso<select id="con" data-c="con">${gs.map(g => html`<option ${si(g === S.con, 'selected')}>${g}</option>`)}</select></label>` : ''}<label class="enlinea">Periodo<select id="conp" data-c="conP">${ps.map(k => html`<option value="${k}" ${si(k === p, 'selected')}>${k}</option>`)}${ps.length > 1 ? html`<option value="0" ${si(!p, 'selected')}>Todo el año</option>` : ''}</select></label><span class="botones"><button class="fuerte" data-h="impCon">Imprimir</button><button data-h="xlsCon">Excel</button></span>`)}
-    <p class="lema"><span><b>${S.con}</b>${director(S.con) && coord ? ' Dirige ' + director(S.con) : ''}</span><span><b>${l.length}</b> ${l.length === 1 ? 'asignatura' : 'asignaturas'}</span><span class="${al.length ? 'rojo' : ''}"><b>${al.length}</b> con ${aj.alerta} o más perdidas</span>${raros ? html`<span class="rojo"><b>${raros}</b> notas perdidas con todos los logros en SI</span>` : ''}</p>${cerradas}
+    <p class="lema"><span><b>${S.con}</b>${director(S.con) && (coord || ori) ? ' Dirige ' + director(S.con) : ''}</span><span><b>${l.length}</b> ${l.length === 1 ? 'asignatura' : 'asignaturas'}</span><span class="${al.length ? 'rojo' : ''}"><b>${al.length}</b> con ${aj.alerta} o más perdidas</span>${raros ? html`<span class="rojo"><b>${raros}</b> notas perdidas con todos los logros en SI</span>` : ''}</p>${cerradas}
     ${faltan.length ? html`<p class="nota">Sin notas en este periodo: ${enLista(faltan)}.</p>` : ''}
     <div class="rueda"><table class="consol"><thead><tr><th>N.º</th><th class="fijo">Estudiante</th>${c.asignaturas.map((a, i) => html`<th title="${a.docente}">${l[i].k && l[i].de ? html`<button class="enlace" data-h="verPla" data-de="${l[i].de}" data-k="${l[i].k}" title="Ver la planilla de ${a.docente}">${a.nombre}</button>` : a.nombre}</th>`)}<th>Pierde</th></tr></thead>
     ${c.alumnos.map((a, i) => html`<tr class="${a.pierde >= aj.alerta ? 'riesgo' : ''}"><td class="cen">${i + 1}</td><td class="fijo">${a.nombre}</td>${a.notas.map(y => !y || y.vale === null ? html`<td class="cen falta">–</td>` : html`<td class="cen ${y.vale < aj.minimo ? 'rojo' : ''} ${y.tent ? 'tent' : ''}" title="${y.raro ? 'Pierde con todos los logros en SI' : y.rec !== null ? 'Con recuperación de ' + y.rec.toFixed(1) : y.tent ? 'Tentativa: todavía faltan notas' : ''}">${y.rec !== null && y.nota !== null && y.vale !== y.nota ? html`<s>${y.nota.toFixed(1)}</s> ` : ''}${y.tent ? '≈ ' : ''}${y.vale.toFixed(1)}${y.raro ? ' *' : ''}</td>`)}<td class="cen"><b>${a.pierde || ''}</b></td></tr>`)}
     <tfoot><tr><td></td><td class="fijo">Pierden</td>${c.asignaturas.map(a => html`<td class="cen">${a.pierden}<small>${a.con ? Math.round(a.pierden / a.con * 100) + ' %' : ''}</small></td>`)}<td></td></tr><tr><td></td><td class="fijo">Sin nota</td>${c.asignaturas.map(a => html`<td class="cen ${a.total - a.con ? 'rojo' : ''}">${a.total - a.con || ''}</td>`)}<td></td></tr>${tent ? html`<tr><td></td><td class="fijo">Incompletas</td>${c.asignaturas.map(a => html`<td class="cen">${a.tent || ''}</td>`)}<td></td></tr>` : ''}</tfoot></table></div>
-    <p class="nota">${tent ? 'El signo ≈ marca una nota tentativa: se calcula con lo que hay, porque a ese estudiante le falta alguna parte. ' : ''}${p ? '' : 'La nota del año es el promedio simple de los periodos que tienen nota. '}${coord || f === 'apoyo' ? regla + ' ' : ''}La raya «–» es una nota que falta.${raros ? ' El asterisco marca una asignatura perdida con todos los logros en SI.' : ''}${coord && f === 'docentes' && p ? ' Haz clic en una asignatura para ver la planilla.' : ''}</p>${f === 'docentes' && !coord ? html`<p class="nota donde"><span>Ves la definitiva, no el detalle. Los demás docentes no ven este cuadro.</span><button data-h="cerrarObs">Cerrarlo</button></p>` : ''}`;
+    <p class="nota">${tent ? 'El signo ≈ marca una nota tentativa: se calcula con lo que hay, porque a ese estudiante le falta alguna parte. ' : ''}${p ? '' : 'La nota del año es el promedio simple de los periodos que tienen nota. '}${coord || f === 'apoyo' ? regla + ' ' : ''}La raya «–» es una nota que falta.${raros ? ' El asterisco marca una asignatura perdida con todos los logros en SI.' : ''}${coord && f === 'docentes' && p ? ' Haz clic en una asignatura para ver la planilla.' : ''}</p>${f === 'docentes' && !coord ? html`<p class="nota donde"><span>Ves la definitiva, no el detalle.${ori ? '' : ' Los demás docentes no ven este cuadro.'}</span><button data-h="cerrarObs">Cerrarlo</button></p>` : ''}`;
 };
 // La planilla de otro docente: coordinación la mira, la imprime o la descarga, pero no la cambia
 function plaAjena() {
@@ -3272,7 +3284,7 @@ function ajustesColegio() {
     <div class="casillas anchas">${numero('minimo', 'Nota mínima para aprobar', 0.1)}${numero('alto', 'Logro en SI por encima de', 0.1)}</div>
     <div class="casillas anchas"><label>La recuperación<select id="recuperacion" data-c="ajuste" data-k="recuperacion">${[['reemplaza', 'reemplaza la nota'], ['mejora', 'cuenta solo si mejora'], ['tope', 'cuenta si mejora, hasta un tope']].map(([v, n]) => html`<option value="${v}" ${si(v === a.recuperacion, 'selected')}>${n}</option>`)}</select></label>${a.recuperacion === 'tope' ? numero('tope', 'Tope de la recuperación', 0.1) : ''}</div>
     <h2>Alertas</h2><p class="nota">Desde qué número un estudiante sale resaltado y en Seguimiento.</p><div class="casillas anchas">${numero('alerta', 'Asignaturas perdidas', 1)}${numero('diasAlerta', 'Días sin venir o con evasión, en un mes', 1)}${numero('llamados', 'Llamados de atención en el año', 1)}${numero('faltasPct', 'Clases perdidas de una asignatura (%)', 5, 5)}</div>
-    <h2>Calendario</h2><label>Lunes de la semana 1<input type="date" id="semana1" data-c="semana1" value="${D.semana1 >= anio() ? D.semana1 : uno(N.lunes(hoy()))}"></label><label class="enlinea cuantos">Periodos en el año<select id="cuantos" data-c="cuantosPeriodos">${Array.from({ length: N.MAX.periodos }, (_, i) => html`<option ${si(i + 1 === D.periodos.length, 'selected')}>${i + 1}</option>`)}</select></label>
+    <h2>Calendario</h2><label>Lunes de la semana 1<input type="date" id="semana1" data-c="semana1" value="${D.semana1 >= anioEscolar() ? D.semana1 : uno(anioEscolar())}"></label><label class="enlinea cuantos">Periodos en el año<select id="cuantos" data-c="cuantosPeriodos">${Array.from({ length: N.MAX.periodos }, (_, i) => html`<option ${si(i + 1 === D.periodos.length, 'selected')}>${i + 1}</option>`)}</select></label>
     <table class="periodos"><thead><tr><th>Periodo</th><th>Desde</th><th>Hasta</th></tr></thead>${D.periodos.map((p, i) => html`<tr><td>${i + 1}</td><td><input type="date" id="pd-${i}" data-c="fechaPeriodo" data-i="${i}" data-k="desde" value="${p.desde}" aria-label="Periodo ${i + 1}, desde"></td><td><input type="date" id="ph-${i}" data-c="fechaPeriodo" data-i="${i}" data-k="hasta" value="${p.hasta}" aria-label="Periodo ${i + 1}, hasta"></td></tr>`)}</table>${fechasMal().map(t => html`<p class="alerta">${t}</p>`)}
     <p class="nota">El mínimo de 3.0 y las alertas son supuestos: ponlos como diga el SIEE del colegio.</p>`;
 }
@@ -3284,7 +3296,7 @@ V.ajustes = () => {
   if (D.rol === 'coordinacion') return html`<h1>Ajustes</h1>${avisoPublicar()}<div class="dos"><section class="panel">${ajustesColegio()}${panelEquipo()}</section><div class="vert-gap">
       <section class="panel"><h2>Clave de coordinación</h2>${D.coord ? html`<p>Ya hay una clave. Con ella se ven las notas de todos los docentes y se publica la lista.</p><p class="nota">Código de la clave: <b id="huella">${Z.huellaCoord || ''}</b>. Dáselo a un docente si el SIGE le avisa que la clave cambió.</p><p class="botones"><button data-h="crearClave">Cambiar la clave</button></p>` : html`<p>Con ella ves las notas de todos los docentes, que viajan cerradas en la carpeta. No hay forma de recuperarla: guárdala bien.</p><p class="botones"><button class="fuerte" data-h="crearClave">Crear la clave</button></p>`}</section>${V.observador ? panelClaveObs() : ''}${V.piar ? panelClavePiar() : ''}${panelDirectores()}
       <section class="panel"><h2>Listas desde el celular</h2><p>Si a un docente la aplicación de OneDrive no lo deja guardar en la carpeta, SIGE le abre este enlace para subir el archivo.</p><label>Enlace de la carpeta asistencia (opcional)<input id="enlace" data-c="enlace" inputmode="url" value="${D.ajustes.enlace}" autocomplete="off"></label><p class="nota">En la web de OneDrive, abre el menú de esa carpeta y escoge «Copiar vínculo» o «Solicitar archivos».</p></section></div></div>`;
-  if (D.rol === 'inclusion') return html`<h1>Ajustes</h1><section class="panel angosto">${panelEquipo()}</section>`;
+  if (llenaPiar()) return html`<h1>Ajustes</h1><section class="panel angosto">${panelEquipo()}</section>`;
   const d = D.asis.perfil.dirige, auto = !d && dirijo(), a = D.ajustes, delCol = conectada() && Z.colegio;
   return html`<h1>Ajustes</h1><div class="dos"><section class="panel"><h2>Mis clases</h2>${listaClases() || html`<p>Todavía no hay clases.</p>`}${D.lista.length ? formClases() : html`<p class="nota">Para agregarlas hace falta la lista de estudiantes.</p>`}
       <label>Dirijo el curso<select id="dirige" data-c="dirige"><option value="">${auto ? nombreCurso(auto) + ' (según la lista de directores)' : 'Ninguno'}</option>${sedes().map(s => { const l = N.cursos(todosCursos().filter(c => c.sede === s)).map(g => html`<option value="${Asis.curso(s, g)}" ${si(d && d.grupo === g && (d.sede === s || !repetido(g)), 'selected')}>${g}</option>`); return varias() ? html`<optgroup label="${s}">${l}</optgroup>` : l; })}</select></label></section>
@@ -3472,7 +3484,7 @@ function pintar() {
 function verPestana() { const n = $('#nav'), a = $('[aria-current]', n); if (!a || n.scrollWidth <= n.clientWidth) return; const x = a.getBoundingClientRect(), y = n.getBoundingClientRect(); if (x.left < y.left || x.right > y.right) n.scrollLeft += x.left - y.left - 20; }
 function pintarCinta() {
   const c = $('#cinta'); let t = '';
-  if (demo) t = html`<label><span>Datos inventados. Ver como</span> <select id="persona-demo" data-c="personaDemo">${demo.gente.filter(g => !CEL || g.id !== 'coordinacion').map(g => html`<option value="${g.id}" ${si(g.id === demo.quien, 'selected')}>${g.titulo}</option>`)}</select></label>${D.rol === 'docente' ? html`<button data-h="aparatoDemo">${CEL ? 'Ver el computador' : 'Ver el celular'}</button>` : ''}${CEL || MUESTRA ? '' : html`<button data-h="salirDemo">Salir y usar mis archivos</button>`}`;
+  if (demo) t = html`<label><span>Datos inventados. Ver como</span> <select id="persona-demo" data-c="personaDemo">${demo.gente.filter(g => !CEL || !ROLES[g.id]).map(g => html`<option value="${g.id}" ${si(g.id === demo.quien, 'selected')}>${g.titulo}</option>`)}</select></label>${D.rol === 'docente' ? html`<button data-h="aparatoDemo">${CEL ? 'Ver el computador' : 'Ver el celular'}</button>` : ''}${CEL || MUESTRA ? '' : html`<button data-h="salirDemo">Salir y usar mis archivos</button>`}`;
   else if (S.espera) t = html`<span>Hay una versión nueva del SIGE.</span><button class="fuerte" data-h="versionNueva">Actualizar</button>`;
   else if (Z.lejos && Z.alm) t = html`<span>Esta vez abriste SIGE desde otra carpeta, «${nombreAqui()}», y sigue conectado a la de antes, «${Z.alm.nombre}».</span><button class="fuerte" data-h="conectar">Conectar la de ahora</button><button data-h="seguirIgual">Seguir con la de antes</button>`;
   else if (Z.empezo && Z.alm) t = html`<span>La carpeta «${Z.alm.nombre}» empezó de nuevo, y en este navegador todavía está lo que hiciste antes. No guardo nada en ella hasta que escojas.</span><button class="fuerte" data-h="escoger">Escoger</button>`;
@@ -3491,7 +3503,11 @@ function pintarSiSePuede() {
 document.addEventListener('focusout', () => setTimeout(() => { if (Z.repintar) pintarSiSePuede(); }, 200));
 const ir = v => { S.vista = v; pintar(); scrollTo(0, 0); $('#vista').focus({ preventScroll: true }); };
 const irA = async v => { if (S.vista === 'lista' && v !== 'lista' && !await dejarLista()) return; ir(v); };
-const vistaInicial = () => CEL ? 'lista' : !D.lista.length ? 'inicio' : { coordinacion: 'dia', inclusion: 'piar' }[D.rol] || 'lista';
+const vistaInicial = () => CEL ? 'lista' : !D.lista.length ? 'inicio' : { coordinacion: 'dia', orientacion: 'piar', inclusion: 'piar' }[D.rol] || 'lista';
+// Las definitivas se abren solo en las vistas que las muestran: al llegar a una, si la clave ya estaba puesta
+async function cambiarVista(rol, v) {
+  D.rol = rol; guardarYa(); ir(v || vistaInicial()); if (S.llavero && (conectada() || Z.sueltas.length) && await abrirDefinitivas(conectada() ? Z.alm : Carpeta.deMemoria(''))) pintarSiSePuede();
+}
 
 /* ---------- Recibir archivos ---------- */
 async function cargarSimat(s, archivo, libro) {
@@ -3541,7 +3557,7 @@ async function abrir(nombre, u8) {
     return cargarSimat(s, nombre, libro);
   }
   const libro = XLS.leer(u8), p = N.leerPlantilla(libro, nombre);
-  if (p && D.rol === 'inclusion') throw new Error('«' + nombre + '» es una plantilla de notas: la llena cada docente.');
+  if (p && llenaPiar()) throw new Error('«' + nombre + '» es una plantilla de notas: la llena cada docente.');
   if (p) { agregarPlantilla(p); if (D.rol === 'coordinacion') { S.fuente = 'apoyo'; S.vista = 'consolidado'; } else S.vista = 'apoyo'; avisar('Plantilla de ' + p.asignatura + ', curso ' + p.grupo + '.'); return; }
   const q = plantillaDeLogros(libro, nombre); if (q) { const dice = agregarPlantillaL(q); S.vista = 'logros'; avisar(dice); return; }
   const s = N.leerSimat(libro); if (!s) throw new Error('No reconozco «' + nombre + '»: no es un archivo de SIMAT ni una plantilla de Apoyo Escolar.');
@@ -3629,7 +3645,7 @@ async function entrarDemo() {
     Object.assign(D1, await suyo(yo, d.letra, personal)); demo.personas.set(d.id, { D: D1, personal }); demo.gente.push({ id: d.id, titulo: d.nombre + ', ' + d.materia + (d.dirige ? '. Dirige ' + d.dirige : '') });
   }
   if (llaveroPiar) {
-    const yo = { id: 'inclusion', nombre: 'Inclusión' }; demo.personas.set(yo.id, { D: { ...base, ajustes: { ...aj }, rol: yo.id, yo, asis: Asis.nuevo(yo), lista: N.ampliar(col.lista), ...await suyo(yo, 'P', null) }, personal: null }); demo.gente.push({ id: yo.id, titulo: 'Inclusión, docente de apoyo' });
+    for (const [id, titulo, letra] of [['orientacion', 'Orientación'], ['inclusion', 'Inclusión, docente de apoyo', 'P']]) { const yo = { id, nombre: ROLES[id] }; demo.personas.set(id, { D: { ...base, ajustes: { ...aj }, rol: id, yo, asis: Asis.nuevo(yo), lista: N.ampliar(col.lista), ...await suyo(yo, letra, null) }, personal: null }); demo.gente.push({ id, titulo }); }
     await alm.escribir('piar', 'simat.json', JSON.stringify(await simatDelPiar('SIMAT de ejemplo', fichasDelPiar(x.fichas, new Map(x.lista.map(a => [a.id, a])), id => Piar.abierto(piarDe[id])), llaveroPiar, t)));
   }
   const yoC = { id: 'coordinacion', nombre: 'Coordinación' };
@@ -3751,7 +3767,7 @@ const H = {
   },
   impAcum() { const t = H.tablaAcum(); imprimir(Hojas.tabla({ titulo: 'INASISTENCIAS POR ASIGNATURA', sub: 'Curso ' + t.g + ', ' + nombreRango() + ', al ' + Hojas.larga(hoy()), cabeza: t.cab, filas: t.filas, datos: datos(), pie: 'Entre paréntesis, las clases con lista. ' + t.nombres + '.' }), true); },
   xlsAcum() { const t = H.tablaAcum(); excel('Inasistencias ' + cursoArchivo(t.g) + ' ' + nombreRango(), t.cab, t.filas.map(f => f.map(v => v && v.v !== undefined ? v.v : v)), [6, 42]); },
-  async ficha(b) { const a = alumno(b.dataset.id); if (await preguntar(a.nombre, ficha(a), 'Cerrar', V.observador && S.vista !== 'observador' ? ['Ver su observador', ''] : '', true) === 'extra') { verObs(a); await irA('observador'); } },
+  async ficha(b) { const a = alumno(b.dataset.id), fuera = S.vista !== 'observador'; if (await preguntar(a.nombre, ficha(a), 'Cerrar', V.observador && fuera ? ['Ver su observador', ''] : '', true, V.piar && fuera ? botonPi(a) : '') === 'extra') { verObs(a); await irA('observador'); } },
   async excusar(b) { const a = alumno(b.dataset.id), f = await preguntar('Excusa de ' + a.nombre, html`<div class="filaform"><label>Desde<input type="date" name="desde" id="xd" value="${S.diaCurso}" required></label><label>Hasta<input type="date" name="hasta" id="xh" value="${S.diaCurso}" required></label></div><p class="nota">Vale para todas las asignaturas de esos días. El motivo no se escribe.</p>`, 'Guardar'); if (!f) return; ponerExcusa(a.id, f.desde, f.hasta); pintar(); avisar('Excusa guardada.'); },
   nuevaExcusa() { ponerExcusa($('#exAl').value, $('#exD').value, $('#exH').value); pintar(); avisar('Excusa guardada.'); },
   quitarExcusa(b) { D.asis.excusas[b.dataset.k] = { x: 1, t: nuevaHora() }; idx = null; guardar(); pintar(); },
@@ -3893,9 +3909,19 @@ const H = {
   /* PIAR */
   async abrirPi() { const q = await pedirClavePi(); if (!q) return; await ponerLlavePiar(q); if (!q.todo) await recordarPiar(q); pintar(); }, cerrarPi() { soltarNotas(); cerrarPiar(); pintar(); },
   piDesde(b) { b.closest('dialog').close(); const a = porId().get(b.dataset.id); if (a) ponerSede(llaveSede(a)); S.pi = { ...PI_VACIO(), id: b.dataset.id }; ir('piar'); }, // desde la ficha de Seguimiento
-  piVer(b) { S.pi = { ...S.pi, id: b.dataset.id, fila: '' }; pintar(); scrollTo(0, 0); }, piParte(b) { S.pi.parte = b.dataset.v; S.pi.fila = ''; pintar(); }, piNuevo(b) { abrirPiarDe(alumnoPi(b.dataset.id)); pintar(); scrollTo(0, 0); avisar('PIAR abierto.'); },
+  piVer(b) { S.pi = { ...S.pi, id: b.dataset.id, fila: '' }; pintar(); scrollTo(0, 0); }, piParte(b) { S.pi.parte = b.dataset.v; S.pi.fila = ''; pintar(); }, piNuevo(b) { crearPi(alumnoPi(b.dataset.id)); },
+  // Crear uno: se escoge a quién entre los que no tienen. Si el nombre no sirve, se dice ahí mismo
+  async piCrear() {
+    const sin = lista().filter(a => !Piar.abierto(delPiar(a.id))); let error = '', escrito = '';
+    for (;;) {
+      const f = await preguntar('Crear PIAR', html`${error ? html`<p class="alerta">${error}</p>` : ''}<label>Estudiante<input name="quien" id="pi-nuevo" list="pi-sin" value="${escrito}" placeholder="Nombre del estudiante" required autocomplete="off"></label><datalist id="pi-sin">${sin.map(x => html`<option value="${x.nombre} · ${x.grupo}">`)}</datalist><p class="nota">${alCrearPi()}</p>`, 'Crear PIAR'); if (!f) return;
+      const [a, motivo] = hallar(escrito = f.quien); if (!a) { error = motivo; continue; }
+      if (Piar.abierto(delPiar(a.id))) { verPi(a); avisar('Ya tenía PIAR: es este.'); } else crearPi(a); return;
+    }
+  },
+  piDe(b) { const d = b.closest('dialog'); if (d) d.close(); return irAlPiar(alumnoPi(b.dataset.id)); }, vistaPi(b) { return cambiarVista(b.dataset.v, 'piar'); },
   piNo(b) { const a = alumnoPi(b.dataset.id); for (const [k, x] of [['abre', 'NO'], ['q', a.nombre], ['g', a.grupo]]) escribirLlave(a.id, k, x); guardar(); pintar(); avisar('Pasó a los que no lo necesitan.'); },
-  async piQuitar() { const a = alumnoPi(S.pi.id); if (!await preguntar('Quitar el PIAR', html`<p>${a.nombre} deja de salir en la lista, también para los docentes. Lo escrito no se borra: vuelve si lo abres otra vez.</p>`, 'Quitar')) return; ponerPi(a, 'abre', 'NO'); S.pi.id = ''; guardar(); pintar(); avisar('PIAR quitado de la lista.'); },
+  async piQuitar() { const a = alumnoPi(S.pi.id); if (!await preguntar('Quitar el PIAR', html`<p>${a.nombre} deja de salir en la lista, también para los docentes. Lo escrito no se borra: vuelve si lo creas otra vez.</p>`, 'Quitar')) return; ponerPi(a, 'abre', 'NO'); S.pi.id = ''; guardar(); pintar(); avisar('PIAR quitado de la lista.'); },
   piWord() { const a = alumnoPi(S.pi.id); bajar(nombrePi(a), wordPi(a), TIPO_WORD); avisar('El archivo de Word no va cerrado con clave: guárdalo donde solo lo vea quien debe.'); },
   async piWordTodos() { const l = conPiar(); if (!await preguntar('Descargar todos en Word', html`<p>${l.length === 1 ? 'Es un archivo' : 'Son ' + l.length + ' archivos'}, uno por estudiante, dentro de un .zip. No van cerrados con clave: guárdalos donde solo los vea quien debe.</p>`, 'Descargar')) return; bajar('PIAR ' + anioPi() + sedeArchivo() + '.zip', XLSX.hacerZip(l.map(a => ({ nombre: nombrePi(a), datos: wordPi(a) }))), 'application/zip'); },
   xlsPi() { const todas = clasesDeTodos(); excel('PIAR ' + anioPi() + sedeArchivo() + ' ' + hoy(), ['Curso', 'Estudiante', 'Partes llenas', 'De', 'Lo que falta', 'Asignaturas llenas', 'De', 'Asignaturas por llenar'], conPiar().map(a => { const v = avancePi(a, todas); return [a.grupo, a.nombre, v.partes, v.de, v.falta.map(x => x.k + ' ' + x.t).join(', '), v.filas, v.deFilas, v.sin.map(f => f.n + (f.va === 'media' ? ' (a medias)' : '')).join(', ')]; }), [8, 40, 12, 6, 60, 12, 6, 60]); },
@@ -3907,9 +3933,9 @@ const H = {
   },
   // Lo de la familia que el director de curso ya completó en el observador
   async piObservador() {
-    const a = alumnoPi(S.pi.id); if (!abiertoObs(a.grupo)) { const q = await pedirClaveObs('Traer del observador', 'Seguir'); if (!q) return; await ponerLlaves(q); if (!abiertoObs(a.grupo)) throw new Error('Esa clave no abre el observador de ' + a.grupo + '.'); }
+    const a = alumnoPi(S.pi.id), faltaba = !fichaPi(a.id); if (!abiertoObs(a.grupo)) { const q = await pedirClaveObs('Traer del observador', 'Seguir'); if (!q) return; await ponerLlaves(q); if (!abiertoObs(a.grupo)) throw new Error('Esa clave no abre el observador de ' + a.grupo + '.'); }
     const v = valorPi(a), o = completado(a.id), l = Object.entries(DEL_OBSERVADOR).map(([k, de]) => [k, de === 'vive' ? Obs.legible('vive', o('vive')).replace(/Otros$/, o('vivecuales') || 'Otros') : o(de)]).filter(([k, x]) => x && !v(k)); for (const [k, x] of l) ponerPi(a, k, x);
-    if (l.length) guardar(); pintar(); avisar(l.length ? 'Entraron ' + plural(l.length, 'dato', 'datos') + ' del observador.' : 'El observador no tiene datos que falten aquí.');
+    const llegan = faltaba && !!fichaPi(a.id); if (l.length) guardar(); pintar(); avisar([llegan && 'Ya se ven los datos de SIMAT.', l.length && 'Entraron ' + plural(l.length, 'dato', 'datos') + ' del observador.'].filter(Boolean).join(' ') || 'El observador no tiene datos que falten aquí.');
   },
   piFila(b) { const era = S.pi.fila; S.pi.fila = b.dataset.v; pintar(); const e = b.dataset.v ? $('.pi-abierta textarea') : $('#pi-e-' + era.replace(/[^A-Z0-9]/g, '')); if (e) e.focus({ preventScroll: !b.dataset.v }); },
   async piMas() {
@@ -3923,11 +3949,16 @@ const H = {
   },
   async crearClavePi() {
     const habia = D.llaveroPiar, q = habia && await abrirTodoPi('Cambiar la clave de inclusión', 'Seguir'); if (habia && !q) return; // lo ya escrito se sigue leyendo porque la llave de antes queda dentro de la nueva
-    const f = await pedirNueva(habia ? 'Clave de inclusión nueva' : 'Clave de inclusión', habia ? html`<p>Lo que ya está escrito se abre también con la nueva.</p>${alcanceClave()}` : html`<p>Lee y llena todo el PIAR, también lo de salud y lo de las familias. Dásela solo a la persona encargada de inclusión y a orientación. La de los docentes la hace SIGE.</p>`, 8, 'Guardar'); if (!f) return;
-    avisar('Creando las claves…'); let ll = await Cifra.crearLlavero(f.clave, D.coord, q ? q.crudas : []); if (habia) ll.cursos = habia.cursos; else ll = await Cifra.crearCursos(ll, ['docentes']);
-    D.llaveroPiar = ll; await ponerLlavePiar(await Cifra.abrirLlavero(ll, { clave: f.clave })); S.claveDocentes = !habia; cambiaColegio(); guardar(); pintar(); avisar(habia ? 'Clave lista. Falta publicarla y dársela a la persona encargada.' : 'Claves listas. Falta publicarlas y repartirlas.');
+    const f = await pedirNueva(habia ? 'Clave de inclusión nueva' : 'Clave de inclusión', habia ? html`<p>Lo que ya está escrito se abre también con la nueva.</p>${alcanceClave()}` : html`<p>Crea, lee y llena los PIAR completos, también lo de salud y lo de las familias. Dásela solo a orientación y a la persona encargada de inclusión. La de los docentes la hace SIGE.</p>`, 8, 'Guardar'); if (!f) return;
+    avisar('Creando las claves…'); let ll = await Cifra.crearLlavero(f.clave, D.coord, q ? q.crudas : []); if (habia) ll.cursos = habia.cursos || {}; else ll = await Cifra.crearCursos(ll, ['docentes']);
+    D.llaveroPiar = ll; await ponerLlavePiar(await Cifra.abrirLlavero(ll, { clave: f.clave })); S.claveDocentes = !habia; cambiaColegio(); guardar(); pintar(); avisar(habia ? 'Clave lista. Falta publicarla y dársela a orientación y a la persona encargada de inclusión.' : 'Claves listas. Falta publicarlas y repartirlas.');
   },
-  async verClavePi() { if (!S.llavePiar || !S.llavePiar.todo) { const q = await abrirTodoPi('Ver la clave de los docentes', 'Ver'); if (!q) return; await ponerLlavePiar(q); } S.claveDocentes = true; pintar(); }, ocultarClavePi() { S.claveDocentes = false; pintar(); },
+  async verClavePi() {
+    if (!S.llavePiar || !S.llavePiar.todo) { const q = await abrirTodoPi('Ver la clave de los docentes', 'Ver'); if (!q) return; await ponerLlavePiar(q); }
+    const falta = !(D.llaveroPiar.cursos || {}).docentes; if (falta) { avisar('Creando la clave…'); D.llaveroPiar = await Cifra.crearCursos(D.llaveroPiar, ['docentes'], D.llaveroPiar.vueltas); await repasarPiar(); cambiaColegio(); guardar(); } // a un colegio.json que no la trae se le hace, igual que las de los cursos
+    S.claveDocentes = true; pintar(); if (falta) avisar('Clave de los docentes lista. Falta publicarla y repartirla.');
+  },
+  ocultarClavePi() { S.claveDocentes = false; pintar(); },
   impClavePi() { const l = gente().map(([, n]) => n); imprimir(Hojas.clavesPiar(l.length ? l : Array(8).fill(''), S.llavePiar.claves.docentes, datosTodos()), false, true); },
   async cambiarClaveDoc() {
     if (!await preguntar('Cambiar la clave de los docentes', html`<p>Hay que repartir la nueva: SIGE se la va a pedir a cada docente. Con ella leen también lo que ya estaba escrito. Hazlo si alguien se fue del colegio con la de antes.</p>${alcanceClave()}`, 'Cambiar')) return;
@@ -3984,10 +4015,22 @@ const H = {
 // Los datos del PIAR que el observador también tiene
 const DEL_OBSERVADOR = { lugarnac: 'lugarnac', direccion: 'direccion', tel: 'tel', eps: 'eps', madre: 'madre', madreocu: 'madreocu', padre: 'padre', padreocu: 'padreocu', cuidador: 'acudiente', cuidadortel: 'acudientetel', hermanos: 'hermanos', lugar: 'lugar', vive: 'vive' }, TIPO_WORD = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 function traerAlPiar(a, l, de) { for (const [k, x] of l) escribirLlave(a.id, k, x); guardar(); pintar(); avisar('Entraron ' + plural(l.length, 'texto', 'textos') + ' ' + de + '. Revísalos y cámbialos para ' + a.nombre + '.'); }
-// Un estudiante por su nombre, escogido de la lista o escrito en parte. Si no es uno solo, avisa
-function buscado(texto) {
-  const t = N.norma(texto); if (!t) return null; const l = lista(), a = l.find(x => N.norma(x.nombre + ' ' + x.grupo) === t), r = a ? [a] : l.filter(x => t.split(' ').every(p => N.norma(x.nombre).split(' ').some(q => q.startsWith(p)))); if (r.length === 1) return r[0];
-  avisar(r.length ? 'Hay ' + r.length + ' estudiantes con ese nombre: escoge uno de la lista.' : 'No encuentro a nadie con ese nombre.', true); return null;
+// Un estudiante por su nombre, escogido de la lista o escrito en parte: [él], o [null, por qué no]
+function hallar(texto) {
+  const t = N.norma(texto); if (!t) return [null, 'Escribe el nombre del estudiante.']; const l = lista(), a = l.find(x => N.norma(x.nombre + ' ' + x.grupo) === t), r = a ? [a] : l.filter(x => t.split(' ').every(p => N.norma(x.nombre).split(' ').some(q => q.startsWith(p))));
+  return r.length === 1 ? r : [null, r.length ? 'Hay ' + r.length + ' estudiantes con ese nombre: escoge uno de la lista.' : 'No encuentro a nadie con ese nombre' + (varias() && D.sede ? ' en ' + nombreSede(D.sede) : '') + '.'];
+}
+function buscado(texto) { if (!N.norma(texto)) return null; const [a, motivo] = hallar(texto); if (!a) avisar(motivo, true); return a; }
+
+/* Llegar al PIAR de un estudiante o crearlo */
+const enSuSede = a => { if (a.sede) ponerSede(llaveSede(a)); };
+function verPi(a) { enSuSede(a); S.pi = { ...S.pi, id: a.id, fila: '' }; ir('piar'); }
+function crearPi(a) { enSuSede(a); abrirPiarDe(a); ir('piar'); avisar('PIAR creado.'); }
+const confirmarPi = a => preguntar('Crear PIAR', html`<p><b>${a.nombre}</b>, de ${a.grupo}, no tiene PIAR en SIGE. ${alCrearPi()}</p>`, 'Crear PIAR');
+// Desde el observador o la ficha de un estudiante. Con los PIAR cerrados pide antes la clave: sin ella no se sabe si ya tiene
+async function irAlPiar(a) {
+  if (!abiertoPi()) { const q = await pedirClavePi('Abrir los PIAR', 'Seguir'); if (!q) return; await ponerLlavePiar(q); pintar(); }
+  if (Piar.abierto(delPiar(a.id))) verPi(a); else if (await confirmarPi(a)) crearPi(a);
 }
 
 /* ---------- Cambios en listas, fechas y casillas ---------- */
@@ -4000,8 +4043,7 @@ const C = {
   },
   buscaObs(b) { const x = buscado(b.value); if (!x) return; S.ob = { ...S.ob, curso: x.grupo, id: x.id }; b.value = ''; pintar(); },
   async buscaPi(b) {
-    const x = buscado(b.value); if (!x) return; b.value = ''; if (Piar.abierto(delPiar(x.id))) { S.pi = { ...S.pi, id: x.id, fila: '' }; pintar(); scrollTo(0, 0); return; }
-    if (!await preguntar('Abrir un PIAR', html`<p><b>${x.nombre}</b>, de ${x.grupo}, no tiene PIAR en SIGE. Al abrirlo, sus docentes verán que tienen ajustes por escribir.</p>`, 'Abrir PIAR')) return; abrirPiarDe(x); pintar(); scrollTo(0, 0); avisar('PIAR abierto.');
+    const x = buscado(b.value); if (!x) return; b.value = ''; if (Piar.abierto(delPiar(x.id))) verPi(x); else if (await confirmarPi(x)) crearPi(x);
   },
   pi(b) { try { if (leerPi(b) || b.dataset.toco) guardar(4000); delete b.dataset.toco; } catch (e) { b.value = valorPi(alumnoPi(S.pi.id))(b.dataset.k); throw e; } ABREN_PI.has(b.dataset.k) ? otraVez(b) : refrescarPi(b.dataset.m ? '' : b.dataset.k); },
   piVer31(b) { verDiagnostico(alumnoPi(S.pi.id), b.checked); guardar(); pintar(); },
@@ -4009,7 +4051,7 @@ const C = {
   vive(b) { ponerDato(S.ob.id, 'vive', $$('[data-c=vive]').filter(x => x.checked).map(x => x.value).join(',')); otraVez(b); },
   hermano(b) { const n = b.dataset.n, [curso, nombre, edad] = ['curso', 'nombre', 'edad'].map(k => $('#ob-her' + n + '-' + k).value); if (ponerDato(S.ob.id, 'her' + n, Obs.juntarHermano({ curso, nombre, edad }))) refrescarDatos('her' + n); },
   marcar(b) { b.checked ? S.quitados.delete(b.value) : S.quitados.add(b.value); pintar(); },
-  personaDemo(b) { return verComo(b.value); }, rol(b) { D.rol = b.value; guardarYa(); ir(vistaInicial()); },
+  personaDemo(b) { return verComo(b.value); }, rol(b) { return cambiarVista(b.value); },
   sgPer(b) { S.sg.p = +b.value; pintar(); }, sgCurso(b) { S.sg.curso = b.value; pintar(); }, sgOrden(b) { S.sg.orden = b.value; pintar(); },
   async dia(b) { if (b.value && b.value <= hoy() && (S.vista !== 'lista' || await dejarLista())) { S.dia = b.value; if (S.vista === 'lista') D.borrador = null; } pintar(); },
   claseLista(b) { const c = clases()[+b.value], r = D.borrador; if (b.value === '' || !c) return; if (c.grupo !== r.clase.grupo || c.sede !== r.clase.sede) r.m = {}; r.clase = { sede: c.sede, grupo: c.grupo, asignatura: c.asignatura, abr: c.abr }; r.sucio = !!r.t || Object.keys(r.m).length > 0; pintar(); },
