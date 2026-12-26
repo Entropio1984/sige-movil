@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>SIGE: asistencia</title>
 <meta name="description" content="Tomar lista desde el celular, también sin internet.">
-<meta name="sige-version" content="0.9">
+<meta name="sige-version" content="0.9.1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1d4237">
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-title" content="SIGE">
 <!-- Esta regla le impide a la página conectarse a internet. El programa solo escribe en este navegador y en la carpeta que la persona elige. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kw5JXhJBpv5XK1GA/cgKyTAZO0YOlYP4AkO5HteBvGM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H8KvQOosRqlgM4j18P4c7l7DxgPnpf74MH4UvvLGOn4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <style>:root{color-scheme:light;--tablero:#1d4237;--tablero2:#2b5a4c;--tinta:#17211d;--gris:#5a6862;--linea:#d3dbd6;--suave:#f1f5f2;--foco:#0b6e54;--rojo:#b3261e;--rojof:#fdeceb;--ambar:#7a5200;--ambarf:#fff3d1;--azul:#1f4e8c;--azulf:#e8effa}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--tinta);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -129,7 +129,7 @@ button.nombre{color:inherit;text-decoration-color:#a9b9b0}button.nombre:hover{co
 .t0{background:#f3f7f5}.t1{background:#fdeeec;color:#4a0d09}.t2{background:#f8cfca;color:#4a0d09}.t3{background:#ec9d95;color:#3a0a07}.t4{background:#c2473d;color:#fff}.t5{background:#8f231b;color:#fff}.tono{display:inline-block;width:18px;height:14px;border-radius:3px;border:1px solid #0001}
 /* ---------- Consolidado por dimensiones ---------- */
 .filtros{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}.filtros select{max-width:260px}
-.dm td.fijo small{max-width:260px}.dm .baja,.tono.baja{background:#fff3d1}.dm .baja small{color:#4e3500}.dm .dif{white-space:normal;min-width:210px;max-width:380px;font-size:14px;color:var(--gris)}.dm .mucha{color:var(--tinta)}.dm td:not(.fijo,.dif){white-space:nowrap}.dm .clase th{padding-top:18px;border-bottom:2px solid #a9b9b0;background:none}.dm .resumen td{background:var(--suave);font-weight:600}.dm .resumen .baja{background:#fbe7b2}.dm .resumen small,.dm .resumen .dif{font-weight:400}@media(max-width:1200px){.dm .barra{display:none}}
+.dm td.fijo small{max-width:260px}.dm .baja,.tono.baja{background:#fff3d1}.dm .baja small{color:#4e3500}.dm .dif{white-space:normal;min-width:210px;max-width:380px;font-size:14px;color:var(--gris)}.dm .mucha{color:var(--tinta)}.dm td:not(.fijo,.dif){white-space:nowrap}.dm .clase th{padding-top:18px;border-bottom:2px solid #a9b9b0;background:none}.dm .resumen td{background:var(--suave);font-weight:600}.dm .resumen .baja{background:#fbe7b2}.dm .resumen small,.dm .resumen .dif{font-weight:400}@media(max-width:1270px){.dm .barra{display:none}.dm .dif{min-width:190px}}
 .grafica{display:block;max-width:100%;min-width:620px;height:auto}.grafica [data-h]{cursor:pointer}.grafica [data-h]:hover>rect{fill:#5a686214}
 .ciclos .grados{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ciclos .grados button{min-height:32px;padding:2px 8px;white-space:nowrap}.ciclos .grados select{width:auto;min-height:32px;padding:2px 6px;color:var(--gris);max-width:110px}.ciclos td:first-child{width:128px}
 .hoja .dibujo svg{display:block;width:100%;height:auto;min-width:0}
@@ -213,7 +213,7 @@ main[data-v=piar] td .botones{flex-wrap:nowrap}main[data-v=piar] td button{white
 </style><style id="papel"></style>
 </head>
 <body>
-<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.9</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
+<header class="arriba"><div class="marca-t"><b>SIGE</b><small>prototipo 0.9.1</small><span id="colegio"></span><span id="sedes"></span><span id="persona"></span><span id="guardado" role="status"></span></div><nav id="nav" aria-label="Secciones"></nav></header>
 <div id="cinta" hidden></div>
 <main id="vista" tabindex="-1"></main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -1983,7 +1983,7 @@ const Hojas = (() => {
 {
 
 /* Estado del programa: S es lo que se está viendo, D es lo que se guarda en este navegador. */
-const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.9';
+const N = Nucleo, CLAVE = 'sige.datos.v1', VERSION = '0.9.1';
 // En un celular el SIGE solo toma lista: no hay carpeta que conectar.
 // MUESTRA es la página de ensayo: siempre con el colegio inventado, empieza en el celular y del computador deja ver solo la asistencia.
 // PUBLICADA es la de web/, en su dirección https: siempre la página del celular, aunque se abra en un computador. Allá se usa SIGE.html.
@@ -2290,7 +2290,7 @@ async function publicar() {
   if (!conectada()) throw new Error('Primero conecta la carpeta del colegio.');
   if (!D.lista.length) throw new Error('Primero carga el archivo de SIMAT.');
   if (N.pesoTotal(dims()) !== 100) throw new Error('Los pesos de la nota suman ' + N.pesoTotal(dims()) + ' %. Corrígelos en Ajustes antes de publicar.');
-  if (fechasMal().length) throw new Error(fechasMal()[0] + ' Corrígelo en Ajustes antes de publicar.');
+  for (const mal of [desempenosMal(), ...fechasMal()]) if (mal) throw new Error(mal + ' Corrígelo en Ajustes antes de publicar.');
   await sincronizar(); if ((Z.empezo || (!Z.colegio && !otros.size && D.carpeta && loEscrito().length)) && !await empezarDeNuevo()) return false;
   if (Z.colegio && Z.colegio.coord && !S.privada && !await pedirClaveCoordinacion('Publicar')) return false;
   const conClave = await completarLlavero();
@@ -3904,13 +3904,14 @@ const H = {
   dmEntrar(b) {
     const k = b.dataset.k, { ver } = verDm(), q = S.dm; if (ver === 'estudiantes') return H.sgAlumno({ dataset: { id: k } });
     if (ver === 'clases') { const i = k.lastIndexOf('|'); Object.assign(q, { curso: k.slice(0, i), asignatura: k.slice(i + 1), ver: 'estudiantes' }); } else Object.assign(q, { ciclos: { ciclo: k, ver: 'cursos' }, cursos: { curso: k, ver: 'asignaturas' }, asignaturas: { asignatura: k, ver: 'cursos' }, docentes: { docente: k, ver: 'clases' } }[ver]);
-    const l = PorDimension.filas(datosDm().l, 'clases', D.ajustes); if (l.length === 1) { const c = l[0].x.clase; Object.assign(q, { curso: PorDimension.llaveCurso(c), asignatura: c.k, ver: 'estudiantes' }); } pintar(); scrollTo(0, 0); // si adentro hay una sola clase, de una vez sus estudiantes
+    const l = PorDimension.filas(datosDm().l, 'clases', D.ajustes); if (l.length === 1) { const c = l[0].x.clase; Object.assign(q, { curso: PorDimension.llaveCurso(c), asignatura: c.k, ver: 'estudiantes' }); } deTortaABarras(); pintar(); scrollTo(0, 0); // si adentro hay una sola clase, de una vez sus estudiantes
   },
+  dmDim(b) { S.dm.dim = b.dataset.k; deTortaABarras(); pintar(); scrollTo(0, 0); },
   // Desde otra pantalla: lo de un docente o lo de un curso
   dmDe(b) { S.dm = { ...DM_VACIO(), ...(b.dataset.doc ? { docente: b.dataset.doc, ver: 'clases', sedes: varias() } : { curso: b.dataset.curso, ver: 'asignaturas' }), p: b.dataset.p === undefined ? null : +b.dataset.p }; ir('dimensiones'); },
   impDm() { imprimir(hojasDm(), S.dm.como === 'cuadro'); },
   async xlsDm() { bajar(archivoDm() + '.xlsx', await XLSX.escribirChico(libroDm()), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); },
-  async pngDm() { bajar(archivoDm() + '.png', await Graficas.imagen($('#vista svg.grafica')), 'image/png'); },
+  async pngDm() { const s = $('#vista svg.grafica'); if (!s) throw new Error(muchasDm(datosDm()) || 'No hay ninguna gráfica en la pantalla.'); bajar(archivoDm() + '.png', await Graficas.imagen(s), 'image/png'); },
   xlsSg() { const l = hojaSg(); bajar('Seguimiento ' + QUE_SG[S.sg.que].toLowerCase() + sedeArchivo() + ' ' + hoy() + '.xlsx', XLSX.escribir(l.map(t => ({ nombre: t.nombre, anchos: t.anchos, filas: [t.cab, ...t.filas.map(f => f.map(v => v && v.v !== undefined ? v.v : v))] }))), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); },
   async crearClave() {
     const van = {}, hay = Object.keys(LLAVEROS).filter(k => D[k]); for (const k of hay) if ((van[k] = await llaveroParaLaNueva(k)) === null) return;
